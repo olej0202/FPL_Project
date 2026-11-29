@@ -2404,6 +2404,28 @@ def main_Transform():
             player_df["rolling_form"] = player_df['total_points'].ewm(span=lookback, adjust=False).mean()
             player_df["rolling_XG"] = player_df['expected_goals'].clip(upper=0.9).rolling(window=10, min_periods=1).mean()
             player_df["rolling_XA"] = player_df['expected_assists'].clip(upper=0.9).rolling(window=10, min_periods=1).mean()
+
+            minutes_per_match = player_df["minutes"].clip(lower=10)
+            minutes_short = minutes_per_match.rolling(window=8, min_periods=1).sum()
+            minutes_long = minutes_per_match.rolling(window=30, min_periods=1).sum()
+            for stat, source in (("XG", "expected_goals"), ("XA", "expected_assists")):
+                values = player_df[source].clip(upper=1.7)
+                short = values.rolling(window=8, min_periods=1).sum() / minutes_short * 90
+                long = values.rolling(window=30, min_periods=1).sum() / minutes_long * 90
+                player_df[f"Rolling__{stat}_per90_short"] = short
+                player_df[f"Rolling__{stat}_per90_long"] = long
+                player_df[f"Rolling__{stat}_per90_form"] = ((short - long) / long).mask(long.eq(0), 0.0)
+                
+
+            fixture_xgc = player_df["XGCA"].where(player_df["was_home"].eq(1), player_df["XGCH"])
+            player_df["fixture_short"] = fixture_xgc.rolling(window=8).mean()
+            player_df["fixture_long"] = fixture_xgc.rolling(window=30).mean()
+            fixture_long = player_df["fixture_long"]
+            player_df["fixture_form"] = (
+                (player_df["fixture_short"] - fixture_long) / fixture_long
+            ).mask(fixture_long.eq(0), 0.0)
+            player_df["Rolling__XG_per90_Index"]=player_df[f"Rolling__XG_per90_long"]*(1+((player_df[f"Rolling__XG_per90_form"]-player_df[f"fixture_form"])*0.5))
+            player_df["Rolling__XA_per90_Index"]=player_df[f"Rolling__XA_per90_long"]*(1+((player_df[f"Rolling__XA_per90_form"]-player_df[f"fixture_form"])*0.5))
             player_df["rolling_GC"] = player_df['goals_conceded'].ewm(span=lb2, adjust=False).mean()
             player_df["rolling_bps"] = player_df['bps'].ewm(span=lookback, adjust=False).mean()
             player_df["rolling_GS"] = player_df['goals_scored'].clip(upper=2).ewm(span=lookback, adjust=False).mean()

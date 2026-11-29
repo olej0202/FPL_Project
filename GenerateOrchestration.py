@@ -111,7 +111,7 @@ def Data_Extraction(season,is_new_season,has_been_error):
     current_teams(season)
     fixtures(season)
     #main_Extract_Understat(season)
-    Striker_API_fetch(load_type="delta",current_season=2026,seasons=(2026, 2025, 2024, 2023, 2022))
+    #Striker_API_fetch(load_type="delta",current_season=2026,seasons=(2026, 2025, 2024, 2023, 2022))
 
 
 
@@ -351,7 +351,6 @@ def Main_Orchestration():
         full_simulator_team_output_path_25,
         full_simulator_player_output_path_25,
     )
-    
     Data_Generation(ownership,budget,GW_list_wildcard,GW_list_freehit,current_player_path,current_team_path,current_season_path )
     
     #Specials(ownership,budget,GW_list_wildcard,current_player_path )
