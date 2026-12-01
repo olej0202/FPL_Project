@@ -109,16 +109,16 @@ Fix_ID,GW,kickoff_time,started,finished,team_h_score,team_a_score,HomeTeam,AwayT
 2645302,11,2026-11-21T12:30:00Z,True,True,1.0,1.0,Man City,Fulham,43,54,MCI,FUL
 2645303,11,2026-11-21T17:30:00Z,True,True,2.0,2.0,Newcastle,Arsenal,4,3,NEW,ARS
 2645304,11,2026-11-21T15:00:00Z,True,True,2.0,0.0,Spurs,Ipswich Town,6,40,TOT,IPS
-2645305,12,2026-11-29T16:30:00Z,False,False,,,Arsenal,Man City,3,43,ARS,MCI
-2645306,12,2026-11-29T14:05:00Z,False,False,,,Brighton,Newcastle,36,4,BHA,NEW
-2645307,12,2026-11-29T14:05:00Z,False,False,,,Crystal Palace,Hull City,31,88,CRY,HUL
-2645308,12,2026-11-29T12:00:00Z,False,False,,,Everton,Liverpool,11,14,EVE,LIV
-2645309,12,2026-11-29T14:05:00Z,False,False,,,Fulham,Bournemouth,54,91,FUL,BOU
-2645310,12,2026-11-28T17:30:00Z,False,False,,,Ipswich Town,Aston Villa,40,7,IPS,AVL
-2645311,12,2026-11-28T15:00:00Z,False,False,,,Leeds,Coventry City,2,9,LEE,COV
-2645312,12,2026-11-28T15:00:00Z,False,False,,,Man Utd,Brentford,1,94,MUN,BRE
-2645313,12,2026-11-27T20:00:00Z,False,False,,,Nott'm Forest,Chelsea,17,8,NFO,CHE
-2645314,12,2026-11-29T14:05:00Z,False,False,,,Sunderland,Spurs,56,6,SUN,TOT
+2645305,12,2026-11-29T16:30:00Z,True,False,2.0,2.0,Arsenal,Man City,3,43,ARS,MCI
+2645306,12,2026-11-29T14:05:00Z,True,False,0.0,1.0,Brighton,Newcastle,36,4,BHA,NEW
+2645307,12,2026-11-29T14:05:00Z,True,False,2.0,3.0,Crystal Palace,Hull City,31,88,CRY,HUL
+2645308,12,2026-11-29T12:00:00Z,True,False,1.0,1.0,Everton,Liverpool,11,14,EVE,LIV
+2645309,12,2026-11-29T14:05:00Z,True,False,1.0,2.0,Fulham,Bournemouth,54,91,FUL,BOU
+2645310,12,2026-11-28T17:30:00Z,True,False,2.0,2.0,Ipswich Town,Aston Villa,40,7,IPS,AVL
+2645311,12,2026-11-28T15:00:00Z,True,False,3.0,0.0,Leeds,Coventry City,2,9,LEE,COV
+2645312,12,2026-11-28T15:00:00Z,True,False,0.0,4.0,Man Utd,Brentford,1,94,MUN,BRE
+2645313,12,2026-11-27T20:00:00Z,True,False,3.0,2.0,Nott'm Forest,Chelsea,17,8,NFO,CHE
+2645314,12,2026-11-29T14:05:00Z,True,False,0.0,2.0,Sunderland,Spurs,56,6,SUN,TOT
 2645315,13,2026-12-02T20:15:00Z,False,False,,,Bournemouth,Brighton,91,36,BOU,BHA
 2645316,13,2026-12-02T20:15:00Z,False,False,,,Aston Villa,Everton,7,11,AVL,EVE
 2645317,13,2026-12-02T20:15:00Z,False,False,,,Brentford,Arsenal,94,3,BRE,ARS

@@ -106,12 +106,12 @@ def _filter_fixtures_by_timelist(
 
 
 def Data_Extraction(season,is_new_season,has_been_error):
-    #main_Extract(season, is_new_season, has_been_error)
+    main_Extract(season, is_new_season, has_been_error)
     current_players(season)
     current_teams(season)
     fixtures(season)
     #main_Extract_Understat(season)
-    #Striker_API_fetch(load_type="delta",current_season=2026,seasons=(2026, 2025, 2024, 2023, 2022))
+    Striker_API_fetch(load_type="delta",current_season=2026,seasons=(2026, 2025, 2024, 2023, 2022))
 
 
 
