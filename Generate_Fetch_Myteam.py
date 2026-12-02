@@ -113,37 +113,35 @@ def resolve_squad_event_id(
     events,
     include_freehit_team: bool,
     picks_data: Optional[Dict[str, Any]] = None,
+    chips_by_event: Optional[Dict[int, str]] = None,
 ) -> int:
-    """
-    If this GW is a Free Hit GW and include_freehit_team=False, return the last
-    finished GW before it (the underlying squad). Otherwise return event_id.
-    """
+    """Choose the GW whose picks represent the squad being viewed."""
     if picks_data is None:
         picks_data = try_get_entry_picks(entry_id, event_id)
     if picks_data is None:
         current_event = next((e for e in events if e.get("is_current")), None)
-        if current_event is not None:
-            return int(current_event["id"])
-        prev_finished = get_most_recent_finished_event_id(events, event_id)
-        if prev_finished is not None:
-            return prev_finished
-        return max(1, int(event_id))
+        fallback_event_id = (
+            int(current_event["id"]) if current_event is not None
+            else get_most_recent_finished_event_id(events, event_id)
+        )
+        if fallback_event_id is None or fallback_event_id == event_id:
+            return max(1, event_id)
+        event_id = fallback_event_id
+        picks_data = try_get_entry_picks(entry_id, event_id)
+        include_freehit_team = False
 
-    active_chip = picks_data.get("active_chip")
+    chips_by_event = chips_by_event or {}
+    active_chip = (picks_data or {}).get("active_chip") or chips_by_event.get(event_id)
 
     if active_chip == "freehit" and not include_freehit_team:
-        current_event = next((e for e in events if e.get("is_current")), None)
-        current_event_id = None if current_event is None else int(current_event["id"])
-
-        # If the next GW is a Free Hit while the current GW is in progress,
-        # the underlying squad to restore to is the current GW squad.
-        if current_event_id is not None and int(event_id) > current_event_id:
-            return current_event_id
-
-        prev_finished = get_most_recent_finished_event_id(events, event_id)
-        if prev_finished is not None:
-            return prev_finished
-        return max(1, event_id )
+        return max(
+            (
+                e["id"]
+                for e in events
+                if e["id"] < event_id and chips_by_event.get(e["id"]) != "freehit"
+            ),
+            default=event_id,
+        )
 
     return event_id
 
@@ -156,7 +154,7 @@ def compute_free_transfers(
     """
     Your requested rules:
 
-    - event_start for the first played event is 1
+    - The first played event starts with 1 free transfer and carries over 0.
     - For each round:
         free_end = min(
             5,
@@ -348,8 +346,8 @@ def reconstruct_purchase_prices_for_season(
 def build_team_dataframe(entry_id: int, include_freehit_team: bool = False) -> pd.DataFrame:
     """
     include_freehit_team:
-      - False (default): if current/next GW is FH, return the underlying real squad
-      - True: return FH squad for that GW
+      - False (default): use the permanent squad for planning
+      - True: use the Free Hit squad when planning for the Free Hit GW itself
     """
     # Global data
     bootstrap = get_bootstrap()
@@ -373,12 +371,6 @@ def build_team_dataframe(entry_id: int, include_freehit_team: bool = False) -> p
         if row.get("overall_rank") is not None
     ]
 
-    # Chip GWs
-    wildcard_gws = [c["event"] for c in chips_list if c["name"] == "wildcard"]
-    freehit_gws = [c["event"] for c in chips_list if c["name"] == "freehit"]
-    benchboost_gws = [c["event"] for c in chips_list if c["name"] == "bboost"]
-    tc_gws = [c["event"] for c in chips_list if c["name"] == "3xc"]
-
     transfers = get_entry_transfers(entry_id)
     planning_picks_data = try_get_entry_picks(entry_id, event_id)
     planning_picks_event_id = event_id
@@ -389,22 +381,41 @@ def build_team_dataframe(entry_id: int, include_freehit_team: bool = False) -> p
         raise RuntimeError(
             f"Could not fetch picks for planning event {event_id} or fallback event {fallback_event_id}."
         )
-    active_chip = planning_picks_data.get("active_chip")
-    if planning_picks_event_id != event_id:
-        active_chip = chips_by_event.get(event_id)
+    picks_chip = planning_picks_data.get("active_chip")
+    if picks_chip is not None:
+        chips_by_event[planning_picks_event_id] = picks_chip
+    active_chip = chips_by_event.get(event_id)
+    wildcard_gws = [gw for gw, chip in chips_by_event.items() if chip == "wildcard"]
+    freehit_gws = [gw for gw, chip in chips_by_event.items() if chip == "freehit"]
+    benchboost_gws = [gw for gw, chip in chips_by_event.items() if chip == "bboost"]
+    tc_gws = [gw for gw, chip in chips_by_event.items() if chip == "3xc"]
 
-    # Row for this GW, if it already exists in entry history.
-    hist_row = next((h for h in history_current if h["event"] == event_id), None)
-    planning_entry_history = planning_picks_data.get("entry_history") or {}
+    # The available picks can be from a Free Hit in the previous GW.
+    squad_event_id = resolve_squad_event_id(
+        entry_id,
+        planning_picks_event_id,
+        events,
+        include_freehit_team and planning_picks_event_id == event_id,
+        picks_data=planning_picks_data,
+        chips_by_event=chips_by_event,
+    )
+    picks_data = planning_picks_data
+    bank_event_id = event_id
+    if squad_event_id != planning_picks_event_id:
+        picks_data = get_entry_picks(entry_id, squad_event_id)
+        bank_event_id = squad_event_id
+
+    hist_row = next((h for h in history_current if h["event"] == bank_event_id), None)
+    picks_entry_history = picks_data.get("entry_history") or {}
     if hist_row is not None:
         bank_tenths = hist_row["bank"]
-    elif "bank" in planning_entry_history and planning_entry_history["bank"] is not None:
-        bank_tenths = planning_entry_history["bank"]
-    elif history_current:
+    elif picks_entry_history.get("bank") is not None:
+        bank_tenths = picks_entry_history["bank"]
+    elif history_current and bank_event_id == event_id:
         bank_tenths = sorted(history_current, key=lambda r: int(r["event"]))[-1]["bank"]
     else:
         raise RuntimeError(
-            f"No history row or planning entry history found for event {event_id}."
+            f"No bank balance found for event {bank_event_id}."
         )
     bank_million = bank_tenths / 10.0
 
@@ -431,16 +442,6 @@ def build_team_dataframe(entry_id: int, include_freehit_team: bool = False) -> p
         freehit_gws=set(freehit_gws),
     )
 
-    # Decide which picks to use (FH vs underlying)
-    squad_event_id = resolve_squad_event_id(
-        entry_id,
-        event_id,
-        events,
-        include_freehit_team,
-        picks_data=planning_picks_data if planning_picks_event_id == event_id else None,
-    )
-
-    picks_data = get_entry_picks(entry_id, squad_event_id)
     picks = picks_data["picks"]
 
     rows = []
