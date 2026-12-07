@@ -109,36 +109,36 @@ Fix_ID,GW,kickoff_time,started,finished,team_h_score,team_a_score,HomeTeam,AwayT
 2645302,11,2026-11-21T12:30:00Z,True,True,1.0,1.0,Man City,Fulham,43,54,MCI,FUL
 2645303,11,2026-11-21T17:30:00Z,True,True,2.0,2.0,Newcastle,Arsenal,4,3,NEW,ARS
 2645304,11,2026-11-21T15:00:00Z,True,True,2.0,0.0,Spurs,Ipswich Town,6,40,TOT,IPS
-2645305,12,2026-11-29T16:30:00Z,True,False,2.0,2.0,Arsenal,Man City,3,43,ARS,MCI
-2645306,12,2026-11-29T14:05:00Z,True,False,0.0,1.0,Brighton,Newcastle,36,4,BHA,NEW
-2645307,12,2026-11-29T14:05:00Z,True,False,2.0,3.0,Crystal Palace,Hull City,31,88,CRY,HUL
-2645308,12,2026-11-29T12:00:00Z,True,False,1.0,1.0,Everton,Liverpool,11,14,EVE,LIV
-2645309,12,2026-11-29T14:05:00Z,True,False,1.0,2.0,Fulham,Bournemouth,54,91,FUL,BOU
-2645310,12,2026-11-28T17:30:00Z,True,False,2.0,2.0,Ipswich Town,Aston Villa,40,7,IPS,AVL
-2645311,12,2026-11-28T15:00:00Z,True,False,3.0,0.0,Leeds,Coventry City,2,9,LEE,COV
-2645312,12,2026-11-28T15:00:00Z,True,False,0.0,4.0,Man Utd,Brentford,1,94,MUN,BRE
-2645313,12,2026-11-27T20:00:00Z,True,False,3.0,2.0,Nott'm Forest,Chelsea,17,8,NFO,CHE
-2645314,12,2026-11-29T14:05:00Z,True,False,0.0,2.0,Sunderland,Spurs,56,6,SUN,TOT
-2645315,13,2026-12-02T20:15:00Z,False,False,,,Bournemouth,Brighton,91,36,BOU,BHA
-2645316,13,2026-12-02T20:15:00Z,False,False,,,Aston Villa,Everton,7,11,AVL,EVE
-2645317,13,2026-12-02T20:15:00Z,False,False,,,Brentford,Arsenal,94,3,BRE,ARS
-2645318,13,2026-12-02T19:30:00Z,False,False,,,Chelsea,Crystal Palace,8,31,CHE,CRY
-2645319,13,2026-12-01T20:00:00Z,False,False,,,Coventry City,Ipswich Town,9,40,COV,IPS
-2645320,13,2026-12-02T19:30:00Z,False,False,,,Hull City,Nott'm Forest,88,17,HUL,NFO
-2645321,13,2026-12-02T19:30:00Z,False,False,,,Liverpool,Sunderland,14,56,LIV,SUN
-2645322,13,2026-12-02T19:30:00Z,False,False,,,Man City,Leeds,43,2,MCI,LEE
-2645323,13,2026-12-02T20:15:00Z,False,False,,,Newcastle,Man Utd,4,1,NEW,MUN
-2645324,13,2026-12-03T20:00:00Z,False,False,,,Spurs,Fulham,6,54,TOT,FUL
-2645325,14,2026-12-05T15:00:00Z,False,False,,,Bournemouth,Hull City,91,88,BOU,HUL
-2645326,14,2026-12-05T15:00:00Z,False,False,,,Aston Villa,Crystal Palace,7,31,AVL,CRY
-2645327,14,2026-12-05T20:00:00Z,False,False,,,Brentford,Man City,94,43,BRE,MCI
-2645328,14,2026-12-05T12:30:00Z,False,False,,,Chelsea,Liverpool,8,14,CHE,LIV
-2645329,14,2026-12-06T14:00:00Z,False,False,,,Everton,Fulham,11,54,EVE,FUL
-2645330,14,2026-12-05T15:00:00Z,False,False,,,Leeds,Ipswich Town,2,40,LEE,IPS
-2645331,14,2026-12-05T15:00:00Z,False,False,,,Man Utd,Coventry City,1,9,MUN,COV
-2645332,14,2026-12-06T14:00:00Z,False,False,,,Newcastle,Sunderland,4,56,NEW,SUN
-2645333,14,2026-12-05T17:30:00Z,False,False,,,Nott'm Forest,Brighton,17,36,NFO,BHA
-2645334,14,2026-12-06T16:30:00Z,False,False,,,Spurs,Arsenal,6,3,TOT,ARS
+2645305,12,2026-11-29T16:30:00Z,True,True,2.0,2.0,Arsenal,Man City,3,43,ARS,MCI
+2645306,12,2026-11-29T14:05:00Z,True,True,0.0,1.0,Brighton,Newcastle,36,4,BHA,NEW
+2645307,12,2026-11-29T14:05:00Z,True,True,2.0,3.0,Crystal Palace,Hull City,31,88,CRY,HUL
+2645308,12,2026-11-29T12:00:00Z,True,True,1.0,1.0,Everton,Liverpool,11,14,EVE,LIV
+2645309,12,2026-11-29T14:05:00Z,True,True,1.0,2.0,Fulham,Bournemouth,54,91,FUL,BOU
+2645310,12,2026-11-28T17:30:00Z,True,True,2.0,2.0,Ipswich Town,Aston Villa,40,7,IPS,AVL
+2645311,12,2026-11-28T15:00:00Z,True,True,3.0,0.0,Leeds,Coventry City,2,9,LEE,COV
+2645312,12,2026-11-28T15:00:00Z,True,True,0.0,4.0,Man Utd,Brentford,1,94,MUN,BRE
+2645313,12,2026-11-27T20:00:00Z,True,True,3.0,2.0,Nott'm Forest,Chelsea,17,8,NFO,CHE
+2645314,12,2026-11-29T14:05:00Z,True,True,0.0,2.0,Sunderland,Spurs,56,6,SUN,TOT
+2645315,13,2026-12-02T20:15:00Z,True,True,0.0,0.0,Bournemouth,Brighton,91,36,BOU,BHA
+2645316,13,2026-12-02T20:15:00Z,True,True,2.0,1.0,Aston Villa,Everton,7,11,AVL,EVE
+2645317,13,2026-12-02T20:15:00Z,True,True,1.0,1.0,Brentford,Arsenal,94,3,BRE,ARS
+2645318,13,2026-12-02T19:30:00Z,True,True,2.0,1.0,Chelsea,Crystal Palace,8,31,CHE,CRY
+2645319,13,2026-12-01T20:00:00Z,True,True,2.0,0.0,Coventry City,Ipswich Town,9,40,COV,IPS
+2645320,13,2026-12-02T19:30:00Z,True,True,1.0,1.0,Hull City,Nott'm Forest,88,17,HUL,NFO
+2645321,13,2026-12-02T19:30:00Z,True,True,2.0,1.0,Liverpool,Sunderland,14,56,LIV,SUN
+2645322,13,2026-12-02T19:30:00Z,True,True,2.0,0.0,Man City,Leeds,43,2,MCI,LEE
+2645323,13,2026-12-02T20:15:00Z,True,True,2.0,1.0,Newcastle,Man Utd,4,1,NEW,MUN
+2645324,13,2026-12-03T20:00:00Z,True,True,1.0,1.0,Spurs,Fulham,6,54,TOT,FUL
+2645325,14,2026-12-05T15:00:00Z,True,True,0.0,2.0,Bournemouth,Hull City,91,88,BOU,HUL
+2645326,14,2026-12-05T15:00:00Z,True,True,3.0,3.0,Aston Villa,Crystal Palace,7,31,AVL,CRY
+2645327,14,2026-12-05T20:00:00Z,True,True,1.0,1.0,Brentford,Man City,94,43,BRE,MCI
+2645328,14,2026-12-05T12:30:00Z,True,True,3.0,0.0,Chelsea,Liverpool,8,14,CHE,LIV
+2645329,14,2026-12-06T14:00:00Z,True,True,2.0,2.0,Everton,Fulham,11,54,EVE,FUL
+2645330,14,2026-12-05T15:00:00Z,True,True,2.0,1.0,Leeds,Ipswich Town,2,40,LEE,IPS
+2645331,14,2026-12-05T16:35:00Z,True,True,3.0,1.0,Man Utd,Coventry City,1,9,MUN,COV
+2645332,14,2026-12-06T14:00:00Z,True,True,0.0,1.0,Newcastle,Sunderland,4,56,NEW,SUN
+2645333,14,2026-12-05T17:30:00Z,True,True,0.0,0.0,Nott'm Forest,Brighton,17,36,NFO,BHA
+2645334,14,2026-12-06T16:30:00Z,True,True,1.0,1.0,Spurs,Arsenal,6,3,TOT,ARS
 2645335,15,2026-12-13T14:00:00Z,False,False,,,Arsenal,Bournemouth,3,91,ARS,BOU
 2645336,15,2026-12-13T14:00:00Z,False,False,,,Brighton,Everton,36,11,BHA,EVE
 2645337,15,2026-12-13T16:30:00Z,False,False,,,Coventry City,Aston Villa,9,7,COV,AVL
