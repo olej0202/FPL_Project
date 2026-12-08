@@ -5,10 +5,10 @@
 3,João_Pedro Junqueira de Jesus,transferred_in,18,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_8-110.png,João Pedro,False
 4,Bukayo_Saka,transferred_in,19,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_3-110.png,Saka,False
 5,Harvey_Barnes,transferred_out,19,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_4-110.png,Barnes,False
-6,António_João Pereira de Albuquerque Tavares da Silva,transferred_in,21,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_91-110.png,Silva,False
-7,James_Trafford,transferred_out,21,GKP,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_2-110.png,Trafford,False
-8,Nobel_Mendy,transferred_out,21,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_88-110.png,Mendy,False
-9,Zion_Suzuki,transferred_in,21,GKP,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_7-110.png,Suzuki,False
+6,Alexander_Isak,transferred_in,21,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_14-110.png,Isak,False
+7,António_João Pereira de Albuquerque Tavares da Silva,transferred_in,21,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_91-110.png,Silva,False
+8,Dominic_Calvert-Lewin,transferred_out,21,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_2-110.png,Calvert-Lewin,False
+9,Gabriel_dos Santos Magalhães,transferred_out,21,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_3-110.png,Gabriel,False
 10,Chris_Wood,transferred_in,22,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_17-110.png,Wood,False
 11,Cole_Palmer,transferred_out,22,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_8-110.png,Palmer,False
 12,Enzo_Le Fée,transferred_in,22,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_56-110.png,E.Le Fée,False
@@ -54,9 +54,9 @@
 52,James_Trafford,benched,17,GKP,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_2-110.png,Trafford,False
 53,Konstantinos_Tzolakis,playing,17,GKP,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_88-110.png,Tzolakis,False
 54,Marcus_Tavernier,playing,17,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_91-110.png,Tavernier,False
-55,Maxim_De Cuyper,benched,17,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_36-110.png,De Cuyper,False
+55,Maxim_De Cuyper,playing,17,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_36-110.png,De Cuyper,False
 56,Morgan_Gibbs-White,playing,17,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_17-110.png,Gibbs-White,False
-57,Nobel_Mendy,playing,17,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_88-110.png,Mendy,False
+57,Nobel_Mendy,benched,17,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_88-110.png,Mendy,False
 58,Thierno_Barry,playing,17,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_11-110.png,Barry,False
 59,Bobby_Thomas,playing,18,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_9-110.png,Thomas,False
 60,Cole_Palmer,playing,18,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_8-110.png,Palmer,True
@@ -89,7 +89,7 @@
 87,Nobel_Mendy,benched,19,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_88-110.png,Mendy,False
 88,Thierno_Barry,benched,19,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_11-110.png,Barry,False
 89,Bobby_Thomas,playing,20,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_9-110.png,Thomas,False
-90,Bukayo_Saka,playing,20,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_3-110.png,Saka,False
+90,Bukayo_Saka,playing,20,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_3-110.png,Saka,True
 91,Cole_Palmer,playing,20,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_8-110.png,Palmer,False
 92,Dominic_Calvert-Lewin,playing,20,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_2-110.png,Calvert-Lewin,False
 93,Florian_Wirtz,benched,20,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_14-110.png,Wirtz,False
@@ -100,36 +100,36 @@
 98,Konstantinos_Tzolakis,playing,20,GKP,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_88-110.png,Tzolakis,False
 99,Marcus_Tavernier,playing,20,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_91-110.png,Tavernier,False
 100,Maxim_De Cuyper,playing,20,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_36-110.png,De Cuyper,False
-101,Morgan_Gibbs-White,playing,20,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_17-110.png,Gibbs-White,True
+101,Morgan_Gibbs-White,playing,20,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_17-110.png,Gibbs-White,False
 102,Nobel_Mendy,benched,20,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_88-110.png,Mendy,False
 103,Thierno_Barry,playing,20,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_11-110.png,Barry,False
-104,António_João Pereira de Albuquerque Tavares da Silva,playing,21,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_91-110.png,Silva,False
-105,Bobby_Thomas,benched,21,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_9-110.png,Thomas,False
-106,Bukayo_Saka,playing,21,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_3-110.png,Saka,False
-107,Cole_Palmer,playing,21,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_8-110.png,Palmer,False
-108,Dominic_Calvert-Lewin,benched,21,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_2-110.png,Calvert-Lewin,False
+104,Alexander_Isak,playing,21,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_14-110.png,Isak,False
+105,António_João Pereira de Albuquerque Tavares da Silva,playing,21,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_91-110.png,Silva,False
+106,Bobby_Thomas,playing,21,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_9-110.png,Thomas,False
+107,Bukayo_Saka,playing,21,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_3-110.png,Saka,False
+108,Cole_Palmer,playing,21,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_8-110.png,Palmer,False
 109,Florian_Wirtz,playing,21,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_14-110.png,Wirtz,False
-110,Gabriel_dos Santos Magalhães,playing,21,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_3-110.png,Gabriel,False
-111,James_Hill,playing,21,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_91-110.png,Hill,False
+110,James_Hill,playing,21,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_91-110.png,Hill,False
+111,James_Trafford,benched,21,GKP,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_2-110.png,Trafford,False
 112,João_Pedro Junqueira de Jesus,playing,21,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_8-110.png,João Pedro,False
-113,Konstantinos_Tzolakis,benched,21,GKP,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_88-110.png,Tzolakis,False
+113,Konstantinos_Tzolakis,playing,21,GKP,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_88-110.png,Tzolakis,False
 114,Marcus_Tavernier,playing,21,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_91-110.png,Tavernier,True
 115,Maxim_De Cuyper,benched,21,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_36-110.png,De Cuyper,False
-116,Morgan_Gibbs-White,playing,21,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_17-110.png,Gibbs-White,False
-117,Thierno_Barry,playing,21,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_11-110.png,Barry,False
-118,Zion_Suzuki,playing,21,GKP,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_7-110.png,Suzuki,False
-119,António_João Pereira de Albuquerque Tavares da Silva,benched,22,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_91-110.png,Silva,False
-120,Bobby_Thomas,playing,22,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_9-110.png,Thomas,False
-121,Bukayo_Saka,playing,22,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_3-110.png,Saka,False
-122,Chris_Wood,playing,22,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_17-110.png,Wood,False
-123,Dominic_Calvert-Lewin,playing,22,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_2-110.png,Calvert-Lewin,False
+116,Morgan_Gibbs-White,benched,21,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_17-110.png,Gibbs-White,False
+117,Nobel_Mendy,benched,21,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_88-110.png,Mendy,False
+118,Thierno_Barry,playing,21,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_11-110.png,Barry,False
+119,Alexander_Isak,playing,22,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_14-110.png,Isak,False
+120,António_João Pereira de Albuquerque Tavares da Silva,benched,22,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_91-110.png,Silva,False
+121,Bobby_Thomas,playing,22,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_9-110.png,Thomas,False
+122,Bukayo_Saka,playing,22,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_3-110.png,Saka,False
+123,Chris_Wood,playing,22,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_17-110.png,Wood,False
 124,Enzo_Le Fée,playing,22,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_56-110.png,E.Le Fée,False
 125,Florian_Wirtz,playing,22,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_14-110.png,Wirtz,False
-126,Gabriel_dos Santos Magalhães,benched,22,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_3-110.png,Gabriel,False
-127,James_Hill,playing,22,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_91-110.png,Hill,False
+126,James_Hill,playing,22,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_91-110.png,Hill,False
+127,James_Trafford,benched,22,GKP,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_2-110.png,Trafford,False
 128,Konstantinos_Tzolakis,playing,22,GKP,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_88-110.png,Tzolakis,False
 129,Marcus_Tavernier,benched,22,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_91-110.png,Tavernier,False
 130,Maxim_De Cuyper,playing,22,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_36-110.png,De Cuyper,False
 131,Morgan_Gibbs-White,playing,22,MID,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_17-110.png,Gibbs-White,False
-132,Thierno_Barry,playing,22,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_11-110.png,Barry,True
-133,Zion_Suzuki,benched,22,GKP,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_7-110.png,Suzuki,False
+132,Nobel_Mendy,benched,22,DEF,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_88-110.png,Mendy,False
+133,Thierno_Barry,playing,22,FWD,https://fantasy.premierleague.com/dist/img/shirts/standard/shirt_11-110.png,Barry,True

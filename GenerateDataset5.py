@@ -1832,6 +1832,96 @@ def _add_cluster_history_features(
     return hist, newest
 
 
+def calculate_team_indices(
+    df,
+    long_window=30,
+    short_window=10,
+    home_away_window=15,
+    clip_upper=3.7,
+    form_weight=0.5,
+    opponent_weight=0.5,
+    home_away_weight=0.7,
+):
+    """Calculate the six replacement indices in the original row order."""
+    columns = [
+        "code", "kickoff_time", "XG", "XGC", "was_home",
+        "Offensive_Index", "Defensive_Index", "opponent",
+    ]
+    ratings = df[columns].copy()
+    ratings["_row_id"] = range(len(ratings))
+    ratings[["code", "opponent", "was_home"]] = ratings[
+        ["code", "opponent", "was_home"]
+    ].astype(int)
+    ratings["kickoff_time"] = pd.to_datetime(ratings["kickoff_time"], utc=True)
+
+    opponents = ratings[["code", "kickoff_time", "Offensive_Index", "Defensive_Index"]].rename(
+        columns={
+            "code": "opponent",
+            "Offensive_Index": "opponent_Offensive_Index",
+            "Defensive_Index": "opponent_Defensive_Index",
+        }
+    )
+    ratings = ratings.merge(
+        opponents, on=["opponent", "kickoff_time"], how="left", validate="many_to_one"
+    ).sort_values(["code", "kickoff_time"]).reset_index(drop=True)
+    ratings[["XG", "XGC"]] = ratings[["XG", "XGC"]].clip(lower=0.5, upper=clip_upper)
+
+    index_sources = {
+        "Offensive": ("XG", "opponent_Defensive_Index"),
+        "Defensive": ("XGC", "opponent_Offensive_Index"),
+    }
+    rolling_columns = ["XG", "XGC", "opponent_Offensive_Index", "opponent_Defensive_Index"]
+    grouped = ratings.groupby("code")[rolling_columns]
+    long_avg = grouped.transform(lambda values: values.rolling(long_window, min_periods=1).mean())
+    short_avg = grouped.transform(lambda values: values.rolling(short_window, min_periods=1).mean())
+    form_diff = (short_avg - long_avg) / long_avg.replace(0, np.nan)
+
+    indices = pd.DataFrame(index=ratings.index)
+    for target, (actual, opponent_index) in index_sources.items():
+        overall = long_avg[actual] * (
+            1 + form_diff[actual] * form_weight - form_diff[opponent_index] * opponent_weight
+        )
+        indices[f"{target}_Index_New"] = overall
+
+        venue_ratios = {}
+        for was_home in (1, 0):
+            metrics = [actual, opponent_index]
+            venue = ratings.loc[ratings["was_home"].eq(was_home), ["code", *metrics]].copy()
+            venue.loc[venue[metrics].isna().any(axis=1), metrics] = np.nan
+            rolling_sums = venue.groupby("code")[metrics].transform(
+                lambda values: values.rolling(home_away_window, min_periods=1).sum()
+            )
+            ratio = rolling_sums[actual] / rolling_sums[opponent_index].replace(0, np.nan)
+            venue_ratios[was_home] = ratio.reindex(ratings.index).groupby(ratings["code"]).ffill()
+
+        effect = (
+            venue_ratios[1] / venue_ratios[0].replace(0, np.nan) - 1
+        ) * home_away_weight
+        indices[f"{target}_Index_Home"] = overall * (2 * (1 + effect) / (2 + effect))
+        indices[f"{target}_Index_Away"] = overall * (2 / (2 + effect))
+
+    return indices.set_index(ratings["_row_id"]).sort_index().set_axis(df.index)
+
+
+def blend_team_indices(path="Team_data_transformed.csv"):
+    team_data = pd.read_csv(path, index_col=0)
+    new_indices = calculate_team_indices(team_data)
+    blend_columns = {
+        "Offensive_Index": "Offensive_Index_New",
+        "Defensive_Index": "Defensive_Index_New",
+        "XGH": "Offensive_Index_Home",
+        "XGA": "Offensive_Index_Away",
+        "XGCA": "Defensive_Index_Away",
+        "XGCH": "Defensive_Index_Home",
+    }
+    for column, new_column in blend_columns.items():
+        existing = team_data[column]
+        blended = 0.3 * existing + 0.7 * new_indices[new_column]
+        team_data[column] = blended.fillna(existing)
+
+    team_data.to_csv(path)
+
+
 def team_transformed2():
     team_df = pd.read_csv("Team_data_transformed.csv").iloc[:, 1:][
         ["XGC_avg", "XG_avg", "code", "kickoff_time", "XG", "XGC", "was_home",
@@ -1911,7 +2001,7 @@ def team_transformed2():
     ).reset_index(drop=True)
     unblended_debug_df.to_csv("Team_rating_indices_unblended_last.csv", index=False)
 
-    overall_weight = 0.45
+    overall_weight = 0.7
 
     team_transformed_df = pd.DataFrame()
     team_transformed_df_newest = pd.DataFrame()
@@ -2319,6 +2409,7 @@ def Understat_teams():
 def main_Transform():
     kmeans=make_Kmeans()
     Generate_team_data()
+    blend_team_indices()
     team_transformed2()
     team_transformed3()
     Understat_teams()
