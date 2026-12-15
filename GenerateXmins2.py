@@ -11,7 +11,8 @@ are resolved from data_dir (the script directory by default). GetXmins accepts
 the existing current_players, n_future, scenarios calling convention.
 
 Each head blends 50% NN and 50% XGBoost by default. Expected minutes are the
-blended P(minutes > 0) times blended minutes conditional on playing.
+blended P(minutes > 0) times minutes conditional on playing. For established
+goalkeepers the conditional estimate comes from comparable historical starts.
 NNs are trained here; XGBoost loads the winners from the supplied experiment.
 Histories retain real zeroes; only the conditional model's TARGETS exclude zero.
 Like the supplied model, each player's last two matches are validation/test;
@@ -174,6 +175,15 @@ def code_keys(series):
     return series.astype("string").str.strip().str.replace(r"\.0+$", "", regex=True)
 
 
+def goalkeeper_mask(frame):
+    position = frame.get("position", pd.Series("", index=frame.index))
+    by_position = position.astype("string").str.strip().str.upper().isin(["GK", "GKP"])
+    if "element_type" not in frame:
+        return by_position
+    element_type = pd.to_numeric(frame["element_type"], errors="coerce")
+    return element_type.eq(1).fillna(False) | (element_type.isna() & by_position)
+
+
 def load_data(cfg):
     current = pd.read_csv(cfg.path(cfg.current_players_path))
     require_columns(current, ["code", "name", "team_code"], "current_players")
@@ -183,7 +193,8 @@ def load_data(cfg):
     if current["_player"].duplicated().any() or current["name"].duplicated().any():
         raise ValueError("current_players must have unique codes and names")
     columns = pd.read_csv(cfg.path(cfg.history_path), nrows=0).columns
-    wanted = [c for c in ("name", "kickoff_time", "minutes", "team_code", "code_x", "code") if c in columns]
+    wanted = [c for c in ("name", "kickoff_time", "minutes", "team_code", "code_x", "code",
+                         "element_type", "position") if c in columns]
     history = pd.read_csv(cfg.path(cfg.history_path), usecols=wanted)
     require_columns(history, ["name", "kickoff_time", "minutes", "team_code"], "history")
     code_col = next((c for c in ("code_x", "code") if c in history), None)
@@ -313,6 +324,18 @@ def load_xgb_models(cfg):
     return tuple(models)
 
 
+def is_regular_keeper(minutes, teams, team, last_match, reference_date, cfg):
+    """Identify the current starter from recent matches, including DNPs."""
+    window = 5
+    if len(minutes) < window or not team or not (teams[-window:] == team).all():
+        return False
+    age = reference_date - last_match
+    if not pd.Timedelta(0) <= age <= pd.Timedelta(days=21):
+        return False
+    long_appearances = minutes[-window:] >= 0.75 * cfg.max_minutes
+    return long_appearances[-2:].all() and long_appearances.sum() >= 4
+
+
 def build_datasets(history, cfg):
     rows = {key: [] for key in ("train", "validation", "test")}
     for _, player in history.groupby("_player", sort=False):
@@ -322,17 +345,25 @@ def build_datasets(history, cfg):
         if n < cfg.min_observations:
             continue
         totals = np.cumsum(values)
+        keepers = goalkeeper_mask(player).to_numpy(dtype=bool)
+        if keepers.any():
+            teams = code_keys(player["team_code"]).fillna("").to_numpy()
+            keeper_dates = player["kickoff_time"].to_numpy()
         for i in range(1, n):
             if totals[i - 1] < cfg.min_historical_minutes:
                 continue
             split = "test" if i == n - 1 else "validation" if i == n - 2 else "train"
-            rows[split].append((create_history(values, i, cfg, dates, dates[i] if dates is not None else None), values[i], player.iloc[i]))
+            regular_keeper = keepers[i] and is_regular_keeper(
+                values[:i], teams[:i], teams[i], keeper_dates[i - 1], keeper_dates[i], cfg)
+            rows[split].append((create_history(values, i, cfg, dates, dates[i] if dates is not None else None),
+                                values[i], player.iloc[i], regular_keeper))
     datasets = {}
     for split, records in rows.items():
         shape = (-1, cfg.history_length, 2) if cfg.nn_features_per_match == 2 else (-1, cfg.history_length)
         x = np.asarray([r[0] for r in records], dtype=np.float32).reshape(shape)
         y = np.asarray([r[1] for r in records], dtype=np.float32)
         metadata = pd.DataFrame([r[2] for r in records]).reset_index(drop=True)
+        metadata["_regular_keeper"] = np.asarray([r[3] for r in records], dtype=bool)
         datasets[split] = (x, y, metadata)
     return datasets
 
@@ -421,7 +452,13 @@ def predict_combined(models, xgb_models, histories, xgb_histories, cfg):
     return weight * nn_p + (1 - weight) * xgb_p, weight * nn_m + (1 - weight) * xgb_m, components
 
 
-def evaluate(models, datasets, cfg, xgb_models=None, xgb_histories=None):
+def fit_keeper_minutes(datasets):
+    _, actual, meta = datasets["train"]
+    played = actual[meta["_regular_keeper"].to_numpy() & (actual > 0)]
+    return float(played.mean(dtype=np.float64)) if len(played) else None
+
+
+def evaluate(models, datasets, cfg, xgb_models=None, xgb_histories=None, *, keeper_minutes=None):
     from sklearn.metrics import log_loss, roc_auc_score
 
     x, y, meta = datasets["test"]
@@ -429,6 +466,13 @@ def evaluate(models, datasets, cfg, xgb_models=None, xgb_histories=None):
         warnings.warn("No eligible test rows")
         return
     p, m, components = predict_combined(models, xgb_models, x, xgb_histories, cfg)
+    keeper_metrics = {}
+    if keeper_minutes is not None and meta["_regular_keeper"].any():
+        keepers = meta["_regular_keeper"].to_numpy()
+        keeper_metrics["regular_keeper_baseline_mae"] = float(np.mean(np.abs(y[keepers] - p[keepers] * m[keepers])))
+        m = np.where(keepers, keeper_minutes, m)
+        keeper_metrics["regular_keeper_mae"] = float(np.mean(np.abs(y[keepers] - p[keepers] * m[keepers])))
+        keeper_metrics["regular_keeper_test_rows"] = int(keepers.sum())
     actual_play = (y > 0).astype(int)
     metrics = {"expected_minutes_mae": float(np.mean(np.abs(y - p * m))),
                "expected_minutes_rmse": float(np.sqrt(np.mean((y - p * m) ** 2))),
@@ -437,6 +481,7 @@ def evaluate(models, datasets, cfg, xgb_models=None, xgb_histories=None):
         metrics["play_auc"] = float(roc_auc_score(actual_play, p))
     if (y > 0).any():
         metrics["conditional_minutes_mae"] = float(np.mean(np.abs(y[y > 0] - m[y > 0])))
+    metrics.update(keeper_metrics)
     print("Holdout metrics:", json.dumps(metrics, indent=2), flush=True)
     if cfg.test_output_path:
         result = meta[["name", "team_code", "kickoff_time"]].copy()
@@ -451,32 +496,50 @@ def neural_predictions(current, history, cfg):
     """Build the combined baseline before availability/scenario adjustments."""
     groups = dict(tuple(history.groupby("_player", sort=False)))
     histories, summaries = [], []
-    nn_reference_date = as_of_time(cfg).normalize()
+    reference_date = as_of_time(cfg)
+    nn_reference_date = reference_date.normalize()
+    current = current.assign(_is_goalkeeper=goalkeeper_mask(current), _team_key=code_keys(current["team_code"]))
     for row in current.to_dict("records"):
         player = groups.get(row["_player"], history.iloc[:0])
         values = player["minutes"].to_numpy(dtype=float)
+        last_match = player["kickoff_time"].max()
         histories.append(create_history(values, len(values), cfg, player["kickoff_time"], nn_reference_date))
-        summaries.append({"last_known_date": player["kickoff_time"].max(),
+        regular_keeper = row["_is_goalkeeper"] and is_regular_keeper(
+            values, code_keys(player["team_code"]).fillna("").to_numpy(), row["_team_key"],
+            last_match, reference_date, cfg)
+        summaries.append({"last_known_date": last_match, "_regular_keeper": regular_keeper,
                           "total_known_minutes": values.sum(), "history_matches": len(values),
                           "last5_avg_incl_zeros": float(values[-cfg.last_average_window:].mean()) if len(values) else 0.0})
     base = pd.concat([current.reset_index(drop=True), pd.DataFrame(summaries)], axis=1)
     x = np.asarray(histories, dtype=np.float32)
     datasets = build_datasets(history, cfg)
+    keeper_minutes = fit_keeper_minutes(datasets)
     # Validate/load saved models before spending time training neural networks.
     xgb_models = load_xgb_models(cfg)
     xgb_current = xgb_validation = xgb_test = None
     if xgb_models is not None:
-        xgb_current = xgb_histories_for_rows(history, current, cfg, as_of_time(cfg))
+        xgb_current = xgb_histories_for_rows(history, current, cfg, reference_date)
         xgb_validation = xgb_histories_for_rows(history, datasets["validation"][2], cfg)
         xgb_test = xgb_histories_for_rows(history, datasets["test"][2], cfg)
     models = train_models(datasets, cfg)
-    evaluate(models, datasets, cfg, xgb_models, xgb_test)
+    evaluate(models, datasets, cfg, xgb_models, xgb_test, keeper_minutes=keeper_minutes)
     p, m, components = predict_combined(models, xgb_models, x, xgb_current, cfg)
-    vx, vy, _ = datasets["validation"]
-    _, vm, _ = predict_combined(models, xgb_models, vx[vy > 0],
-        xgb_validation[vy > 0] if xgb_validation is not None else None, cfg)
-    residual_variance = float(np.mean((vy[vy > 0] - vm) ** 2))
+    m = m.copy()  # Keep the raw model component intact when the NN is used on its own.
+    vx, vy, validation = datasets["validation"]
+    validation_played = vy > 0
+    actual_minutes = vy[validation_played]
+    _, vm, _ = predict_combined(models, xgb_models, vx[validation_played],
+        xgb_validation[validation_played] if xgb_validation is not None else None, cfg)
     base["prediction_source"] = "neural_models" if cfg.neural_weight == 1 else "nn_xgboost_ensemble"
+    residual_variance = float(np.mean((actual_minutes - vm) ** 2))
+    if keeper_minutes is not None:
+        regular_keepers = base["_regular_keeper"].to_numpy()
+        m[regular_keepers] = keeper_minutes
+        base.loc[regular_keepers, "prediction_source"] = "keeper_starter_calibration"
+        keeper_targets = validation.loc[validation_played, "_regular_keeper"].to_numpy()
+        if keeper_targets.any():
+            keeper_variance = float(np.mean((actual_minutes[keeper_targets] - keeper_minutes) ** 2))
+            residual_variance = np.where(regular_keepers, keeper_variance, residual_variance)
     fallback = base["history_matches"].eq(0).to_numpy()
     p[fallback], m[fallback] = cfg.no_history_prob_play, cfg.no_history_minutes
     base.loc[fallback, "prediction_source"] = "no_history_fallback"
@@ -620,6 +683,9 @@ def adjust_team_minutes(out, cfg):
     out["Final_minutes_Adjusted"] = minutes
     out["GW_team_Final_minutes_Adjusted_sum"] = out.groupby(["GW", "team_code"])["Final_minutes_Adjusted"].transform("sum")
     eligible = minutes.between(cfg.adjustment_min_minutes, cfg.adjustment_max_minutes) & out["minutes_multiplier"].gt(0)
+    # A team-wide minutes deficit says little about who will play in goal.
+    if "_is_goalkeeper" in out:
+        eligible &= ~out["_is_goalkeeper"]
     weights = (cfg.adjustment_minutes_share * np.maximum(0, cfg.adjustment_max_minutes - np.maximum(cfg.adjustment_minutes_floor, minutes)) ** cfg.adjustment_minutes_power
                + (1 - cfg.adjustment_minutes_share) * np.maximum(cfg.adjustment_uncertainty_floor, out["prediction_uncertainty_minutes"]) ** cfg.adjustment_uncertainty_power)
     out["Final_minutes_Adjusted_weight"] = np.where(eligible & cfg.apply_team_adjustment, weights, 0.0)

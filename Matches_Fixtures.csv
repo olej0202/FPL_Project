@@ -139,16 +139,16 @@ Fix_ID,GW,kickoff_time,started,finished,team_h_score,team_a_score,HomeTeam,AwayT
 2645332,14,2026-12-06T14:00:00Z,True,True,0.0,1.0,Newcastle,Sunderland,4,56,NEW,SUN
 2645333,14,2026-12-05T17:30:00Z,True,True,0.0,0.0,Nott'm Forest,Brighton,17,36,NFO,BHA
 2645334,14,2026-12-06T16:30:00Z,True,True,1.0,1.0,Spurs,Arsenal,6,3,TOT,ARS
-2645335,15,2026-12-13T14:00:00Z,False,False,,,Arsenal,Bournemouth,3,91,ARS,BOU
-2645336,15,2026-12-13T14:00:00Z,False,False,,,Brighton,Everton,36,11,BHA,EVE
-2645337,15,2026-12-13T16:30:00Z,False,False,,,Coventry City,Aston Villa,9,7,COV,AVL
-2645338,15,2026-12-13T19:00:00Z,False,False,,,Crystal Palace,Man Utd,31,1,CRY,MUN
-2645339,15,2026-12-12T15:00:00Z,False,False,,,Fulham,Brentford,54,94,FUL,BRE
-2645340,15,2026-12-14T20:00:00Z,False,False,,,Hull City,Spurs,88,6,HUL,TOT
-2645341,15,2026-12-12T15:00:00Z,False,False,,,Ipswich Town,Newcastle,40,4,IPS,NEW
-2645342,15,2026-12-12T15:00:00Z,False,False,,,Liverpool,Leeds,14,2,LIV,LEE
-2645343,15,2026-12-12T17:30:00Z,False,False,,,Man City,Chelsea,43,8,MCI,CHE
-2645344,15,2026-12-13T14:00:00Z,False,False,,,Sunderland,Nott'm Forest,56,17,SUN,NFO
+2645335,15,2026-12-13T14:00:00Z,True,True,4.0,1.0,Arsenal,Bournemouth,3,91,ARS,BOU
+2645336,15,2026-12-13T14:00:00Z,True,True,2.0,1.0,Brighton,Everton,36,11,BHA,EVE
+2645337,15,2026-12-13T16:30:00Z,True,True,0.0,6.0,Coventry City,Aston Villa,9,7,COV,AVL
+2645338,15,2026-12-13T19:00:00Z,True,True,2.0,1.0,Crystal Palace,Man Utd,31,1,CRY,MUN
+2645339,15,2026-12-12T15:00:00Z,True,True,0.0,2.0,Fulham,Brentford,54,94,FUL,BRE
+2645340,15,2026-12-14T20:00:00Z,True,True,2.0,0.0,Hull City,Spurs,88,6,HUL,TOT
+2645341,15,2026-12-12T15:00:00Z,True,True,0.0,3.0,Ipswich Town,Newcastle,40,4,IPS,NEW
+2645342,15,2026-12-12T15:00:00Z,True,True,0.0,0.0,Liverpool,Leeds,14,2,LIV,LEE
+2645343,15,2026-12-12T17:30:00Z,True,True,3.0,3.0,Man City,Chelsea,43,8,MCI,CHE
+2645344,15,2026-12-13T14:00:00Z,True,True,2.0,2.0,Sunderland,Nott'm Forest,56,17,SUN,NFO
 2645345,16,2026-12-19T15:00:00Z,False,False,,,Bournemouth,Coventry City,91,9,BOU,COV
 2645346,16,2026-12-20T16:30:00Z,False,False,,,Arsenal,Man Utd,3,1,ARS,MUN
 2645347,16,2026-12-19T12:30:00Z,False,False,,,Brentford,Newcastle,94,4,BRE,NEW
