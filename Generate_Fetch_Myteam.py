@@ -6,6 +6,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 BASE_URL = "https://fantasy.premierleague.com/api"
+AFCON_TOPUP_EVENT_BY_SEASON = {"25": 16}
 
 FPL_SESSION = requests.Session()
 FPL_SESSION.headers.update({
@@ -149,24 +150,14 @@ def compute_free_transfers(
     history_current,
     chips_by_event,
     max_ft: int = 5,
-    afcon_topup_event: Optional[int] = 16,
+    afcon_topup_event: Optional[int] = None,
 ) -> Dict[int, Dict[str, int]]:
-    """
-    Your requested rules:
+    """Track unused transfers carried over from each published gameweek.
 
-    - The first played event starts with 1 free transfer and carries over 0.
-    - For each round:
-        free_end = min(
-            5,
-            free_start - 1                        if chip_name in (wildcard, freehit)
-            else free_start - event_transfers
-        )
-      (and clamp to >= 0)
-    - Next round:
-        free_start[next] = min(5, free_end_prev + 1)
-
-    - Optional: AFCON top-up event sets free_start = max_ft for that event (if provided).
-      (kept because your function signature includes it)
+    The first deadline carries over zero. Each later gameweek adds one free
+    transfer up to the cap. Wildcard and Free Hit consume the weekly transfer
+    and preserve the previously saved transfers. An explicit AFCON gameweek
+    tops up the starting balance to the cap for that event.
     """
     history_sorted = sorted(history_current, key=lambda row: row["event"])
     result: Dict[int, Dict[str, int]] = {}
@@ -189,7 +180,6 @@ def compute_free_transfers(
         else:
             free_start = min(max_ft, prev_free_end + 1)
 
-        # AFCON top-up override (if you want it)
         if afcon_topup_event is not None and event_id == afcon_topup_event:
             free_start = max_ft
 
@@ -237,7 +227,7 @@ def compute_planning_transfer_state(
     target_event_id: int,
     active_chip: Optional[str] = None,
     max_ft: int = 5,
-    afcon_topup_event: Optional[int] = 16,
+    afcon_topup_event: Optional[int] = None,
 ) -> Dict[str, Any]:
     ft_info = compute_free_transfers(
         history_current,
@@ -426,7 +416,7 @@ def build_team_dataframe(entry_id: int, include_freehit_team: bool = False) -> p
         event_id,
         active_chip=active_chip,
         max_ft=5,
-        afcon_topup_event=16,
+        afcon_topup_event=AFCON_TOPUP_EVENT_BY_SEASON.get(str(current_season)),
     )
     print(transfer_state["ft_info"])
     saved_transfers = int(transfer_state["saved_transfers"])
