@@ -102,7 +102,7 @@ def Data_Transformation(n_points_in_future, current_fixture_path,current_player_
     Generate_Understat_dataset(current_player_path,run_player_pos)
     Generate_Shots_data(Understat_path,Understat_shots_path,current_player_path,current_team_path)
     team_data(current_team_path)
-    GetXmins2(current_player_path, time_list, scenarios=Manual_min,config_path=Path(__file__).with_name("GenerateXmins2.config.json"))
+    #GetXmins2(current_player_path, time_list, scenarios=Manual_min,config_path=Path(__file__).with_name("GenerateXmins2.config.json"))
     GeneratePlayerData(time_list, current_fixture_path,current_player_path,current_team_path)
 
     
@@ -310,7 +310,7 @@ def Main_Orchestration():
     full_simulator_player_output_path_25="SImulator/Full_simulator_player.csv"
     #current_raw_data_path="Raw_Data_24\Fantasy_season_2024_data.csv"
     # Get_times bruker den lagrede kampfilen. Kjør eventuell uthenting før dette steget.
-    #Data_Extraction(season,is_new_season,has_been_error)
+    
     time_list=Get_times(current_fixture_path,n_points_in_future)
     GW_list_wildcard=time_list
     if not len(time_list):
@@ -322,7 +322,7 @@ def Main_Orchestration():
     
     print(time_list)
 
-
+    Data_Extraction(season,is_new_season,has_been_error)
     # Transformasjon
     Data_Transformation(n_points_in_future, current_fixture_path,current_player_path,current_team_path,time_list,run_player_pos,Understat_path,Understat_shots_path)
     # Prediksjoner

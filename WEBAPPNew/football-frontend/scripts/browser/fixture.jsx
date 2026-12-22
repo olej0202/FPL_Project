@@ -12,7 +12,10 @@ window.__requests = [];
 window.__savedOptimizations = [];
 window.alert = message => { throw new Error(message); };
 window.confirm = () => true;
-localStorage.clear();
+// Keep the theme when reloading the isolated browser profile.
+for (const key of Object.keys(localStorage)) {
+  if (key !== 'fpl_theme') localStorage.removeItem(key);
+}
 localStorage.setItem('fpl_auth_token_v1', 'local-guest.browser-test');
 localStorage.setItem('fpl_auth_provider_v1', 'guest');
 localStorage.setItem('fpl_guest_recent_team_ids_v1', JSON.stringify([2440, 46805]));

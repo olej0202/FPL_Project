@@ -5,7 +5,7 @@ export function TopStat({ icon: Icon, label, value }) {
   return (
     <div
       className="rounded-2xl px-4 py-3"
-      style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(248,250,252,0.82)" }}
+      style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(var(--subtle-rgb),0.82)" }}
     >
       <div className="flex items-center gap-2 text-[11px] uppercase tracking-wide" style={{ color: PALETTE.muted }}>
         <Icon size={14} className="lucide-icon" />
@@ -37,8 +37,8 @@ export function ModelButton({ active, disabled, onClick, icon: Icon, children })
       className="gold-ring min-w-0 w-full inline-flex items-center justify-center gap-2 px-3 py-3 rounded-2xl text-xs sm:text-sm border transition text-center leading-tight whitespace-normal"
       style={{
         border: disabled ? `1px solid ${PALETTE.border}` : active ? `1px solid ${PALETTE.gold}` : `1px solid ${PALETTE.border}`,
-        background: disabled ? "rgba(248,250,252,0.84)" : active ? `linear-gradient(135deg, ${PALETTE.gold}, ${PALETTE.goldSoft})` : "rgba(248,250,252,0.92)",
-        color: disabled ? "#6b7280" : active ? "#0f172a" : PALETTE.beige,
+        background: disabled ? "rgba(var(--subtle-rgb),0.84)" : active ? `linear-gradient(135deg, ${PALETTE.gold}, ${PALETTE.goldSoft})` : "rgba(var(--subtle-rgb),0.92)",
+        color: disabled ? "var(--dim-text, #6b7280)" : active ? "#0f172a" : PALETTE.beige,
         cursor: disabled ? "not-allowed" : "pointer",
       }}
     >
@@ -64,7 +64,7 @@ export function ChipSelect({ label, show, onShow, onHide, value, onChange, minGW
             style={{
               colorScheme: "dark",
               border: `1px solid ${PALETTE.border}`,
-              backgroundColor: "rgba(248,250,252,0.94)",
+              backgroundColor: "rgba(var(--subtle-rgb),0.94)",
               color: PALETTE.beige,
             }}
             className="gold-ring w-full h-12 pl-3 pr-10 rounded-2xl text-sm outline-none"
@@ -91,7 +91,7 @@ export function ChipSelect({ label, show, onShow, onHide, value, onChange, minGW
           onClick={onShow}
           type="button"
           className="gold-ring min-w-0 h-auto min-h-[48px] w-full inline-flex items-center justify-center gap-2 rounded-2xl text-sm text-center leading-tight whitespace-normal px-3 py-2"
-          style={{ border: `1px dashed ${PALETTE.gold}`, backgroundColor: "rgba(248,250,252,0.95)", color: PALETTE.gold }}
+          style={{ border: `1px dashed ${PALETTE.gold}`, backgroundColor: "rgba(var(--subtle-rgb),0.95)", color: PALETTE.gold }}
         >
           <Icon size={15} className="lucide-icon" />
           {addLabel}
@@ -120,7 +120,7 @@ export function PreferenceSlider({ title, icon: Icon, value, setValue, min, max,
         ))}
       </div>
 
-      <div className="h-12 rounded-xl px-3 flex items-center" style={{ backgroundColor: "rgba(248,250,252,0.95)", border: `1px solid ${PALETTE.border}` }}>
+      <div className="h-12 rounded-xl px-3 flex items-center" style={{ backgroundColor: "rgba(var(--subtle-rgb),0.95)", border: `1px solid ${PALETTE.border}` }}>
         <input
           type="range"
           min={min}
@@ -133,7 +133,7 @@ export function PreferenceSlider({ title, icon: Icon, value, setValue, min, max,
           style={{
             WebkitAppearance: "none",
             height: 6,
-            background: `linear-gradient(to right, ${PALETTE.gold} 0%, ${PALETTE.gold} ${fillPercent}%, #cbd5e1 ${fillPercent}%, #cbd5e1 100%)`,
+            background: `linear-gradient(to right, ${PALETTE.gold} 0%, ${PALETTE.gold} ${fillPercent}%, var(--line-strong) ${fillPercent}%, var(--line-strong) 100%)`,
             borderRadius: 999,
           }}
         />
@@ -151,7 +151,7 @@ export function IconButton({ ariaLabel, onClick, label }) {
       aria-label={ariaLabel}
       onClick={onClick}
       className="gold-ring inline-flex items-center justify-center w-8 h-8 rounded-full text-sm leading-none"
-      style={{ border: `1px solid ${PALETTE.border}`, backgroundColor: "rgba(248,250,252,0.95)", color: PALETTE.gold }}
+      style={{ border: `1px solid ${PALETTE.border}`, backgroundColor: "rgba(var(--subtle-rgb),0.95)", color: PALETTE.gold }}
     >
       {label}
     </button>
@@ -166,7 +166,7 @@ export function MiniPill({ active, onClick, children }) {
       className="gold-ring max-w-full px-3 py-2 text-[11px] font-semibold transition rounded-full whitespace-normal break-words text-center leading-tight"
       style={{
         border: `1px solid ${PALETTE.gold}`,
-        background: active ? `linear-gradient(135deg, ${PALETTE.gold}, ${PALETTE.goldSoft})` : "rgba(248,250,252,0.88)",
+        background: active ? `linear-gradient(135deg, ${PALETTE.gold}, ${PALETTE.goldSoft})` : "rgba(var(--subtle-rgb),0.88)",
         color: active ? "#0f172a" : PALETTE.gold,
       }}
     >

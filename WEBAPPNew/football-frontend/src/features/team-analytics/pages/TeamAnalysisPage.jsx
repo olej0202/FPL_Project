@@ -205,8 +205,8 @@ const norm = (data || []).map((d, i) => {
   const selectStyles = {
     control: (base, state) => ({
       ...base,
-      backgroundColor: "#ffffff",
-      borderColor: state.isFocused ? "#76AFA0" : "#cbd5e1",
+      backgroundColor: "var(--color-surface)",
+      borderColor: state.isFocused ? "#76AFA0" : "var(--line-strong)",
       boxShadow: "none",
       ":hover": { borderColor: "#76AFA0" },
       minHeight: 42,
@@ -214,31 +214,31 @@ const norm = (data || []).map((d, i) => {
     valueContainer: (base) => ({ ...base, padding: "2px 8px" }),
     menu: (base) => ({
       ...base,
-      backgroundColor: "#ffffff",
-      border: "1px solid #cbd5e1",
+      backgroundColor: "var(--color-surface)",
+      border: "1px solid var(--line-strong)",
     }),
     menuPortal: (base) => ({ ...base, zIndex: 50 }),
     option: (base, state) => ({
       ...base,
-      backgroundColor: state.isFocused ? "#f1f5f9" : "transparent",
-      color: "#1e293b",
-      ":active": { backgroundColor: "#e2e8f0" },
+      backgroundColor: state.isFocused ? "var(--surface-raised)" : "transparent",
+      color: "var(--text-heading)",
+      ":active": { backgroundColor: "var(--surface-layer)" },
     }),
     multiValue: (base) => ({
       ...base,
       backgroundColor: "rgba(118,175,160,0.16)",
       border: "1px solid #b7ddd3",
     }),
-    multiValueLabel: (base) => ({ ...base, color: "#166534" }),
+    multiValueLabel: (base) => ({ ...base, color: "var(--positive-text, #166534)" }),
     multiValueRemove: (base) => ({
       ...base,
-      color: "#166534",
-      ":hover": { backgroundColor: "#76AFA0", color: "#ffffff" },
+      color: "var(--positive-text, #166534)",
+      ":hover": { backgroundColor: "#76AFA0", color: "var(--on-accent, #ffffff)" },
     }),
-    placeholder: (base) => ({ ...base, color: "#64748b" }),
-    input: (base) => ({ ...base, color: "#1e293b" }),
-    singleValue: (base) => ({ ...base, color: "#1e293b" }),
-    indicatorsContainer: (base) => ({ ...base, color: "#64748b" }),
+    placeholder: (base) => ({ ...base, color: "var(--color-muted)" }),
+    input: (base) => ({ ...base, color: "var(--text-heading)" }),
+    singleValue: (base) => ({ ...base, color: "var(--text-heading)" }),
+    indicatorsContainer: (base) => ({ ...base, color: "var(--color-muted)" }),
   };
 
   const Option = (props) => (
@@ -715,7 +715,7 @@ useEffect(() => {
           <div className="px-0 pb-0">
             <ResponsiveContainer width="100%" height={320}>
               <RLineChart data={chartData} margin={{ top: 8, right: 0, bottom: 4, left: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
                 <XAxis
                   dataKey="time"
                   tick={{ fontSize: 10 }}
@@ -725,9 +725,9 @@ useEffect(() => {
                 <YAxis hide stroke="#94a3b8" />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#ffffff",
-                    color: "#1e293b",
-                    border: "1px solid #cbd5e1",
+                    backgroundColor: "var(--color-surface)",
+                    color: "var(--text-heading)",
+                    border: "1px solid var(--line-strong)",
                   }}
                   formatter={(v) => (typeof v === "number" ? v.toFixed(2) : v)}
                   labelFormatter={(label) => new Date(label).toLocaleString()}

@@ -234,7 +234,7 @@ export function PlayerRow({
                   }`}
                   style={{
                     borderColor: "rgba(95,143,123,0.35)",
-                    background: "rgba(248,250,252,0.92)",
+                    background: "rgba(var(--subtle-rgb),0.92)",
                     color: PALETTE.gold,
                   }}
                 >
@@ -256,7 +256,7 @@ export function PosPill({ pos }) {
   return (
     <span
       className="text-[10px] font-bold px-2 py-1 rounded-full"
-      style={{ border: `1px solid rgba(148,163,184,0.35)`, backgroundColor: "rgba(248,250,252,0.9)", color: PALETTE.gold, letterSpacing: "0.08em" }}
+      style={{ border: `1px solid rgba(148,163,184,0.35)`, backgroundColor: "rgba(var(--subtle-rgb),0.9)", color: PALETTE.gold, letterSpacing: "0.08em" }}
     >
       {t.label}
     </span>
@@ -283,7 +283,7 @@ export function PlayerChip({ p, side, navigate, toggleBan, bannedList }) {
             type="button"
             onClick={() => toggleBan(p.Name)}
             className="gold-ring absolute -top-2 -right-2 rounded-full p-1"
-            style={{ backgroundColor: "rgba(248,250,252,0.92)", border: "1px solid rgba(148,163,184,0.35)" }}
+            style={{ backgroundColor: "rgba(var(--subtle-rgb),0.92)", border: "1px solid rgba(148,163,184,0.35)" }}
             aria-label={`Toggle unwanted for ${p.web_name}`}
             title="Toggle unwanted"
           >
@@ -345,7 +345,7 @@ export function TransferRow({
         <div className="col-span-2 flex items-center justify-center">
           <div
             className="w-10 h-10 rounded-full flex items-center justify-center"
-            style={{ backgroundColor: "rgba(248,250,252,0.8)", border: `1px solid rgba(95,143,123,0.35)`, color: PALETTE.gold }}
+            style={{ backgroundColor: "rgba(var(--subtle-rgb),0.8)", border: `1px solid rgba(95,143,123,0.35)`, color: PALETTE.gold }}
           >
             <ArrowRight size={18} className="lucide-icon" />
           </div>
@@ -381,7 +381,7 @@ export function TransferRow({
           className="gold-ring inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold transition"
           style={{
             border: `1px solid ${hasChartData ? PALETTE.gold : PALETTE.border}`,
-            background: hasChartData ? "rgba(95,143,123,0.08)" : "rgba(248,250,252,0.8)",
+            background: hasChartData ? "rgba(95,143,123,0.08)" : "rgba(var(--subtle-rgb),0.8)",
             color: hasChartData ? PALETTE.gold : PALETTE.muted,
             cursor: hasChartData ? "pointer" : "not-allowed",
           }}
@@ -401,7 +401,7 @@ export function TransferRow({
           className="mt-3 rounded-[20px] p-3 sm:p-4"
           style={{
             border: `1px solid ${PALETTE.border}`,
-            background: "linear-gradient(145deg, rgba(255,255,255,0.96), rgba(241,245,249,0.9))",
+            background: "linear-gradient(145deg, rgba(var(--surface-rgb),0.96), rgba(var(--raised-rgb),0.9))",
           }}
         >
           <div className="mb-3 flex flex-wrap items-center gap-2 text-[11px]" style={{ color: PALETTE.muted }}>
@@ -471,7 +471,7 @@ export function TransferChartTooltip({ active, payload, label }) {
     <div
       className="rounded-2xl px-3 py-2 text-xs shadow-xl"
       style={{
-        background: "rgba(255,255,255,0.98)",
+        background: "rgba(var(--surface-rgb),0.98)",
         border: `1px solid ${PALETTE.border}`,
         color: PALETTE.text,
       }}

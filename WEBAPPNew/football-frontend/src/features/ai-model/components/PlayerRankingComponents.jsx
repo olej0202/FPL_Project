@@ -34,7 +34,7 @@ export const PlayerRow = React.memo(function PlayerRow({
   pointBarRanges,
   compact,
 }) {
-  const priceColor = row.priceChangePercent > 0 ? "#15803d" : row.priceChangePercent < 0 ? "#b91c1c" : "#64748b";
+  const priceColor = row.priceChangePercent > 0 ? "var(--positive-text, #15803d)" : row.priceChangePercent < 0 ? "var(--danger-text, #b91c1c)" : "var(--color-muted)";
   const change = Number.isFinite(row.priceChangePercent) ? `${row.priceChangePercent.toFixed(1)}%` : "-";
   const ownership = Number.isFinite(row.selected) ? `${row.selected.toFixed(1)}%` : "-";
 
@@ -52,7 +52,7 @@ export const PlayerRow = React.memo(function PlayerRow({
       aria-label={`Open player details for ${row.displayName}`}
       className="cursor-pointer"
       style={{
-        background: idx % 2 === 0 ? "#ffffff" : "#f8fafc",
+        background: idx % 2 === 0 ? "var(--color-surface)" : "var(--surface-subtle)",
       }}
     >
       {compact ? (
@@ -76,8 +76,8 @@ export const PlayerRow = React.memo(function PlayerRow({
           <td
             className="sticky left-0 z-[1] w-[140px] max-w-[140px] px-3 py-3 font-semibold sm:w-[220px] sm:max-w-[220px] sm:px-4"
             style={{
-              background: idx % 2 === 0 ? "#ffffff" : "#f8fafc",
-              borderBottom: "1px solid #e2e8f0",
+              background: idx % 2 === 0 ? "var(--color-surface)" : "var(--surface-subtle)",
+              borderBottom: "1px solid var(--line)",
             }}
           >
             <div className="truncate text-[13px] sm:text-sm" title={row.displayName}>
@@ -85,29 +85,29 @@ export const PlayerRow = React.memo(function PlayerRow({
             </div>
           </td>
 
-          <td className="px-4 py-3" style={{ borderBottom: "1px solid #e2e8f0" }}>
+          <td className="px-4 py-3" style={{ borderBottom: "1px solid var(--line)" }}>
             {row.position || "-"}
           </td>
 
-          <td className="px-4 py-3" style={{ borderBottom: "1px solid #e2e8f0" }}>
+          <td className="px-4 py-3" style={{ borderBottom: "1px solid var(--line)" }}>
             <div className="inline-flex items-center gap-2">
               <TeamColorDot teamName={row.teamName} />
               <span>{row.teamName || row.teamCode || "-"}</span>
             </div>
           </td>
 
-          <td className="px-4 py-3 text-right" style={{ borderBottom: "1px solid #e2e8f0" }}>
+          <td className="px-4 py-3 text-right" style={{ borderBottom: "1px solid var(--line)" }}>
             {Number.isFinite(row.value) ? formatPrice(row.value) : "-"}
           </td>
 
-          <td className="px-4 py-3 text-right" style={{ borderBottom: "1px solid #e2e8f0" }}>
+          <td className="px-4 py-3 text-right" style={{ borderBottom: "1px solid var(--line)" }}>
             {ownership}
           </td>
 
           <td
             className="px-4 py-3 text-right font-semibold"
             style={{
-              borderBottom: "1px solid #e2e8f0",
+              borderBottom: "1px solid var(--line)",
               color: priceColor,
             }}
           >
@@ -122,7 +122,7 @@ export const PlayerRow = React.memo(function PlayerRow({
           <td
             key={gw}
             className="px-4 py-3 text-right"
-            style={{ backgroundColor: measureColor(cell, pointBarRanges.gw), borderBottom: "1px solid #e2e8f0", borderLeft: "1px solid #e2e8f0" }}
+            style={{ backgroundColor: measureColor(cell, pointBarRanges.gw), borderBottom: "1px solid var(--line)", borderLeft: "1px solid var(--line)" }}
           >
             {formatter(cell)}
           </td>
@@ -131,7 +131,7 @@ export const PlayerRow = React.memo(function PlayerRow({
 
       <td
         className="px-4 py-3 text-right font-semibold"
-        style={{ borderBottom: "1px solid #e2e8f0", color: compact ? "#21624f" : PALETTE.gold }}
+        style={{ borderBottom: "1px solid var(--line)", color: compact ? "var(--positive-text, #21624f)" : PALETTE.gold }}
       >
         {formatter(row.totalMeasure)}
       </td>

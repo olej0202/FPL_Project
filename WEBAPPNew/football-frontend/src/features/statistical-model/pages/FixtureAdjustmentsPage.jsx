@@ -5,10 +5,10 @@ import { useAdjustmentData } from "../../../Contexts/AdjustmentsContext.jsx";
 import teamLogos from "../../../utils/team_logos.js";
 
 const PALETTE = {
-  red: "#f8fafc",
-  gold: "#76AFA0",
-  black: "#e2e8f0",
-  beige: "#1e293b",
+  red: "var(--surface-subtle)",
+  gold: "var(--color-accent)",
+  black: "var(--surface-layer)",
+  beige: "var(--text-heading)",
 };
 
 const toNum = (v, fallback = 0) => {
@@ -250,7 +250,7 @@ export default function FixturesPage() {
             <p
               style={{
                 margin: 0,
-                color: "#64748b",
+                color: "var(--color-muted)",
                 fontSize: 13,
                 maxWidth: 760,
               }}
@@ -294,7 +294,7 @@ export default function FixturesPage() {
           </div>
         </div>
 
-        <div style={{ marginTop: 6, color: "#64748b", fontSize: 12 }}>
+        <div style={{ marginTop: 6, color: "var(--color-muted)", fontSize: 12 }}>
           Showing <b>{fixturesForGW.length}</b> fixtures in{" "}
           <b>GW {selectedGW ?? "-"}</b>. (Earliest GW allowed in options:{" "}
           <b>GW {minHorizonGW}</b>)
@@ -437,7 +437,7 @@ export default function FixturesPage() {
                   </tbody>
                 </table>
 
-                <div style={{ marginTop: 8, color: "#64748b", fontSize: 12 }}>
+                <div style={{ marginTop: 8, color: "var(--color-muted)", fontSize: 12 }}>
                   Probabilities are in 10% steps. Click <b>Update</b> to apply.
                 </div>
               </div>
@@ -461,7 +461,7 @@ function TeamBadge({ name, logo }) {
             width: 26,
             borderRadius: 999,
             objectFit: "contain",
-            backgroundColor: "#ffffff",
+            backgroundColor: "var(--color-surface)",
             border: `1px solid ${PALETTE.gold}`,
           }}
         />
@@ -471,7 +471,7 @@ function TeamBadge({ name, logo }) {
             height: 26,
             width: 26,
             borderRadius: 999,
-            background: "#f1f5f9",
+            background: "var(--surface-raised)",
             border: `1px solid ${PALETTE.gold}`,
           }}
         />
@@ -496,7 +496,7 @@ function TeamBadge({ name, logo }) {
 const pageStyle = {
   padding: "1.5rem",
   minHeight: "100vh",
-  background: `radial-gradient(circle at top, ${PALETTE.red} 0, ${PALETTE.black} 45%, #e2e8f0 100%)`,
+  background: `radial-gradient(circle at top, ${PALETTE.red} 0, ${PALETTE.black} 45%, var(--surface-layer) 100%)`,
   color: PALETTE.beige,
   fontFamily:
     "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
@@ -505,7 +505,7 @@ const pageStyle = {
 const cardStyle = {
   border: `1px solid ${PALETTE.gold}`,
   borderRadius: 12,
-  background: "#ffffff",
+  background: "var(--color-surface)",
   boxShadow: "0 12px 24px rgba(15,23,42,0.12)",
   padding: 12,
   overflow: "hidden",
@@ -522,7 +522,7 @@ const thStyle = {
 
 const tdStyle = {
   padding: "8px 8px",
-  borderBottom: "1px solid #e2e8f0",
+  borderBottom: "1px solid var(--line)",
   whiteSpace: "nowrap",
 };
 
@@ -530,7 +530,7 @@ const selectStyle = {
   padding: "8px 10px",
   borderRadius: 999,
   border: `1px solid ${PALETTE.gold}`,
-  background: "#ffffff",
+  background: "var(--color-surface)",
   color: PALETTE.beige,
   outline: "none",
   fontSize: 13,
@@ -540,7 +540,7 @@ const smallSelectStyle = {
   padding: "6px 10px",
   borderRadius: 10,
   border: `1px solid ${PALETTE.gold}`,
-  background: "#ffffff",
+  background: "var(--color-surface)",
   color: PALETTE.beige,
   outline: "none",
   fontSize: 13,
@@ -550,8 +550,8 @@ const smallSelectStyle = {
 const btnStyle = (active, disabled = false) => ({
   padding: "8px 10px",
   borderRadius: 999,
-  border: active ? `1px solid ${PALETTE.gold}` : "1px solid #cbd5e1",
-  background: active ? "rgba(118,175,160,0.18)" : "#f8fafc",
+  border: active ? `1px solid ${PALETTE.gold}` : "1px solid var(--line-strong)",
+  background: active ? "rgba(118,175,160,0.18)" : "var(--surface-subtle)",
   cursor: disabled ? "not-allowed" : "pointer",
   opacity: disabled ? 0.5 : 1,
   fontSize: 12,
@@ -562,8 +562,8 @@ const btnStyle = (active, disabled = false) => ({
 const removeBtnStyle = {
   padding: "6px 10px",
   borderRadius: 999,
-  border: "1px solid #cbd5e1",
-  background: "#f8fafc",
+  border: "1px solid var(--line-strong)",
+  background: "var(--surface-subtle)",
   color: PALETTE.beige,
   cursor: "pointer",
   fontSize: 12,

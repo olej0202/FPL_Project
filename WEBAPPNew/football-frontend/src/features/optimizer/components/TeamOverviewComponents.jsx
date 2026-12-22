@@ -13,7 +13,7 @@ export function ChartCard({ title, open, onToggle, children }) {
         className="flex items-center justify-between w-full text-left rounded-2xl px-3 py-2"
         style={{
           background: "rgba(15,23,42,0.64)",
-          color: "#1e293b",
+          color: "var(--text-heading)",
           border: "1px solid rgba(148,163,184,0.22)",
         }}
       >
@@ -69,7 +69,7 @@ export function SquadMetricCard({
       style={{
         ...softCard,
         border: `1px solid ${colors.border}`,
-        background: "rgba(248,250,252,0.82)",
+        background: "rgba(var(--subtle-rgb),0.82)",
       }}
     >
       <div className="flex items-start justify-between gap-3">

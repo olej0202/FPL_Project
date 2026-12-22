@@ -1,19 +1,19 @@
 import teamShort from "../../../utils/team_short.js";
 
 export const PALETTE = {
-  red: "#f8fafc",
-  gold: "#5f8f7b",
+  red: "var(--surface-subtle)",
+  gold: "var(--strong-accent, #5f8f7b)",
   goldSoft: "#8fbca9",
-  black: "#e2e8f0",
-  beige: "#1e293b",
-  card: "rgba(255,255,255,0.95)",
-  cardSoft: "rgba(241,245,249,0.94)",
+  black: "var(--surface-layer)",
+  beige: "var(--text-heading)",
+  card: "rgba(var(--surface-rgb),0.95)",
+  cardSoft: "rgba(var(--raised-rgb),0.94)",
   border: "rgba(148,163,184,0.35)",
-  muted: "#64748b",
+  muted: "var(--color-muted)",
 };
 
 export const pageBg = {
-  background: `radial-gradient(circle at top, ${PALETTE.red} 0%, ${PALETTE.black} 58%, #cbd5e1 100%)`,
+  background: `radial-gradient(circle at top, ${PALETTE.red} 0%, ${PALETTE.black} 58%, var(--line-strong) 100%)`,
   color: PALETTE.beige,
   fontFamily:
     "Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
@@ -21,20 +21,20 @@ export const pageBg = {
 
 export const glassCard = {
   border: `1px solid ${PALETTE.border}`,
-  background: "linear-gradient(145deg, rgba(255,255,255,0.98), rgba(241,245,249,0.95))",
+  background: "linear-gradient(145deg, rgba(var(--surface-rgb),0.98), rgba(var(--raised-rgb),0.95))",
   boxShadow: "0 14px 30px rgba(15,23,42,0.1)",
   backdropFilter: "blur(12px)",
 };
 
 export const softCard = {
   border: `1px solid ${PALETTE.border}`,
-  background: "linear-gradient(180deg, rgba(255,255,255,0.96), rgba(248,250,252,0.92))",
+  background: "linear-gradient(180deg, rgba(var(--surface-rgb),0.96), rgba(var(--subtle-rgb),0.92))",
   boxShadow: "0 10px 24px rgba(15,23,42,0.08)",
 };
 
 export const inputStyle = {
   border: `1px solid ${PALETTE.border}`,
-  backgroundColor: "rgba(255,255,255,0.98)",
+  backgroundColor: "rgba(var(--surface-rgb),0.98)",
   color: PALETTE.beige,
 };
 
@@ -178,39 +178,39 @@ export const opponentStrengthTone = (strength) => {
   if (!Number.isFinite(strength)) {
     return {
       label: "Unknown",
-      badgeBg: "rgba(248,250,252,0.96)",
+      badgeBg: "rgba(var(--subtle-rgb),0.96)",
       badgeBorder: "rgba(148,163,184,0.45)",
-      badgeText: "#334155",
-      metaText: "#64748b",
+      badgeText: "var(--text-body)",
+      metaText: "var(--color-muted)",
     };
   }
 
   if (strength >= 0.67) {
     return {
       label: "Hard",
-      badgeBg: "rgba(254,242,242,0.96)",
+      badgeBg: "var(--danger-soft, rgba(254,242,242,0.96))",
       badgeBorder: "rgba(248,113,113,0.5)",
-      badgeText: "#b91c1c",
-      metaText: "#991b1b",
+      badgeText: "var(--danger-text, #b91c1c)",
+      metaText: "var(--danger-text, #991b1b)",
     };
   }
 
   if (strength >= 0.4) {
     return {
       label: "Medium",
-      badgeBg: "rgba(255,251,235,0.96)",
+      badgeBg: "var(--warning-soft, rgba(255,251,235,0.96))",
       badgeBorder: "rgba(245,158,11,0.45)",
-      badgeText: "#92400e",
-      metaText: "#a16207",
+      badgeText: "var(--warning-text, #92400e)",
+      metaText: "var(--warning-text, #a16207)",
     };
   }
 
   return {
     label: "Favorable",
-    badgeBg: "rgba(236,253,245,0.96)",
+    badgeBg: "rgba(var(--tint-rgb),0.96)",
     badgeBorder: "rgba(52,211,153,0.5)",
-    badgeText: "#166534",
-    metaText: "#047857",
+    badgeText: "var(--positive-text, #166534)",
+    metaText: "var(--positive-text, #047857)",
   };
 };
 

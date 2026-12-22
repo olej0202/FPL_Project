@@ -654,35 +654,35 @@ export const opponentStrengthTone = (strength) => {
   if (!Number.isFinite(strength)) {
     return {
       label: "Unknown",
-      badgeBg: "rgba(248,250,252,0.96)",
+      badgeBg: "rgba(var(--subtle-rgb),0.96)",
       badgeBorder: "rgba(148,163,184,0.45)",
-      badgeText: "#334155",
-      metaText: "#64748b",
+      badgeText: "var(--text-body)",
+      metaText: "var(--color-muted)",
     };
   }
   if (strength >= 0.67) {
     return {
       label: "Hard",
-      badgeBg: "rgba(254,242,242,0.96)",
+      badgeBg: "var(--danger-soft, rgba(254,242,242,0.96))",
       badgeBorder: "rgba(248,113,113,0.5)",
-      badgeText: "#b91c1c",
-      metaText: "#991b1b",
+      badgeText: "var(--danger-text, #b91c1c)",
+      metaText: "var(--danger-text, #991b1b)",
     };
   }
   if (strength >= 0.4) {
     return {
       label: "Medium",
-      badgeBg: "rgba(255,251,235,0.96)",
+      badgeBg: "var(--warning-soft, rgba(255,251,235,0.96))",
       badgeBorder: "rgba(245,158,11,0.45)",
-      badgeText: "#92400e",
-      metaText: "#a16207",
+      badgeText: "var(--warning-text, #92400e)",
+      metaText: "var(--warning-text, #a16207)",
     };
   }
   return {
     label: "Favorable",
-    badgeBg: "rgba(236,253,245,0.96)",
+    badgeBg: "rgba(var(--tint-rgb),0.96)",
     badgeBorder: "rgba(52,211,153,0.5)",
-    badgeText: "#166534",
-    metaText: "#047857",
+    badgeText: "var(--positive-text, #166534)",
+    metaText: "var(--positive-text, #047857)",
   };
 };

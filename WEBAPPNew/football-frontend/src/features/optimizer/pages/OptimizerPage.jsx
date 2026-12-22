@@ -2171,7 +2171,7 @@ export default function MyTeamOptimize({ splitView = true }) {
           className="w-full max-w-md rounded-[28px] p-6 shadow-2xl"
           style={{
             border: `1px solid ${PALETTE.gold}`,
-            background: "linear-gradient(145deg, rgba(255,255,255,0.98), rgba(255,255,255,0.95))",
+            background: "linear-gradient(145deg, rgba(var(--surface-rgb),0.98), rgba(var(--surface-rgb),0.95))",
             boxShadow: "0 25px 50px rgba(15,23,42,0.12)",
           }}
         >
@@ -2298,7 +2298,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                   style={{
                     fontSize: 16,
                     border: `1px solid ${PALETTE.border}`,
-                    backgroundColor: "rgba(248,250,252,0.92)",
+                    backgroundColor: "rgba(var(--subtle-rgb),0.92)",
                     color: PALETTE.beige,
                   }}
                 />
@@ -2336,7 +2336,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                   </ModelButton>
                 </div>
                 {modelType === "statistical" && (
-                  <div className="mt-3 rounded-2xl border p-3" style={{ borderColor: PALETTE.border, background: "rgba(248,250,252,0.82)" }}>
+                  <div className="mt-3 rounded-2xl border p-3" style={{ borderColor: PALETTE.border, background: "rgba(var(--subtle-rgb),0.82)" }}>
                     {treeMode ? (
                       <p className="text-[11px]" style={{ color: PALETTE.muted }}>
                         The tree starts with Base scenario. Select a different statistical scenario on any child node to switch that branch from that GW onward.
@@ -2378,7 +2378,7 @@ export default function MyTeamOptimize({ splitView = true }) {
             </label>
             <div
               className="mt-4 rounded-[24px] p-2 sm:p-4"
-              style={{ border: `1px solid ${treeMode ? PALETTE.gold : PALETTE.border}`, background: "rgba(248,250,252,0.88)" }}
+              style={{ border: `1px solid ${treeMode ? PALETTE.gold : PALETTE.border}`, background: "rgba(var(--subtle-rgb),0.88)" }}
             >
               <button type="button" onClick={() => setTreeEditorOpen((open) => !open)} aria-expanded={treeEditorOpen} aria-controls="tree-editor-canvas"
                 className="gold-ring flex w-full flex-wrap items-center justify-between gap-3 rounded-2xl p-2 text-left transition"
@@ -2401,7 +2401,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                   className="rounded-full px-3 py-1.5 text-xs font-semibold transition"
                   style={{
                     border: `1px solid ${treeMode ? PALETTE.gold : PALETTE.border}`,
-                    background: treeMode ? `linear-gradient(135deg, ${PALETTE.gold}, ${PALETTE.goldSoft})` : "white",
+                    background: treeMode ? `linear-gradient(135deg, ${PALETTE.gold}, ${PALETTE.goldSoft})` : "var(--color-surface)",
                     color: treeMode ? "#0f172a" : PALETTE.muted,
                   }}
                 >
@@ -2645,7 +2645,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                                   borderColor: canOptimize ? PALETTE.gold : PALETTE.border,
                                   background: canOptimize
                                     ? `linear-gradient(135deg, ${PALETTE.gold}, ${PALETTE.goldSoft})`
-                                    : "rgba(248,250,252,0.96)",
+                                    : "rgba(var(--subtle-rgb),0.96)",
                                   color: canOptimize ? "#0f172a" : PALETTE.muted,
                                 }}
                                 title="Optimize the selected decision tree"
@@ -2712,7 +2712,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                             </button>
                             <div
                               className="flex h-9 touch-none cursor-grab items-center justify-between px-3 active:cursor-grabbing"
-                              style={{ background: node.chip !== "none" ? "rgba(95,143,123,0.14)" : "rgba(241,245,249,0.92)" }}
+                              style={{ background: node.chip !== "none" ? "rgba(95,143,123,0.14)" : "rgba(var(--raised-rgb),0.92)" }}
                               onPointerDown={(event) => startTreeNodeDrag(event, node.id)}
                             >
                               <span className="inline-flex items-center gap-1.5 text-xs font-black" style={{ color: PALETTE.gold }}>
@@ -2912,7 +2912,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                 open={optParamsOpen}
                 onToggle={(e) => setOptParamsOpen(e.currentTarget.open)}
                 className="rounded-[24px] overflow-hidden min-w-0"
-                style={{ border: `1px solid ${PALETTE.border}`, backgroundColor: "rgba(248,250,252,0.88)" }}
+                style={{ border: `1px solid ${PALETTE.border}`, backgroundColor: "rgba(var(--subtle-rgb),0.88)" }}
               >
                 <summary className="cursor-pointer select-none list-none flex items-center justify-between px-4 h-14">
                   <div className="flex items-center gap-2" style={{ color: PALETTE.gold }}>
@@ -2967,7 +2967,7 @@ export default function MyTeamOptimize({ splitView = true }) {
             <button
               type="button"
               onClick={() => setSavedOpen((v) => !v)}
-              className="gold-ring w-full flex items-start justify-between gap-3 text-left rounded-2xl px-3 py-3" style={{ background: "rgba(248,250,252,0.9)", border: `1px solid ${PALETTE.border}` }}
+              className="gold-ring w-full flex items-start justify-between gap-3 text-left rounded-2xl px-3 py-3" style={{ background: "rgba(var(--subtle-rgb),0.9)", border: `1px solid ${PALETTE.border}` }}
             >
               <div>
                 <div className="flex items-center gap-2 text-sm font-semibold" style={{ color: PALETTE.gold }}>
@@ -2986,7 +2986,7 @@ export default function MyTeamOptimize({ splitView = true }) {
 
             {savedOpen && (
             <>
-            <div className="mt-4 rounded-[24px] p-4" style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(248,250,252,0.9)" }}>
+            <div className="mt-4 rounded-[24px] p-4" style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(var(--subtle-rgb),0.9)" }}>
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <div className="text-[10px] uppercase tracking-wide" style={{ color: PALETTE.muted }}>
@@ -3000,8 +3000,8 @@ export default function MyTeamOptimize({ splitView = true }) {
                   disabled={!canSave}
                   className="gold-ring inline-flex items-center gap-2 px-3 py-2 rounded-full font-semibold transition"
                   style={{
-                    border: `1px solid ${canSave ? PALETTE.gold : "#cbd5e1"}`,
-                    background: canSave ? `linear-gradient(135deg, ${PALETTE.gold}, ${PALETTE.goldSoft})` : "rgba(248,250,252,0.9)",
+                    border: `1px solid ${canSave ? PALETTE.gold : "var(--line-strong)"}`,
+                    background: canSave ? `linear-gradient(135deg, ${PALETTE.gold}, ${PALETTE.goldSoft})` : "rgba(var(--subtle-rgb),0.9)",
                     color: canSave ? "#0f172a" : PALETTE.muted,
                     cursor: canSave ? "pointer" : "not-allowed",
                   }}
@@ -3020,7 +3020,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                 style={{
                   fontSize: 16,
                   border: `1px solid ${saveError ? "rgba(248,113,113,0.6)" : PALETTE.border}`,
-                  backgroundColor: !canSave ? "rgba(248,250,252,0.84)" : "rgba(248,250,252,0.94)",
+                  backgroundColor: !canSave ? "rgba(var(--subtle-rgb),0.84)" : "rgba(var(--subtle-rgb),0.94)",
                   color: PALETTE.beige,
                 }}
               />
@@ -3039,7 +3039,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                   Missing context functions: <span className="font-semibold">loadOptimization</span> and/or <span className="font-semibold">deleteOptimization</span>.
                 </div>
               ) : savedOptimizations.length === 0 ? (
-                <div className="rounded-2xl p-6 text-center" style={{ border: `1px dashed ${PALETTE.border}`, background: "rgba(248,250,252,0.76)" }}>
+                <div className="rounded-2xl p-6 text-center" style={{ border: `1px dashed ${PALETTE.border}`, background: "rgba(var(--subtle-rgb),0.76)" }}>
                   <Save size={24} className="lucide-icon mx-auto mb-2" style={{ color: PALETTE.gold }} />
                   <div className="text-sm font-semibold">No saved optimizations yet</div>
                   <div className="text-xs mt-1" style={{ color: PALETTE.muted }}>
@@ -3059,7 +3059,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                           className="rounded-2xl p-3 flex items-center justify-between gap-3 transition"
                           style={{
                             border: isActive ? `1px solid ${PALETTE.gold}` : `1px solid ${PALETTE.border}`,
-                            background: isActive ? "rgba(95,143,123,0.10)" : "rgba(248,250,252,0.8)",
+                            background: isActive ? "rgba(95,143,123,0.10)" : "rgba(var(--subtle-rgb),0.8)",
                           }}
                         >
                           <button
@@ -3149,7 +3149,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                               if (activeSavedId === opt.id) setActiveSavedId(null);
                             }}
                             className="gold-ring inline-flex items-center justify-center w-9 h-9 rounded-full transition"
-                            style={{ border: `1px solid ${PALETTE.border}`, backgroundColor: "rgba(248,250,252,0.88)", color: PALETTE.danger }}
+                            style={{ border: `1px solid ${PALETTE.border}`, backgroundColor: "rgba(var(--subtle-rgb),0.88)", color: PALETTE.danger }}
                             aria-label={`Delete ${opt.name}`}
                             title="Delete"
                           >
@@ -3188,7 +3188,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                 <div
                   key={player.Name}
                   className="relative flex items-center gap-2 px-2 py-2 rounded-full text-sm transition"
-                  style={{ backgroundColor: "rgba(248,113,113,0.10)", border: "1px solid rgba(248,113,113,0.25)", color: "#b91c1c" }}
+                  style={{ backgroundColor: "rgba(248,113,113,0.10)", border: "1px solid rgba(248,113,113,0.25)", color: "var(--danger-text, #b91c1c)" }}
                 >
                   <img
                     src={player.photo}
@@ -3203,7 +3203,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                   <button
                     onClick={() => removeBan(player.Name)}
                     className="gold-ring absolute -top-1 -right-1 rounded-full p-1"
-                    style={{ backgroundColor: "rgba(248,250,252,0.94)", color: PALETTE.beige }}
+                    style={{ backgroundColor: "rgba(var(--subtle-rgb),0.94)", color: PALETTE.beige }}
                     aria-label={`Remove ${player.web_name} from unwanted`}
                   >
                     <X size={12} className="lucide-icon" />
@@ -3262,7 +3262,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                         border: `1px solid ${active ? PALETTE.gold : PALETTE.border}`,
                         background: active
                           ? `linear-gradient(135deg, ${PALETTE.gold}, ${PALETTE.goldSoft})`
-                          : "rgba(248,250,252,0.9)",
+                          : "rgba(var(--subtle-rgb),0.9)",
                         color: active ? "#0f172a" : PALETTE.beige,
                       }}
                     >
@@ -3276,7 +3276,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                 {selectedPitchCard && (
                   <div className={splitView ? "pitch-view" : "mt-4"} aria-label="Selected branch squad">
                     <SquadPitchLayout splitView={splitView}
-                      navigation={(<div className="pitch-navigation rounded-2xl border p-3" style={{ borderColor: PALETTE.border, background: "rgba(248,250,252,0.95)" }}>
+                      navigation={(<div className="pitch-navigation rounded-2xl border p-3" style={{ borderColor: PALETTE.border, background: "rgba(var(--subtle-rgb),0.95)" }}>
                       {branchSelector}
                       <div className="gw-navigation mt-3 flex items-center justify-between gap-3">
                         <button type="button" disabled={pitchNodeIndex <= 0} className="gold-ring flex items-center gap-1 rounded-full border px-3 py-2 text-xs font-semibold disabled:opacity-40"
@@ -3287,7 +3287,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                       </div>
                       <div className="gw-list mt-3 flex flex-wrap justify-center gap-2" aria-label="Gameweeks in selected branch">
                         {planningPath.map((node) => <button key={node.id} type="button" aria-pressed={node.id === activeTreeNode?.id} onClick={() => selectPitchNode(node.id)}
-                          className="gold-ring rounded-full border px-3 py-1.5 text-xs font-semibold" style={{ background: node.id === activeTreeNode?.id ? PALETTE.gold : "white", color: node.id === activeTreeNode?.id ? "white" : PALETTE.text }}>GW{node.gw}</button>)}
+                          className="gold-ring rounded-full border px-3 py-1.5 text-xs font-semibold" style={{ background: node.id === activeTreeNode?.id ? PALETTE.gold : "var(--color-surface)", color: node.id === activeTreeNode?.id ? "var(--on-accent, white)" : PALETTE.text }}>GW{node.gw}</button>)}
                       </div>
                     </div>)}
                       allTransfers={(<details open={!splitView} className="group mt-3 rounded-2xl border p-3" aria-label="All transfers" style={{ borderColor: PALETTE.border }}>
@@ -3401,7 +3401,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                 className="hidden"
                 style={{
                   border: `1px solid ${PALETTE.border}`,
-                  background: "linear-gradient(145deg, rgba(255,255,255,0.96), rgba(248,250,252,0.9))",
+                  background: "linear-gradient(145deg, rgba(var(--surface-rgb),0.96), rgba(var(--subtle-rgb),0.9))",
                   boxShadow: "0 14px 30px rgba(15,23,42,0.08)",
                 }}
               >
@@ -3437,7 +3437,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                       value={transferOutName}
                       onChange={(e) => setTransferOutName(e.target.value)}
                       className="w-full rounded-2xl px-3 py-2 text-sm font-semibold outline-none"
-                      style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(248,250,252,0.96)", color: PALETTE.beige }}
+                      style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(var(--subtle-rgb),0.96)", color: PALETTE.beige }}
                     >
                       <option value="">Choose player</option>
                       {transferOutOptions.map((p) => (
@@ -3454,7 +3454,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                     </span>
                     <div
                       className="rounded-2xl p-2"
-                      style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(248,250,252,0.96)" }}
+                      style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(var(--subtle-rgb),0.96)" }}
                     >
                       <div className="relative">
                         <Search size={13} className="lucide-icon absolute left-3 top-1/2 -translate-y-1/2" style={{ color: PALETTE.muted }} />
@@ -3464,7 +3464,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                           disabled={!selectedTransferOut}
                           placeholder={selectedTransferOut ? "Search replacement" : "Pick transfer out first"}
                           className="w-full rounded-xl py-2 pl-8 pr-3 text-xs font-semibold outline-none"
-                          style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(255,255,255,0.9)", color: PALETTE.beige }}
+                          style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(var(--surface-rgb),0.9)", color: PALETTE.beige }}
                         />
                       </div>
                       <div className="mt-2 max-h-44 space-y-1 overflow-auto pr-1">
@@ -3488,7 +3488,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                               className="gold-ring flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left transition"
                               style={{
                                 border: `1px solid ${active ? PALETTE.gold : "transparent"}`,
-                                background: active ? "rgba(95,143,123,0.14)" : "rgba(255,255,255,0.62)",
+                                background: active ? "rgba(95,143,123,0.14)" : "rgba(var(--surface-rgb),0.62)",
                                 color: PALETTE.beige,
                               }}
                             >
@@ -3519,7 +3519,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                       value={transferInKey}
                       onChange={(e) => setTransferInKey(e.target.value)}
                       className="w-full rounded-2xl px-3 py-2 text-sm font-semibold outline-none"
-                      style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(248,250,252,0.96)", color: PALETTE.beige }}
+                      style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(var(--subtle-rgb),0.96)", color: PALETTE.beige }}
                       disabled={!selectedTransferOut}
                     >
                       <option value="">
@@ -3542,7 +3542,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                       border: `1px solid ${selectedTransferOut && transferInKey ? PALETTE.gold : PALETTE.border}`,
                       background: selectedTransferOut && transferInKey
                         ? `linear-gradient(135deg, ${PALETTE.gold}, ${PALETTE.goldSoft})`
-                        : "rgba(226,232,240,0.7)",
+                        : "rgba(var(--layer-rgb),0.7)",
                       color: selectedTransferOut && transferInKey ? "#0f172a" : PALETTE.muted,
                     }}
                   >
@@ -3558,7 +3558,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                     type="button"
                     onClick={() => updateManualPlanForGw(activeGW, { transfers: [], statusOverrides: {} })}
                     className="gold-ring rounded-full px-3 py-1.5 text-xs font-bold"
-                    style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(248,250,252,0.92)", color: PALETTE.gold }}
+                    style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(var(--subtle-rgb),0.92)", color: PALETTE.gold }}
                   >
                     Clear GW edits
                   </button>
@@ -3570,7 +3570,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                       <div
                         key={tr.id}
                         className="inline-flex max-w-full items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold"
-                        style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(248,250,252,0.94)", color: PALETTE.beige }}
+                        style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(var(--subtle-rgb),0.94)", color: PALETTE.beige }}
                       >
                         <span className="truncate">
                           {tr.outDisplay || tr.outName}{" -> "}{tr.inDisplay || tr.inName}
@@ -3595,7 +3595,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                 style={{
                   order: 1,
                   border: `1px solid ${PALETTE.border}`,
-                  background: "linear-gradient(145deg, rgba(255,255,255,0.96), rgba(248,250,252,0.9))",
+                  background: "linear-gradient(145deg, rgba(var(--surface-rgb),0.96), rgba(var(--subtle-rgb),0.9))",
                   boxShadow: "0 14px 30px rgba(15,23,42,0.08)",
                 }}
               >
@@ -3621,14 +3621,14 @@ export default function MyTeamOptimize({ splitView = true }) {
                     <span className="mb-1 block text-[10px] font-bold uppercase tracking-wide" style={{ color: PALETTE.muted }}>
                       Transfer out
                     </span>
-                    <div className="rounded-2xl p-2" style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(248,250,252,0.96)" }}>
+                    <div className="rounded-2xl p-2" style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(var(--subtle-rgb),0.96)" }}>
                       <button
                         type="button"
                         onClick={() => setTransferOutPickerOpen((v) => !v)}
                         className="gold-ring flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-bold"
                         style={{
                           border: `1px solid ${PALETTE.border}`,
-                          background: "rgba(255,255,255,0.9)",
+                          background: "rgba(var(--surface-rgb),0.9)",
                           color: PALETTE.beige,
                         }}
                       >
@@ -3647,7 +3647,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                               onChange={(e) => setTransferOutSearch(e.target.value)}
                               placeholder="Search your squad"
                               className="w-full rounded-xl py-2 pl-8 pr-3 text-xs font-semibold outline-none"
-                              style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(255,255,255,0.9)", color: PALETTE.beige }}
+                              style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(var(--surface-rgb),0.9)", color: PALETTE.beige }}
                             />
                           </div>
                           <div className="mt-2 max-h-44 space-y-1 overflow-auto pr-1">
@@ -3671,7 +3671,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                                   className="gold-ring flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left transition"
                                   style={{
                                     border: `1px solid ${active ? PALETTE.gold : "transparent"}`,
-                                    background: active ? "rgba(95,143,123,0.14)" : "rgba(255,255,255,0.62)",
+                                    background: active ? "rgba(95,143,123,0.14)" : "rgba(var(--surface-rgb),0.62)",
                                     color: PALETTE.beige,
                                   }}
                                 >
@@ -3701,7 +3701,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                         setTransferPickerOpen(false);
                       }}
                       className="hidden w-full rounded-2xl px-3 py-2 text-sm font-semibold outline-none"
-                      style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(248,250,252,0.96)", color: PALETTE.beige }}
+                      style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(var(--subtle-rgb),0.96)", color: PALETTE.beige }}
                     >
                       <option value="">Choose player</option>
                       {transferOutOptions.map((p) => (
@@ -3716,7 +3716,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                     <span className="mb-1 block text-[10px] font-bold uppercase tracking-wide" style={{ color: PALETTE.muted }}>
                       Transfer in
                     </span>
-                    <div className="rounded-2xl p-2" style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(248,250,252,0.96)" }}>
+                    <div className="rounded-2xl p-2" style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(var(--subtle-rgb),0.96)" }}>
                       <button
                         type="button"
                         onClick={() => selectedTransferOut && setTransferPickerOpen((v) => !v)}
@@ -3724,7 +3724,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                         className="gold-ring flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-bold"
                         style={{
                           border: `1px solid ${PALETTE.border}`,
-                          background: selectedTransferOut ? "rgba(255,255,255,0.9)" : "rgba(226,232,240,0.65)",
+                          background: selectedTransferOut ? "rgba(var(--surface-rgb),0.9)" : "rgba(var(--layer-rgb),0.65)",
                           color: selectedTransferOut ? PALETTE.beige : PALETTE.muted,
                         }}
                       >
@@ -3747,7 +3747,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                               onChange={(e) => setTransferSearch(e.target.value)}
                               placeholder="Search replacement"
                               className="w-full rounded-xl py-2 pl-8 pr-3 text-xs font-semibold outline-none"
-                              style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(255,255,255,0.9)", color: PALETTE.beige }}
+                              style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(var(--surface-rgb),0.9)", color: PALETTE.beige }}
                             />
                           </div>
                           <div className="mt-2 max-h-44 space-y-1 overflow-auto pr-1">
@@ -3769,7 +3769,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                                   className="gold-ring flex w-full items-center gap-2 rounded-xl px-2 py-1.5 text-left transition"
                                   style={{
                                     border: `1px solid ${active ? PALETTE.gold : "transparent"}`,
-                                    background: active ? "rgba(95,143,123,0.14)" : "rgba(255,255,255,0.62)",
+                                    background: active ? "rgba(95,143,123,0.14)" : "rgba(var(--surface-rgb),0.62)",
                                     color: PALETTE.beige,
                                   }}
                                 >
@@ -3803,7 +3803,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                       border: `1px solid ${selectedTransferOut && transferInKey ? PALETTE.gold : PALETTE.border}`,
                       background: selectedTransferOut && transferInKey
                         ? `linear-gradient(135deg, ${PALETTE.gold}, ${PALETTE.goldSoft})`
-                        : "rgba(226,232,240,0.7)",
+                        : "rgba(var(--layer-rgb),0.7)",
                       color: selectedTransferOut && transferInKey ? "#0f172a" : PALETTE.muted,
                     }}
                   >
@@ -3817,7 +3817,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                       <div
                         key={tr.id}
                         className="inline-flex max-w-full items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold"
-                        style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(248,250,252,0.94)", color: PALETTE.beige }}
+                        style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(var(--subtle-rgb),0.94)", color: PALETTE.beige }}
                       >
                         <span className="truncate">
                           {tr.outDisplay || tr.outName}{" -> "}{tr.inDisplay || tr.inName}
@@ -3871,16 +3871,16 @@ export default function MyTeamOptimize({ splitView = true }) {
                       <div
                         key={grp.GW}
                         className="rounded-[24px] overflow-hidden"
-                        style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(248,250,252,0.82)", boxShadow: "0 14px 30px rgba(15,23,42,0.1)" }}
+                        style={{ border: `1px solid ${PALETTE.border}`, background: "rgba(var(--subtle-rgb),0.82)", boxShadow: "0 14px 30px rgba(15,23,42,0.1)" }}
                       >
                         <div
                           className="px-4 py-3 flex items-center justify-between"
-                          style={{ borderBottom: `1px solid ${PALETTE.border}`, background: "linear-gradient(135deg, rgba(95,143,123,0.14), rgba(248,250,252,0.84))" }}
+                          style={{ borderBottom: `1px solid ${PALETTE.border}`, background: "linear-gradient(135deg, rgba(95,143,123,0.14), rgba(var(--subtle-rgb),0.84))" }}
                         >
                           <div className="flex items-center gap-3">
                             <div
                               className="w-10 h-10 rounded-2xl flex items-center justify-center font-bold"
-                              style={{ backgroundColor: "rgba(248,250,252,0.9)", border: `1px solid ${PALETTE.gold}`, color: PALETTE.gold }}
+                              style={{ backgroundColor: "rgba(var(--subtle-rgb),0.9)", border: `1px solid ${PALETTE.gold}`, color: PALETTE.gold }}
                             >
                               {grp.GW}
                             </div>
@@ -3894,7 +3894,7 @@ export default function MyTeamOptimize({ splitView = true }) {
 
                           {grp.freehit && (
                             <span className="text-[11px] px-3 py-1 rounded-full font-semibold inline-flex items-center gap-1.5"
-                              style={{ border: `1px solid ${PALETTE.gold}`, color: PALETTE.gold, backgroundColor: "rgba(248,250,252,0.86)" }}
+                              style={{ border: `1px solid ${PALETTE.gold}`, color: PALETTE.gold, backgroundColor: "rgba(var(--subtle-rgb),0.86)" }}
                             >
                               <Zap size={12} className="lucide-icon" />
                               Free Hit
@@ -3922,7 +3922,7 @@ export default function MyTeamOptimize({ splitView = true }) {
                   })}
                 </div>
               ) : (
-                <div className="rounded-[24px] p-8 text-center" style={{ border: `1px dashed ${PALETTE.border}`, background: "rgba(248,250,252,0.72)" }}>
+                <div className="rounded-[24px] p-8 text-center" style={{ border: `1px dashed ${PALETTE.border}`, background: "rgba(var(--subtle-rgb),0.72)" }}>
                   <ArrowRight size={26} className="lucide-icon mx-auto mb-2" style={{ color: PALETTE.gold }} />
                   <div className="text-sm font-semibold">No transfer plan yet</div>
                   <div className="text-xs mt-1" style={{ color: PALETTE.muted }}>
@@ -3953,7 +3953,7 @@ export default function MyTeamOptimize({ splitView = true }) {
               border: `1px solid ${canOptimize ? PALETTE.gold : PALETTE.border}`,
               background: canOptimize
                 ? `linear-gradient(135deg, ${PALETTE.gold}, ${PALETTE.goldSoft})`
-                : "rgba(248,250,252,0.95)",
+                : "rgba(var(--subtle-rgb),0.95)",
               color: canOptimize ? "#0f172a" : PALETTE.muted,
               cursor: canOptimize ? "pointer" : "not-allowed",
               boxShadow: canOptimize ? "0 12px 24px rgba(15,23,42,0.18)" : "none",

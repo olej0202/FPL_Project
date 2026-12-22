@@ -1,12 +1,12 @@
 import { Activity, Clock3, Footprints, Hand, Shield, Sparkles, Star, CircleDot } from "lucide-react";
 
 export const PALETTE = {
-  red: "#f8fafc",
-  gold: "#76AFA0",
-  black: "#e2e8f0",
-  beige: "#1e293b",
+  red: "var(--surface-subtle)",
+  gold: "var(--color-accent)",
+  black: "var(--surface-layer)",
+  beige: "var(--text-heading)",
   border: "rgba(148,163,184,0.35)",
-  muted: "#64748b",
+  muted: "var(--color-muted)",
 };
 
 export const POSITION_ORDER = {
@@ -40,7 +40,7 @@ export const STACK_MEASURE_SERIES = [
 export const STACK_TOTAL_SERIES = {
   key: "componentTotal",
   label: "Total",
-  color: "#0f172a",
+  color: "var(--text-emphasis, #0f172a)",
 };
 
 export const MEASURE_OPTIONS = [

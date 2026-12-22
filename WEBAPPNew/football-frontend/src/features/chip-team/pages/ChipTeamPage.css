@@ -96,12 +96,12 @@
   inset: auto 2% 1.5%;
   padding: .5cqw 0 1cqw;
   border-radius: 1.5cqw;
-  background: rgb(255 255 255 / 60%);
+  background: var(--bench-surface, rgb(255 255 255 / 60%));
 }
 
 .chip-pitch-bench-label {
   margin: 0 0 .5cqw;
-  color: #475569;
+  color: var(--text-secondary);
   text-align: center;
   text-transform: uppercase;
   font-size: 1.8cqw;

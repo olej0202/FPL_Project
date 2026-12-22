@@ -74,14 +74,14 @@ export const PlayerRow = React.memo(function PlayerRow({
       aria-label={`Open player adjustments for ${row.displayName}`}
       className="group cursor-pointer transition-all duration-150 focus:outline-none"
       style={{
-        background: idx % 2 === 0 ? "#ffffff" : "#f8fafc",
+        background: idx % 2 === 0 ? "var(--color-surface)" : "var(--surface-subtle)",
       }}
     >
       <td
         className="sticky left-0 z-[1] w-[128px] max-w-[128px] px-3 py-3 font-semibold sm:w-[220px] sm:max-w-[220px] sm:px-4"
         style={{
-          background: idx % 2 === 0 ? "#ffffff" : "#f8fafc",
-          borderBottom: "1px solid #e2e8f0",
+          background: idx % 2 === 0 ? "var(--color-surface)" : "var(--surface-subtle)",
+          borderBottom: "1px solid var(--line)",
         }}
       >
         <div className="flex items-center justify-between gap-3">
@@ -112,18 +112,18 @@ export const PlayerRow = React.memo(function PlayerRow({
         </div>
       </td>
 
-      <td className="px-4 py-3" style={{ borderBottom: "1px solid #e2e8f0" }}>
+      <td className="px-4 py-3" style={{ borderBottom: "1px solid var(--line)" }}>
         {row.position}
       </td>
 
-      <td className="px-4 py-3" style={{ borderBottom: "1px solid #e2e8f0" }}>
+      <td className="px-4 py-3" style={{ borderBottom: "1px solid var(--line)" }}>
         <div className="inline-flex items-center gap-2">
           <TeamColorDot teamName={row.teamName} />
           <span>{row.teamName}</span>
         </div>
       </td>
 
-      <td className="px-4 py-3 text-right" style={{ borderBottom: "1px solid #e2e8f0" }}>
+      <td className="px-4 py-3 text-right" style={{ borderBottom: "1px solid var(--line)" }}>
         {row.value != null && !Number.isNaN(row.value) ? row.value.toFixed(1) : "-"}
       </td>
 
@@ -134,7 +134,7 @@ export const PlayerRow = React.memo(function PlayerRow({
           <td
             key={gw}
             className="relative p-0 text-right"
-            style={{ borderBottom: "1px solid #e2e8f0", borderLeft: "1px solid #e2e8f0" }}
+            style={{ borderBottom: "1px solid var(--line)", borderLeft: "1px solid var(--line)" }}
           >
             <MeasureBarCell
               value={displayValue}
@@ -151,7 +151,7 @@ export const PlayerRow = React.memo(function PlayerRow({
 
       <td
         className="px-4 py-3 text-right font-semibold"
-        style={{ borderBottom: "1px solid #e2e8f0", color: PALETTE.gold }}
+        style={{ borderBottom: "1px solid var(--line)", color: PALETTE.gold }}
       >
         {row.totalMeasure != null && !Number.isNaN(row.totalMeasure)
           ? row.totalMeasure.toFixed(2)

@@ -1177,7 +1177,7 @@ export default function MyTeamOverview() {
               My Team Overview
             </h1>
 
-            <p className="text-sm mt-2 max-w-3xl" style={{ color: "#64748b" }}>
+            <p className="text-sm mt-2 max-w-3xl" style={{ color: "var(--color-muted)" }}>
               Planning tool for your squad, make transfers, and see your squad each GW
             </p>
           </div>
@@ -1186,7 +1186,7 @@ export default function MyTeamOverview() {
             <div className="flex flex-col gap-1 w-full sm:w-[320px]">
               <label
                 className="text-[11px] uppercase tracking-wide"
-                style={{ color: "#1e293b" }}
+                style={{ color: "var(--text-heading)" }}
               >
                 Predicted Points Model
               </label>
@@ -1204,8 +1204,8 @@ export default function MyTeamOverview() {
                     background:
                       modelType === "ai"
                         ? `linear-gradient(135deg, ${PALETTE.gold}, ${PALETTE.goldSoft})`
-                        : "rgba(248,250,252,0.92)",
-                    color: modelType === "ai" ? "#0f172a" : "#1e293b",
+                        : "rgba(var(--subtle-rgb),0.92)",
+                    color: modelType === "ai" ? "#0f172a" : "var(--text-heading)",
                   }}
                 >
                   Default model
@@ -1225,15 +1225,15 @@ export default function MyTeamOverview() {
                       ? `1px solid ${PALETTE.gold}`
                       : `1px solid ${PALETTE.border}`,
                     background: !hasStatisticalData
-                      ? "rgba(248,250,252,0.8)"
+                      ? "rgba(var(--subtle-rgb),0.8)"
                       : modelType === "statistical"
                       ? `linear-gradient(135deg, ${PALETTE.gold}, ${PALETTE.goldSoft})`
-                      : "rgba(248,250,252,0.92)",
+                      : "rgba(var(--subtle-rgb),0.92)",
                     color: !hasStatisticalData
                       ? "#6b7280"
                       : modelType === "statistical"
                       ? "#0f172a"
-                      : "#1e293b",
+                      : "var(--text-heading)",
                     cursor: !hasStatisticalData ? "not-allowed" : "pointer",
                   }}
                 >
@@ -1252,7 +1252,7 @@ export default function MyTeamOverview() {
               <div className="flex-1 lg:flex-none">
                 <label
                   className="text-[11px] uppercase tracking-wide block mb-1"
-                  style={{ color: "#1e293b" }}
+                  style={{ color: "var(--text-heading)" }}
                 >
                   Team ID
                 </label>
@@ -1401,7 +1401,7 @@ export default function MyTeamOverview() {
 
               <div
                 className="rounded-2xl p-3 sm:p-4"
-                style={{ ...softCard, background: "rgba(248,250,252,0.82)" }}
+                style={{ ...softCard, background: "rgba(var(--subtle-rgb),0.82)" }}
               >
                 <div className="flex items-center gap-2 mb-1">
                   <MousePointerClick size={14} className="text-amber-300" />
@@ -1449,7 +1449,7 @@ export default function MyTeamOverview() {
                   className="p-2.5 rounded-full text-sm disabled:opacity-40 disabled:cursor-not-allowed"
                   style={{
                     border: `1px solid rgba(95,143,123,0.45)`,
-                    backgroundColor: "rgba(248,250,252,0.9)",
+                    backgroundColor: "rgba(var(--subtle-rgb),0.9)",
                     color: PALETTE.gold,
                   }}
                 >
@@ -1469,7 +1469,7 @@ export default function MyTeamOverview() {
                   className="p-2.5 rounded-full text-sm disabled:opacity-40 disabled:cursor-not-allowed"
                   style={{
                     border: `1px solid rgba(95,143,123,0.45)`,
-                    backgroundColor: "rgba(248,250,252,0.9)",
+                    backgroundColor: "rgba(var(--subtle-rgb),0.9)",
                     color: PALETTE.gold,
                   }}
                 >

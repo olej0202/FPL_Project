@@ -626,7 +626,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
     <div
       className={embedded ? 'min-w-0' : 'min-h-screen'}
       style={{
-        background: embedded ? 'transparent' : `radial-gradient(circle at top, ${PALETTE.red} 0, ${PALETTE.black} 45%, #e2e8f0 100%)`,
+        background: embedded ? 'transparent' : `radial-gradient(circle at top, ${PALETTE.red} 0, ${PALETTE.black} 45%, var(--surface-layer) 100%)`,
         color: PALETTE.beige,
         fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
       }}
@@ -648,7 +648,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
             <Heading className="text-xl font-bold tracking-tight sm:text-4xl">
               {embedded ? 'AI player predictions' : 'AI Model'}
             </Heading>
-            <p className="mt-2 hidden max-w-2xl text-sm sm:block" style={{ color: "#64748b" }}>
+            <p className="mt-2 hidden max-w-2xl text-sm sm:block" style={{ color: "var(--color-muted)" }}>
               Compare player projections from the AI model.
             </p>
           </div>
@@ -660,13 +660,13 @@ export default function Player_analytics_rankings({ embedded = false }) {
             className="shrink-0 rounded-2xl px-3 py-3 text-left sm:w-[240px] sm:px-4"
             style={{
               border: `1px solid ${PALETTE.gold}`,
-              background: "linear-gradient(145deg, rgba(236,253,245,0.95), rgba(248,250,252,0.95))",
+              background: "linear-gradient(145deg, rgba(var(--tint-rgb),0.95), rgba(var(--subtle-rgb),0.95))",
               color: PALETTE.beige,
             }}
           >
             <div
               className="flex items-center gap-2 text-[11px] uppercase tracking-wide"
-              style={{ color: "#475569" }}
+              style={{ color: "var(--text-secondary)" }}
             >
               <RotateCcw size={14} />
               Reset
@@ -684,7 +684,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
               position: "relative",
               zIndex: 1,
               border: `1px solid ${PALETTE.border}`,
-              background: "#ffffff",
+              background: "var(--color-surface)",
               boxShadow: "0 14px 30px rgba(15,23,42,0.08)",
             }}
           >
@@ -709,7 +709,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                 className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold"
                 style={{
                   border: `1px solid ${PALETTE.gold}`,
-                  background: "rgba(248,250,252,0.95)",
+                  background: "rgba(var(--subtle-rgb),0.95)",
                   color: PALETTE.beige,
                 }}
               >
@@ -782,7 +782,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                 <FilterCard icon={DollarSign} label="£ range">
                   <div className="space-y-3">
                     <div>
-                      <div className="mb-1 text-xs font-medium" style={{ color: "#64748b" }}>
+                      <div className="mb-1 text-xs font-medium" style={{ color: "var(--color-muted)" }}>
                         Min £ {valueRange[0].toFixed(1)}
                       </div>
                       <input
@@ -802,7 +802,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                     </div>
 
                     <div>
-                      <div className="mb-1 text-xs font-medium" style={{ color: "#64748b" }}>
+                      <div className="mb-1 text-xs font-medium" style={{ color: "var(--color-muted)" }}>
                         Max £ {valueRange[1].toFixed(1)}
                       </div>
                       <input
@@ -837,7 +837,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                 <FilterCard icon={Activity} label="Selected % range">
                   <div className="space-y-3">
                     <div>
-                      <div className="mb-1 text-xs font-medium" style={{ color: "#64748b" }}>
+                      <div className="mb-1 text-xs font-medium" style={{ color: "var(--color-muted)" }}>
                         Min selected {selectedRange[0].toFixed(1)}%
                       </div>
                       <input
@@ -857,7 +857,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                     </div>
 
                     <div>
-                      <div className="mb-1 text-xs font-medium" style={{ color: "#64748b" }}>
+                      <div className="mb-1 text-xs font-medium" style={{ color: "var(--color-muted)" }}>
                         Max selected {selectedRange[1].toFixed(1)}%
                       </div>
                       <input
@@ -893,7 +893,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                   {allGWs.length > 0 ? (
                     <div className="space-y-3">
                       <div>
-                        <div className="mb-1 text-xs font-medium" style={{ color: "#64748b" }}>
+                        <div className="mb-1 text-xs font-medium" style={{ color: "var(--color-muted)" }}>
                           From GW {normalizedGwRange.start}
                         </div>
                         <input
@@ -909,7 +909,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                       </div>
 
                       <div>
-                        <div className="mb-1 text-xs font-medium" style={{ color: "#64748b" }}>
+                        <div className="mb-1 text-xs font-medium" style={{ color: "var(--color-muted)" }}>
                           To GW {normalizedGwRange.end}
                         </div>
                         <input
@@ -934,8 +934,8 @@ export default function Player_analytics_rankings({ embedded = false }) {
                     className="mt-3 rounded-xl px-3 py-2 text-sm leading-snug break-words"
                     style={{
                       border: `1px solid ${PALETTE.border}`,
-                      background: "rgba(248,250,252,0.95)",
-                      color: "#64748b",
+                      background: "rgba(var(--subtle-rgb),0.95)",
+                      color: "var(--color-muted)",
                     }}
                   >
                     Visible GW range: {normalizedGwRange.start}-{normalizedGwRange.end}
@@ -967,7 +967,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                   className="flex w-full max-w-full items-center gap-2 overflow-x-auto rounded-xl px-2 sm:w-auto"
                   style={{
                     border: `1px solid ${PALETTE.border}`,
-                    background: "#f8fafc",
+                    background: "var(--surface-subtle)",
                     height: "36px",
                   }}
                 >
@@ -982,7 +982,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                     onChange={(e) => setSelectedMeasure(e.target.value)}
                     className="min-w-0 flex-1 rounded-xl text-xs font-semibold outline-none sm:min-w-[140px]"
                     style={{
-                      background: "#ffffff",
+                      background: "var(--color-surface)",
                       color: PALETTE.gold,
                       border: "none",
                       height: "32px",
@@ -1010,7 +1010,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                     className="w-full rounded-xl py-2 pl-9 pr-3 text-[16px] outline-none md:text-xs"
                     style={{
                       border: `1px solid ${PALETTE.border}`,
-                      background: "#f8fafc",
+                      background: "var(--surface-subtle)",
                       color: PALETTE.beige,
                       height: "36px",
                     }}
@@ -1055,7 +1055,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
         >
           <GlassCard
             className="my-3 w-full max-w-6xl overflow-hidden sm:my-0 sm:max-h-[92vh]"
-            style={{ background: "linear-gradient(145deg, rgba(255,255,255,0.99), rgba(241,245,249,0.97))" }}
+            style={{ background: "linear-gradient(145deg, rgba(var(--surface-rgb),0.99), rgba(var(--raised-rgb),0.97))" }}
           >
             <div onClick={(event) => event.stopPropagation()}>
               <div className="border-b px-4 py-4 sm:px-5" style={{ borderColor: PALETTE.border }}>
@@ -1071,7 +1071,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                     <h2 className="mt-2 break-words text-2xl font-bold">
                       {activePlayerSummary.displayName}
                     </h2>
-                    <div className="mt-2 flex flex-wrap items-center gap-3 text-sm" style={{ color: "#475569" }}>
+                    <div className="mt-2 flex flex-wrap items-center gap-3 text-sm" style={{ color: "var(--text-secondary)" }}>
                       <span className="break-all">{activePlayerSummary.name}</span>
                       <span>{activePlayerSummary.position || "-"}</span>
                       <span className="inline-flex items-center gap-2">
@@ -1089,7 +1089,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                     className="inline-flex items-center gap-2 self-start rounded-full px-3 py-2 text-sm font-semibold transition"
                     style={{
                       border: `1px solid ${PALETTE.border}`,
-                      background: "#f8fafc",
+                      background: "var(--surface-subtle)",
                       color: PALETTE.beige,
                     }}
                   >
@@ -1117,7 +1117,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                             className="rounded-full px-3 py-1 text-xs font-semibold"
                             style={{
                               border: `1px solid ${PALETTE.border}`,
-                              background: "#f8fafc",
+                              background: "var(--surface-subtle)",
                               color: PALETTE.beige,
                             }}
                           >
@@ -1144,7 +1144,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                           className="w-full rounded-xl py-2 pl-9 pr-3 text-[16px] outline-none md:text-sm"
                           style={{
                             border: `1px solid ${PALETTE.border}`,
-                            background: "#f8fafc",
+                            background: "var(--surface-subtle)",
                             color: PALETTE.beige,
                           }}
                         />
@@ -1154,7 +1154,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                             className="absolute left-0 right-0 top-[calc(100%+6px)] z-20 max-h-56 overflow-y-auto rounded-xl"
                             style={{
                               border: `1px solid ${PALETTE.border}`,
-                              background: "#ffffff",
+                              background: "var(--color-surface)",
                               boxShadow: "0 12px 24px rgba(15,23,42,0.12)",
                             }}
                           >
@@ -1175,7 +1175,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                                   style={{
                                     borderBottom: `1px solid ${PALETTE.border}`,
                                     color: PALETTE.beige,
-                                    background: "#ffffff",
+                                    background: "var(--color-surface)",
                                   }}
                                 >
                                   <span className="truncate">{option.displayName}</span>
@@ -1199,7 +1199,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                           style={{
                             border: `1px solid ${PALETTE.border}`,
                             background: "rgba(148,163,184,0.12)",
-                            color: "#475569",
+                            color: "var(--text-secondary)",
                           }}
                         >
                           <TeamColorDot teamName={comparisonSummary.teamName || ""} />
@@ -1220,7 +1220,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                             className="w-full rounded-2xl px-3 py-3 text-sm outline-none"
                             style={{
                               border: `1px solid ${PALETTE.border}`,
-                              background: "#f8fafc",
+                              background: "var(--surface-subtle)",
                               color: PALETTE.beige,
                             }}
                           >
@@ -1238,7 +1238,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                       )}
 
                       <div className="mt-4 grid grid-cols-1 gap-3 text-sm">
-                        <div className="rounded-2xl px-3 py-3" style={{ border: `1px solid ${PALETTE.border}`, background: "#f8fafc" }}>
+                        <div className="rounded-2xl px-3 py-3" style={{ border: `1px solid ${PALETTE.border}`, background: "var(--surface-subtle)" }}>
                           <div className="text-xs uppercase tracking-wide" style={{ color: PALETTE.muted }}>
                             Opponent
                           </div>
@@ -1262,7 +1262,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                           </div>
                         </div>
 
-                        <div className="rounded-2xl px-3 py-3" style={{ border: `1px solid ${PALETTE.border}`, background: "#f8fafc" }}>
+                        <div className="rounded-2xl px-3 py-3" style={{ border: `1px solid ${PALETTE.border}`, background: "var(--surface-subtle)" }}>
                           <div className="text-xs uppercase tracking-wide" style={{ color: PALETTE.muted }}>
                             Predicted minutes
                           </div>
@@ -1271,7 +1271,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                           </div>
                         </div>
 
-                        <div className="rounded-2xl px-3 py-3" style={{ border: `1px solid ${PALETTE.border}`, background: "#f8fafc" }}>
+                        <div className="rounded-2xl px-3 py-3" style={{ border: `1px solid ${PALETTE.border}`, background: "var(--surface-subtle)" }}>
                           <div className="text-xs uppercase tracking-wide" style={{ color: PALETTE.muted }}>
                             {getMeasureMeta(activeChartMeasure).description}
                           </div>
@@ -1285,7 +1285,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                     </FilterCard>
                   </div>
 
-                  <div className="min-w-0 rounded-[24px] border p-4" style={{ borderColor: PALETTE.border, background: "rgba(255,255,255,0.7)" }}>
+                  <div className="min-w-0 rounded-[24px] border p-4" style={{ borderColor: PALETTE.border, background: "rgba(var(--surface-rgb),0.7)" }}>
                     <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <div>
                         <div className="text-sm font-semibold" style={{ color: PALETTE.gold }}>
@@ -1301,7 +1301,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                           className="inline-flex overflow-hidden rounded-xl"
                           style={{
                             border: `1px solid ${PALETTE.border}`,
-                            background: "#f8fafc",
+                            background: "var(--surface-subtle)",
                           }}
                         >
                           <button
@@ -1310,7 +1310,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                             className="px-3 py-2 text-xs font-semibold"
                             style={{
                               background: activeChartView === "line" ? PALETTE.gold : "transparent",
-                              color: activeChartView === "line" ? "#ffffff" : PALETTE.beige,
+                              color: activeChartView === "line" ? "var(--on-accent, #ffffff)" : PALETTE.beige,
                             }}
                           >
                             Measure trend
@@ -1321,7 +1321,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                             className="px-3 py-2 text-xs font-semibold"
                             style={{
                               background: activeChartView === "stacked" ? PALETTE.gold : "transparent",
-                              color: activeChartView === "stacked" ? "#ffffff" : PALETTE.beige,
+                              color: activeChartView === "stacked" ? "var(--on-accent, #ffffff)" : PALETTE.beige,
                             }}
                           >
                             Point breakdown
@@ -1333,7 +1333,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                             className="flex w-full max-w-full items-center gap-2 overflow-x-auto rounded-xl px-2 sm:w-auto"
                             style={{
                               border: `1px solid ${PALETTE.border}`,
-                              background: "#f8fafc",
+                              background: "var(--surface-subtle)",
                               height: "36px",
                             }}
                           >
@@ -1347,7 +1347,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                               onChange={(e) => setActiveChartMeasure(e.target.value)}
                               className="min-w-0 flex-1 rounded-xl text-xs font-semibold outline-none sm:min-w-[140px]"
                               style={{
-                                background: "#ffffff",
+                                background: "var(--color-surface)",
                                 color: PALETTE.gold,
                                 border: "none",
                                 height: "32px",

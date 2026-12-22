@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef,
 import { createPortal } from 'react-dom';
 import { ChevronDown, Search } from 'lucide-react';
 
-const PALETTE = { gold: '#76AFA0', beige: '#1e293b', muted: '#64748b', border: 'rgba(148,163,184,0.35)' };
+const PALETTE = { gold: 'var(--color-accent)', beige: 'var(--text-heading)', muted: 'var(--color-muted)', border: 'rgba(148,163,184,0.35)' };
 
 export function GlassCard({ children, className = "", style = {} }) {
   return (
@@ -10,7 +10,7 @@ export function GlassCard({ children, className = "", style = {} }) {
       className={`rounded-[28px] border ${className}`}
       style={{
         borderColor: PALETTE.border,
-        background: "linear-gradient(145deg, rgba(255,255,255,0.98), rgba(241,245,249,0.95))",
+        background: "linear-gradient(145deg, rgba(var(--surface-rgb),0.98), rgba(var(--raised-rgb),0.95))",
         boxShadow: "0 14px 30px rgba(15,23,42,0.08)",
         backdropFilter: "blur(12px)",
         ...style,
@@ -27,12 +27,12 @@ export function FilterCard({ icon, label, children }) {
       className="min-w-0 rounded-2xl p-4"
       style={{
         border: `1px solid ${PALETTE.border}`,
-        background: "linear-gradient(145deg, rgba(255,255,255,0.96), rgba(236,253,245,0.85))",
+        background: "linear-gradient(145deg, rgba(var(--surface-rgb),0.96), rgba(var(--tint-rgb),0.85))",
       }}
     >
       <label
         className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide"
-        style={{ color: "#475569" }}
+        style={{ color: "var(--text-secondary)" }}
       >
         {icon ? React.createElement(icon, { size: 13, style: { color: PALETTE.gold } }) : null}
         {label}
@@ -50,7 +50,7 @@ export function PillButton({ active, onClick, children }) {
       className="rounded-full px-3 py-2 text-xs font-semibold transition"
       style={{
         border: `1px solid ${active ? PALETTE.gold : PALETTE.border}`,
-        background: active ? `linear-gradient(135deg, ${PALETTE.gold}, #8FBCA9)` : "#f8fafc",
+        background: active ? `linear-gradient(135deg, ${PALETTE.gold}, #8FBCA9)` : "var(--surface-subtle)",
         color: active ? "#1e293b" : PALETTE.beige,
       }}
     >
@@ -198,7 +198,7 @@ export function SearchableMultiSelect({
         className="w-full rounded-2xl px-3 py-3 text-left text-sm transition-all duration-200"
         style={{
           border: `1px solid ${isOpen ? PALETTE.gold : PALETTE.border}`,
-          background: "#f8fafc",
+          background: "var(--surface-subtle)",
           color: PALETTE.beige,
           boxShadow: isOpen ? "0 0 0 1px rgba(95,143,123,0.18)" : "none",
         }}
@@ -230,7 +230,7 @@ export function SearchableMultiSelect({
             transform: panelReady ? "translateY(0)" : "translateY(-4px)",
             transition: "opacity 160ms ease, transform 160ms ease",
             border: `1px solid ${PALETTE.gold}`,
-            background: "#ffffff",
+            background: "var(--color-surface)",
             boxShadow: "0 14px 30px rgba(15,23,42,0.12)",
           }}
         >
@@ -250,7 +250,7 @@ export function SearchableMultiSelect({
                 className="w-full rounded-xl py-2 pl-9 pr-3 text-[16px] outline-none md:text-sm"
                 style={{
                   border: `1px solid ${PALETTE.border}`,
-                  background: "#ffffff",
+                  background: "var(--color-surface)",
                   color: PALETTE.beige,
                 }}
               />
@@ -275,8 +275,8 @@ export function SearchableMultiSelect({
                 className="flex-1 rounded-full px-3 py-2 text-xs font-semibold"
                 style={{
                   border: `1px solid ${PALETTE.border}`,
-                  background: "#f8fafc",
-                  color: "#475569",
+                  background: "var(--surface-subtle)",
+                  color: "var(--text-secondary)",
                 }}
               >
                 Clear

@@ -143,7 +143,7 @@ function BarChartNameTick({ x, y, payload, playerMetaMap, photoMap, compact = fa
         y={0}
         dy={4}
         textAnchor="start"
-        fill="#334155"
+        fill="var(--text-body)"
         fontSize={12}
         fontWeight={600}
       >
@@ -578,10 +578,10 @@ export default function PlayerMeasureAveragesChart_Player() {
     return (
       <div
         style={{
-          background: "#ffffff",
-          border: "1px solid #cbd5e1",
+          background: "var(--color-surface)",
+          border: "1px solid var(--line-strong)",
           padding: "10px",
-          color: "#1e293b",
+          color: "var(--text-heading)",
         }}
       >
         <div style={{ fontWeight: "bold", marginBottom: 6 }}>{point.name}</div>
@@ -596,7 +596,7 @@ export default function PlayerMeasureAveragesChart_Player() {
       x={x}
       y={y - 6}
       fontSize={11}
-      fill="#334155"
+      fill="var(--text-body)"
       textAnchor="middle"
       style={{ pointerEvents: "none" }}
     >
@@ -690,7 +690,7 @@ export default function PlayerMeasureAveragesChart_Player() {
               value={topX}
               onChange={(event) => setTopX(event.target.value)}
               fullWidth
-              sx={{ input: { color: "#334155" } }}
+              sx={{ input: { color: "var(--text-body)" } }}
             />
             {bottomEligible ? (
               <div className="mt-2 flex overflow-hidden rounded-md border border-slate-200">
@@ -925,7 +925,7 @@ export default function PlayerMeasureAveragesChart_Player() {
                     layout="vertical"
                     margin={{ top: 10, right: isCompact ? 8 : 0, left: 0, bottom: 10 }}
                   >
-                    <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
+                    <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
                     <YAxis
                       dataKey="name"
                       type="category"
@@ -939,14 +939,14 @@ export default function PlayerMeasureAveragesChart_Player() {
                         />
                       )}
                     />
-                    <XAxis type="number" tick={{ fontSize: 12, fill: "#475569" }} />
+                    <XAxis type="number" tick={{ fontSize: 12, fill: "var(--text-secondary)" }} />
                     <Tooltip
                       formatter={(value) => Number(value).toFixed(3)}
                       labelFormatter={(label) => label}
                       contentStyle={{
-                        backgroundColor: "#ffffff",
-                        border: "1px solid #cbd5e1",
-                        color: "#1e293b",
+                        backgroundColor: "var(--color-surface)",
+                        border: "1px solid var(--line-strong)",
+                        color: "var(--text-heading)",
                       }}
                     />
                     <Bar dataKey="Value" fill="#76AFA0">
@@ -954,7 +954,7 @@ export default function PlayerMeasureAveragesChart_Player() {
                         dataKey="Value"
                         position="inside"
                         formatter={(value) => Number(value).toFixed(1)}
-                        fill="#334155"
+                        fill="var(--text-body)"
                       />
                     </Bar>
                   </BarChart>
@@ -986,29 +986,29 @@ export default function PlayerMeasureAveragesChart_Player() {
                 <div style={{ width: isCompact ? 560 : "100%", height: isCompact ? 420 : 480 }}>
                   <ResponsiveContainer width="100%" height="100%">
                   <ScatterChart margin={{ top: 20, right: 20, left: 10, bottom: 10 }}>
-                    <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
+                    <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
                     <XAxis
                       dataKey="x"
                       type="number"
                       name={labelOf(selectedMeasure)}
-                      tick={{ fill: "#475569" }}
+                      tick={{ fill: "var(--text-secondary)" }}
                       label={{
                         value: labelOf(selectedMeasure),
                         position: "insideBottom",
                         offset: -10,
-                        fill: "#64748b",
+                        fill: "var(--color-muted)",
                       }}
                     />
                     <YAxis
                       dataKey="y"
                       type="number"
                       name={labelOf(selectedMeasure2)}
-                      tick={{ fill: "#475569" }}
+                      tick={{ fill: "var(--text-secondary)" }}
                       label={{
                         value: labelOf(selectedMeasure2),
                         angle: -90,
                         position: "insideLeft",
-                        fill: "#64748b",
+                        fill: "var(--color-muted)",
                       }}
                     />
                     <Tooltip content={<CustomTooltip />} />

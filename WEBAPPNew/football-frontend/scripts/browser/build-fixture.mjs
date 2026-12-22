@@ -11,5 +11,9 @@ await build({
 });
 const css = (await readdir('dist/assets')).find(name => name.startsWith('index-') && name.endsWith('.css'));
 await writeFile(new URL('style.css', output), await readFile(`dist/assets/${css}`));
-await writeFile(new URL('index.html', output), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="fixture.css"></head><body><div id="root"></div><script type="module" src="fixture.js"></script></body></html>`);
+// Use the real head so the saved theme is applied before React starts.
+const html = (await readFile('index.html', 'utf8'))
+  .replace('</head>', '<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="fixture.css"></head>')
+  .replace('/src/main.jsx', 'fixture.js');
+await writeFile(new URL('index.html', output), html);
 console.log('Offline application fixture built. All providers and pages use their real implementations.');

@@ -34,10 +34,10 @@ import {
 } from "recharts";
 
 const PALETTE = {
-  red: "#f8fafc",
-  gold: "#76AFA0",
-  black: "#e2e8f0",
-  beige: "#1e293b",
+  red: "var(--surface-subtle)",
+  gold: "var(--color-accent)",
+  black: "var(--surface-layer)",
+  beige: "var(--text-heading)",
 };
 
 export default function PlayerAnalyticsIndividual() {
@@ -348,33 +348,33 @@ export default function PlayerAnalyticsIndividual() {
   const selectStyles = {
     control: (base) => ({
       ...base,
-      backgroundColor: "#ffffff",
-      color: "#1e293b",
-      borderColor: "#cbd5e1",
+      backgroundColor: "var(--color-surface)",
+      color: "var(--text-heading)",
+      borderColor: "var(--line-strong)",
       minHeight: "2.5rem",
     }),
     singleValue: (base) => ({
       ...base,
-      color: "#1e293b",
+      color: "var(--text-heading)",
     }),
     placeholder: (base) => ({
       ...base,
-      color: "#64748b",
+      color: "var(--color-muted)",
     }),
     option: (base, state) => ({
       ...base,
       backgroundColor: state.isSelected
-        ? "#d1fae5"
+        ? "var(--positive-soft, #d1fae5)"
         : state.isFocused
-        ? "#f1f5f9"
-        : "#ffffff",
-      color: "#1e293b",
+        ? "var(--surface-raised)"
+        : "var(--color-surface)",
+      color: "var(--text-heading)",
       cursor: "pointer",
     }),
     menu: (base) => ({
       ...base,
-      backgroundColor: "#ffffff",
-      border: "1px solid #cbd5e1",
+      backgroundColor: "var(--color-surface)",
+      border: "1px solid var(--line-strong)",
     }),
     menuPortal: (base) => ({
       ...base,
@@ -451,7 +451,7 @@ export default function PlayerAnalyticsIndividual() {
       style={{
         minHeight: "100vh",
         padding: "1.5rem 1rem 2.5rem",
-        background: `radial-gradient(circle at top, #f8fafc 0, #eef2ff 55%, #e2e8f0 100%)`,
+        background: `radial-gradient(circle at top, var(--surface-subtle) 0, var(--wash, #eef2ff) 55%, var(--surface-layer) 100%)`,
         color: PALETTE.beige,
         fontFamily:
           "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
@@ -478,7 +478,7 @@ export default function PlayerAnalyticsIndividual() {
             style={{
               marginTop: "0.35rem",
               fontSize: "0.85rem",
-              color: "#64748b",
+              color: "var(--color-muted)",
             }}
           >
             Inspect player form, compare with others, and dig into historical
@@ -490,8 +490,8 @@ export default function PlayerAnalyticsIndividual() {
         <section
           style={{
             borderRadius: "1rem",
-            border: "1px solid #cbd5e1",
-            background: "#ffffff",
+            border: "1px solid var(--line-strong)",
+            background: "var(--color-surface)",
             boxShadow: "0 12px 28px rgba(15,23,42,0.08)",
             padding: "1rem 1.25rem 1.1rem",
             marginBottom: "1.5rem",
@@ -574,8 +574,8 @@ export default function PlayerAnalyticsIndividual() {
         <section
           style={{
             borderRadius: "1rem",
-            border: "1px solid #cbd5e1",
-            background: "#ffffff",
+            border: "1px solid var(--line-strong)",
+            background: "var(--color-surface)",
             boxShadow: "0 12px 28px rgba(15,23,42,0.08)",
             padding: "0.9rem 1rem 1rem",
             marginBottom: "1.3rem",
@@ -623,8 +623,8 @@ export default function PlayerAnalyticsIndividual() {
         <section
           style={{
             borderRadius: "1rem",
-            border: "1px solid #cbd5e1",
-            background: "#ffffff",
+            border: "1px solid var(--line-strong)",
+            background: "var(--color-surface)",
             boxShadow: "0 12px 28px rgba(15,23,42,0.08)",
             padding: "0.9rem 1rem 1rem",
             marginBottom: "1.6rem",
@@ -639,25 +639,25 @@ export default function PlayerAnalyticsIndividual() {
                 data={fixtureData}
                 margin={{ top: 0, right: 5, left: 0, bottom: 5 }}
               >
-                <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
+                <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
                 <XAxis
                   dataKey="GW"
-                  tick={{ fill: "#64748b", fontSize: 10 }}
+                  tick={{ fill: "var(--color-muted)", fontSize: 10 }}
                   stroke="#94a3b8"
                 />
                 <YAxis
-                  tick={{ fill: "#64748b", fontSize: 10 }}
+                  tick={{ fill: "var(--color-muted)", fontSize: 10 }}
                   domain={["auto", "auto"]}
                   stroke="#94a3b8"
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#ffffff",
-                    borderColor: "#cbd5e1",
-                    color: "#1e293b",
+                    backgroundColor: "var(--color-surface)",
+                    borderColor: "var(--line-strong)",
+                    color: "var(--text-heading)",
                   }}
-                  itemStyle={{ color: "#1e293b" }}
-                  labelStyle={{ color: "#1e293b" }}
+                  itemStyle={{ color: "var(--text-heading)" }}
+                  labelStyle={{ color: "var(--text-heading)" }}
                   formatter={(v) =>
                     v != null ? v.toFixed(1) : "-"
                   }
@@ -668,7 +668,7 @@ export default function PlayerAnalyticsIndividual() {
                   type="monotone"
                   dataKey={playerFilter}
                   name={playerFilter.replace(/_/g, " ")}
-                  stroke="#1e293b"
+                  stroke="var(--text-heading)"
                   dot={false}
                 />
                 {comparePlayer && (
@@ -689,8 +689,8 @@ export default function PlayerAnalyticsIndividual() {
         <section
           style={{
             borderRadius: "1rem",
-            border: "1px solid #cbd5e1",
-            background: "#ffffff",
+            border: "1px solid var(--line-strong)",
+            background: "var(--color-surface)",
             boxShadow: "0 12px 28px rgba(15,23,42,0.08)",
             padding: "1rem 1.25rem 1.2rem",
             marginBottom: "1.5rem",
@@ -834,8 +834,8 @@ export default function PlayerAnalyticsIndividual() {
           className="w-full max-w-6xl mx-auto"
           style={{
             borderRadius: "1rem",
-            border: "1px solid #cbd5e1",
-            background: "#ffffff",
+            border: "1px solid var(--line-strong)",
+            background: "var(--color-surface)",
             boxShadow: "0 12px 28px rgba(15,23,42,0.08)",
             overflow: "visible",
           }}
@@ -1084,7 +1084,7 @@ export default function PlayerAnalyticsIndividual() {
                   data={filtered}
                   margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
                 >
-                  <CartesianGrid stroke="#e2e8f0" />
+                  <CartesianGrid stroke="var(--line)" />
                   <XAxis
                     dataKey="Kickoff time"
                     tick={{ fontSize: 10 }}

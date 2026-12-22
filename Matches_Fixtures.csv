@@ -149,16 +149,16 @@ Fix_ID,GW,kickoff_time,started,finished,team_h_score,team_a_score,HomeTeam,AwayT
 2645342,15,2026-12-12T15:00:00Z,True,True,0.0,0.0,Liverpool,Leeds,14,2,LIV,LEE
 2645343,15,2026-12-12T17:30:00Z,True,True,3.0,3.0,Man City,Chelsea,43,8,MCI,CHE
 2645344,15,2026-12-13T14:00:00Z,True,True,2.0,2.0,Sunderland,Nott'm Forest,56,17,SUN,NFO
-2645345,16,2026-12-19T15:00:00Z,False,False,,,Bournemouth,Coventry City,91,9,BOU,COV
-2645346,16,2026-12-20T16:30:00Z,False,False,,,Arsenal,Man Utd,3,1,ARS,MUN
-2645347,16,2026-12-19T12:30:00Z,False,False,,,Brentford,Newcastle,94,4,BRE,NEW
-2645348,16,2026-12-20T14:00:00Z,False,False,,,Brighton,Ipswich Town,36,40,BHA,IPS
-2645349,16,2026-12-21T20:00:00Z,False,False,,,Chelsea,Aston Villa,8,7,CHE,AVL
-2645350,16,2026-12-19T15:00:00Z,False,False,,,Leeds,Fulham,2,54,LEE,FUL
-2645351,16,2026-12-19T17:30:00Z,False,False,,,Liverpool,Spurs,14,6,LIV,TOT
-2645352,16,2026-12-19T15:00:00Z,False,False,,,Man City,Hull City,43,88,MCI,HUL
-2645353,16,2026-12-20T14:00:00Z,False,False,,,Nott'm Forest,Everton,17,11,NFO,EVE
-2645354,16,2026-12-20T14:00:00Z,False,False,,,Sunderland,Crystal Palace,56,31,SUN,CRY
+2645345,16,2026-12-19T15:00:00Z,True,True,1.0,1.0,Bournemouth,Coventry City,91,9,BOU,COV
+2645346,16,2026-12-20T16:30:00Z,True,True,3.0,2.0,Arsenal,Man Utd,3,1,ARS,MUN
+2645347,16,2026-12-19T12:30:00Z,True,True,1.0,4.0,Brentford,Newcastle,94,4,BRE,NEW
+2645348,16,2026-12-20T14:00:00Z,True,True,4.0,0.0,Brighton,Ipswich Town,36,40,BHA,IPS
+2645349,16,2026-12-21T20:00:00Z,True,True,0.0,2.0,Chelsea,Aston Villa,8,7,CHE,AVL
+2645350,16,2026-12-19T15:00:00Z,True,True,3.0,0.0,Leeds,Fulham,2,54,LEE,FUL
+2645351,16,2026-12-19T17:30:00Z,True,True,2.0,1.0,Liverpool,Spurs,14,6,LIV,TOT
+2645352,16,2026-12-19T15:00:00Z,True,True,2.0,1.0,Man City,Hull City,43,88,MCI,HUL
+2645353,16,2026-12-20T14:00:00Z,True,True,2.0,1.0,Nott'm Forest,Everton,17,11,NFO,EVE
+2645354,16,2026-12-20T14:00:00Z,True,True,2.0,2.0,Sunderland,Crystal Palace,56,31,SUN,CRY
 2645355,17,2026-12-26T12:30:00Z,False,False,,,Aston Villa,Leeds,7,2,AVL,LEE
 2645356,17,2026-12-27T14:00:00Z,False,False,,,Coventry City,Chelsea,9,8,COV,CHE
 2645357,17,2026-12-27T19:00:00Z,False,False,,,Crystal Palace,Arsenal,31,3,CRY,ARS

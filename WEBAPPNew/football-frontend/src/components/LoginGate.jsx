@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, Lock, ShieldCheck } from "lucide-react";
 import { GOOGLE_CLIENT_ID } from "../config/apiBase.js";
 import logo from "../assets/FPL_analytics_logo.png";
+import ThemeSwitch from "./ui/ThemeSwitch";
 
 export default function LoginGate({
   authBusy,
@@ -126,6 +127,7 @@ export default function LoginGate({
               {authError}
             </div>
           ) : null}
+          <ThemeSwitch />
         </section>
       </main>
     </div>

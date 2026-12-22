@@ -25,10 +25,10 @@ const METRIC_KEYS = Object.keys(METRIC_LABELS);
 const ASCENDING_METRICS = ["Opposition_XG"]; // lower is better
 
 const PALETTE = {
-  red: "#f8fafc",
-  gold: "#76AFA0",
-  black: "#e2e8f0",
-  beige: "#1e293b",
+  red: "var(--surface-subtle)",
+  gold: "var(--color-accent)",
+  black: "var(--surface-layer)",
+  beige: "var(--text-heading)",
 };
 
 function formatHAV(Home) {
@@ -268,7 +268,7 @@ export default function TeamPredictionRankingsTable() {
       style={{
         minHeight: "100vh",
         padding: "1.5rem 1rem 2.5rem",
-        background: `radial-gradient(circle at top, #f8fafc 0, #eef2ff 55%, #e2e8f0 100%)`,
+        background: `radial-gradient(circle at top, var(--surface-subtle) 0, var(--wash, #eef2ff) 55%, var(--surface-layer) 100%)`,
         color: PALETTE.beige,
         fontFamily:
           "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
@@ -679,9 +679,9 @@ return (
                     <div className="h-[320px] w-full">
                       <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={chartData} margin={{ top: 12, right: 16, left: 0, bottom: 0 }}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                          <XAxis dataKey="label" tick={{ fill: "#64748b", fontSize: 12 }} />
-                          <YAxis tick={{ fill: "#64748b", fontSize: 12 }} />
+                          <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
+                          <XAxis dataKey="label" tick={{ fill: "var(--color-muted)", fontSize: 12 }} />
+                          <YAxis tick={{ fill: "var(--color-muted)", fontSize: 12 }} />
                           <Tooltip
                             formatter={(value, name) => [
                               formatCellValue(Number(value), activeModalMetric),
@@ -709,7 +709,7 @@ return (
                               type="monotone"
                               dataKey="compareValue"
                               name={comparisonTeamRow.team_name}
-                              stroke="#64748b"
+                              stroke="var(--color-muted)"
                               strokeWidth={2}
                               strokeDasharray="6 4"
                               dot={{ r: 2 }}

@@ -9,8 +9,8 @@ export default function PlayerProjectionChart({
       {activeChartView === "line" ? (
         <LineChart data={activeChartData} margin={{ top: 12, right: 12, left: 0, bottom: 4 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.24)" />
-          <XAxis dataKey="label" tick={{ fill: "#64748b", fontSize: 12 }} axisLine={false} tickLine={false} />
-          <YAxis tick={{ fill: "#64748b", fontSize: 12 }} axisLine={false} tickLine={false} />
+          <XAxis dataKey="label" tick={{ fill: "var(--color-muted)", fontSize: 12 }} axisLine={false} tickLine={false} />
+          <YAxis tick={{ fill: "var(--color-muted)", fontSize: 12 }} axisLine={false} tickLine={false} />
           <Tooltip
             formatter={(value, name) => [
               getMeasureMeta(activeChartMeasure).format(Number(value) || 0),
@@ -55,8 +55,8 @@ export default function PlayerProjectionChart({
       ) : (
         <ComposedChart data={activeStackedChartData} margin={{ top: 12, right: 12, left: 0, bottom: 4 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.24)" />
-          <XAxis dataKey="label" tick={{ fill: "#64748b", fontSize: 12 }} axisLine={false} tickLine={false} />
-          <YAxis tick={{ fill: "#64748b", fontSize: 12 }} axisLine={false} tickLine={false} />
+          <XAxis dataKey="label" tick={{ fill: "var(--color-muted)", fontSize: 12 }} axisLine={false} tickLine={false} />
+          <YAxis tick={{ fill: "var(--color-muted)", fontSize: 12 }} axisLine={false} tickLine={false} />
           <Tooltip
             formatter={(value, name) => {
               const label =
@@ -101,8 +101,8 @@ export default function PlayerProjectionChart({
             name={STACK_TOTAL_SERIES.key}
             stroke={STACK_TOTAL_SERIES.color}
             strokeWidth={3}
-            dot={{ r: 4, fill: STACK_TOTAL_SERIES.color, stroke: "#ffffff", strokeWidth: 1.5 }}
-            activeDot={{ r: 6, fill: STACK_TOTAL_SERIES.color, stroke: "#ffffff", strokeWidth: 1.5 }}
+            dot={{ r: 4, fill: STACK_TOTAL_SERIES.color, stroke: "var(--color-surface)", strokeWidth: 1.5 }}
+            activeDot={{ r: 6, fill: STACK_TOTAL_SERIES.color, stroke: "var(--color-surface)", strokeWidth: 1.5 }}
           />
         </ComposedChart>
       )}

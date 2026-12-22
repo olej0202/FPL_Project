@@ -1,13 +1,13 @@
 import { Shield, Sparkles, Clock3, Activity, Star, CircleDot, Footprints, Hand } from "lucide-react";
 
 export const PALETTE = {
-  red: "#f8fafc",
-  gold: "#76AFA0",
+  red: "var(--surface-subtle)",
+  gold: "var(--color-accent)",
   goldSoft: "#A7D0C4",
-  black: "#e2e8f0",
-  beige: "#1e293b",
+  black: "var(--surface-layer)",
+  beige: "var(--text-heading)",
   border: "rgba(148,163,184,0.35)",
-  muted: "#64748b",
+  muted: "var(--color-muted)",
   success: "#86efac",
   danger: "#f87171",
 };

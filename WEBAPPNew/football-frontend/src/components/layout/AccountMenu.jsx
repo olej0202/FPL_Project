@@ -5,6 +5,7 @@ import { useUserData } from '../../Contexts/UserContext';
 import { useMyteamData } from '../../Contexts/MyTeamContext';
 import useDismissableLayer from '../../hooks/useDismissableLayer';
 import Button from '../ui/Button';
+import ThemeSwitch from '../ui/ThemeSwitch';
 
 function AccountMenuContent() {
   const [open, setOpen] = useState(false);
@@ -35,6 +36,7 @@ function AccountMenuContent() {
           <p className="truncate text-xs text-slate-500">{provider === 'google' ? user?.email || 'Google account' : 'Guest mode'}</p>
         </div>
       </div>
+      <ThemeSwitch />
       <h2 className="account-menu__label"><Clock3 size={14} aria-hidden="true" />Recent Team IDs</h2>
       {Array.isArray(recentTeamIds) && recentTeamIds.length ? <div className="account-menu__teams">
         {recentTeamIds.map(id => <Button key={id} className="justify-start w-full" onClick={() => applyTeam(id)}>Team ID {id}</Button>)}

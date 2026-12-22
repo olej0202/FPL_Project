@@ -5,6 +5,7 @@ import AppProviders from './app/AppProviders';
 import ScrollToTop from './components/ScrollTop';
 import './index.css';
 import './styles/components.css';
+import './styles/theme.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <HashRouter>

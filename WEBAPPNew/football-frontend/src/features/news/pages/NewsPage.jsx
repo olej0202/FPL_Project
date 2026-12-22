@@ -2,10 +2,10 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useOtherData } from "../../../Contexts/OtherContext.jsx";
 
 const PALETTE = {
-  red: "#f8fafc",
-  gold: "#5f8f7b",
-  black: "#e2e8f0",
-  beige: "#1e293b",
+  red: "var(--surface-subtle)",
+  gold: "var(--strong-accent, #5f8f7b)",
+  black: "var(--surface-layer)",
+  beige: "var(--text-heading)",
 };
 
 // Small helpers

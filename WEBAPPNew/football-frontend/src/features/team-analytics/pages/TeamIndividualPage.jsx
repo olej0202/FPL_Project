@@ -16,10 +16,10 @@ import { useLocation } from "react-router-dom";
 import { useStatsData } from "../../../Contexts/StatsContext.jsx";
 
 const PALETTE = {
-  red: "#f8fafc",
-  gold: "#76AFA0",
-  black: "#e2e8f0",
-  beige: "#1e293b",
+  red: "var(--surface-subtle)",
+  gold: "var(--color-accent)",
+  black: "var(--surface-layer)",
+  beige: "var(--text-heading)",
 };
 
 export default function Team_Analytics_Individual() {
@@ -381,7 +381,7 @@ const threatsOnPitch = useMemo(() => {
       style={{
         minHeight: "100vh",
         padding: "1.5rem 1rem 2.5rem",
-        background: `radial-gradient(circle at top, #f8fafc 0, #eef2ff 55%, #e2e8f0 100%)`,
+        background: `radial-gradient(circle at top, var(--surface-subtle) 0, var(--wash, #eef2ff) 55%, var(--surface-layer) 100%)`,
         color: PALETTE.beige,
         fontFamily:
           "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
@@ -413,7 +413,7 @@ const threatsOnPitch = useMemo(() => {
             style={{
               marginTop: "0.4rem",
               fontSize: "0.85rem",
-              color: "#64748b",
+              color: "var(--color-muted)",
               maxWidth: "40rem",
               marginLeft: "auto",
               marginRight: "auto",
@@ -429,8 +429,8 @@ const threatsOnPitch = useMemo(() => {
           style={{
             marginBottom: "1.5rem",
             borderRadius: "1rem",
-            border: "1px solid #cbd5e1",
-            background: "#ffffff",
+            border: "1px solid var(--line-strong)",
+            background: "var(--color-surface)",
             boxShadow: "0 12px 28px rgba(15,23,42,0.08)",
             padding: "1rem 1.25rem",
           }}
@@ -508,9 +508,9 @@ const threatsOnPitch = useMemo(() => {
                   height: "2.4rem",
                   width: "100%",
                   borderRadius: "0.6rem",
-                  border: "1px solid #cbd5e1",
-                  backgroundColor: "#f8fafc",
-                  color: "#1e293b",
+                  border: "1px solid var(--line-strong)",
+                  backgroundColor: "var(--surface-subtle)",
+                  color: "var(--text-heading)",
                   padding: "0 0.75rem",
                   fontSize: "0.9rem",
                   outline: "none",
@@ -521,8 +521,8 @@ const threatsOnPitch = useMemo(() => {
                     key={t}
                     value={t}
                     style={{
-                      backgroundColor: "#ffffff",
-                      color: "#1e293b",
+                      backgroundColor: "var(--color-surface)",
+                      color: "var(--text-heading)",
                     }}
                   >
                     {t}
@@ -559,7 +559,7 @@ const threatsOnPitch = useMemo(() => {
                 }`,
                 backgroundColor: showOffensive
                   ? PALETTE.gold
-                  : "#f8fafc",
+                  : "var(--surface-subtle)",
                 color: showOffensive ? PALETTE.black : PALETTE.beige,
                 fontSize: "0.85rem",
                 fontWeight: 500,
@@ -580,7 +580,7 @@ const threatsOnPitch = useMemo(() => {
                 }`,
                 backgroundColor: !showOffensive
                   ? PALETTE.gold
-                  : "#f8fafc",
+                  : "var(--surface-subtle)",
                 color: !showOffensive ? PALETTE.black : PALETTE.beige,
                 fontSize: "0.85rem",
                 fontWeight: 500,
@@ -613,8 +613,8 @@ const threatsOnPitch = useMemo(() => {
                   key={stat.title}
                   style={{
                     borderRadius: "0.9rem",
-                    border: "1px solid #cbd5e1",
-                    background: "#ffffff",
+                    border: "1px solid var(--line-strong)",
+                    background: "var(--color-surface)",
                     padding: "0.75rem 0.8rem",
                     textAlign: "center",
                     boxShadow: "0 10px 24px rgba(15,23,42,0.08)",
@@ -625,7 +625,7 @@ const threatsOnPitch = useMemo(() => {
                       fontSize: "0.7rem",
                       textTransform: "uppercase",
                       letterSpacing: "0.08em",
-                      color: "#64748b",
+                      color: "var(--color-muted)",
                       marginBottom: "0.25rem",
                     }}
                   >
@@ -860,7 +860,7 @@ const threatsOnPitch = useMemo(() => {
                   }`,
                   backgroundColor: isSel
                     ? PALETTE.gold
-                    : "#f8fafc",
+                    : "var(--surface-subtle)",
                   color: isSel ? PALETTE.black : PALETTE.beige,
                   fontSize: "0.8rem",
                   fontWeight: 500,
@@ -882,8 +882,8 @@ const threatsOnPitch = useMemo(() => {
           <div
             style={{
               borderRadius: "1rem",
-              border: "1px solid #cbd5e1",
-              background: "#ffffff",
+              border: "1px solid var(--line-strong)",
+              background: "var(--color-surface)",
               boxShadow: "0 12px 28px rgba(15,23,42,0.08)",
               padding: "0.8rem 0.9rem 1rem",
             }}
@@ -894,7 +894,7 @@ const threatsOnPitch = useMemo(() => {
                 fontSize: "0.75rem",
                 textTransform: "uppercase",
                 letterSpacing: "0.08em",
-                color: "#64748b",
+                color: "var(--color-muted)",
                 marginBottom: "0.4rem",
               }}
             >
@@ -916,18 +916,18 @@ const threatsOnPitch = useMemo(() => {
                   }
                   margin={{ top: 8, right: 12, left: 0, bottom: 0 }}
                 >
-                  <CartesianGrid stroke="#e2e8f0" />
+                  <CartesianGrid stroke="var(--line)" />
                   <XAxis
                     dataKey="kickoff_time"
-                    tick={{ fontSize: 10, fill: "#64748b" }}
+                    tick={{ fontSize: 10, fill: "var(--color-muted)" }}
                     stroke="#94a3b8"
                   />
                   <YAxis hide domain={["dataMin", "dataMax"]} />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#ffffff",
-                      borderColor: "#cbd5e1",
-                      color: "#1e293b",
+                      backgroundColor: "var(--color-surface)",
+                      borderColor: "var(--line-strong)",
+                      color: "var(--text-heading)",
                       fontSize: "0.75rem",
                     }}
                   />

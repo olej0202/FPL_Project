@@ -1316,7 +1316,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
     <div
       className="min-h-screen"
       style={{
-        background: `radial-gradient(circle at top, ${PALETTE.red} 0, ${PALETTE.black} 45%, #e2e8f0 100%)`,
+        background: `radial-gradient(circle at top, ${PALETTE.red} 0, ${PALETTE.black} 45%, var(--surface-layer) 100%)`,
         color: PALETTE.beige,
         fontFamily:
           "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
@@ -1339,7 +1339,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
               Player Adjustment Tool
             </h1>
-            <p className="mt-2 max-w-2xl text-sm" style={{ color: "#64748b" }}>
+            <p className="mt-2 max-w-2xl text-sm" style={{ color: "var(--color-muted)" }}>
               Statistical model predictions adjust Minutes, Goal Shares and Defcon% by clicking the player.
             </p>
           </div>
@@ -1351,11 +1351,11 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
               className="w-full rounded-2xl px-4 py-3 text-left transition sm:w-[240px]"
               style={{
                 border: `1px solid ${PALETTE.gold}`,
-                background: "linear-gradient(145deg, rgba(236,253,245,0.95), rgba(248,250,252,0.95))",
+                background: "linear-gradient(145deg, rgba(var(--tint-rgb),0.95), rgba(var(--subtle-rgb),0.95))",
                 color: PALETTE.beige,
               }}
             >
-              <div className="flex items-center gap-2 text-[11px] uppercase tracking-wide" style={{ color: "#475569" }}>
+              <div className="flex items-center gap-2 text-[11px] uppercase tracking-wide" style={{ color: "var(--text-secondary)" }}>
                 <RotateCcw size={14} />
                 Reset
               </div>
@@ -1373,7 +1373,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
       position: "relative",
       zIndex: 1,
       border: `1px solid ${PALETTE.border}`,
-      background: "#ffffff",
+      background: "var(--color-surface)",
       boxShadow: "0 14px 30px rgba(15,23,42,0.08)",
       backdropFilter: "blur(12px)",
     }}
@@ -1399,7 +1399,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
         className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold"
         style={{
           border: `1px solid ${PALETTE.gold}`,
-          background: "rgba(248,250,252,0.95)",
+          background: "rgba(var(--subtle-rgb),0.95)",
           color: PALETTE.beige,
         }}
       >
@@ -1513,7 +1513,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
           {allGWs.length > 0 ? (
             <div className="space-y-3">
               <div>
-                <div className="mb-1 text-xs font-medium" style={{ color: "#64748b" }}>
+                <div className="mb-1 text-xs font-medium" style={{ color: "var(--color-muted)" }}>
                   From GW {normalizedGwRange.start}
                 </div>
                 <input
@@ -1529,7 +1529,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
               </div>
 
               <div>
-                <div className="mb-1 text-xs font-medium" style={{ color: "#64748b" }}>
+                <div className="mb-1 text-xs font-medium" style={{ color: "var(--color-muted)" }}>
                   To GW {normalizedGwRange.end}
                 </div>
                 <input
@@ -1554,8 +1554,8 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
             className="mt-3 rounded-xl px-3 py-2 text-sm"
             style={{
               border: `1px solid ${PALETTE.border}`,
-              background: "rgba(248,250,252,0.95)",
-              color: "#64748b",
+              background: "rgba(var(--subtle-rgb),0.95)",
+              color: "var(--color-muted)",
             }}
           >
             Total and visible GW columns use {normalizedGwRange.start}-{normalizedGwRange.end}
@@ -1571,7 +1571,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
             className="overflow-visible rounded-[24px]"
             style={{
               border: `1px solid ${PALETTE.border}`,
-              background: "linear-gradient(145deg, rgba(255,255,255,0.98), rgba(241,245,249,0.95))",
+              background: "linear-gradient(145deg, rgba(var(--surface-rgb),0.98), rgba(var(--raised-rgb),0.95))",
               boxShadow: "0 12px 24px rgba(15,23,42,0.12)",
             }}
           >
@@ -1605,7 +1605,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                       <div className="font-semibold">
                         {a.playerName} ({a.webName})
                       </div>
-                      <div className="mt-1 text-sm" style={{ color: "#475569" }}>
+                      <div className="mt-1 text-sm" style={{ color: "var(--text-secondary)" }}>
                         {a.type === "Goal_share"
                           ? "Goal share"
                           : a.type === "Assist_share"
@@ -1653,7 +1653,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                   className="flex items-center gap-2 rounded-xl px-2"
                   style={{
                     border: `1px solid ${PALETTE.border}`,
-                    background: "#f8fafc",
+                    background: "var(--surface-subtle)",
                     height: "36px",
                   }}
                 >
@@ -1663,7 +1663,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
   onChange={(e) => setSelectedMeasure(e.target.value)}
   className="rounded-xl text-xs font-semibold outline-none"
   style={{
-    background: "#ffffff",
+    background: "var(--color-surface)",
     color: PALETTE.gold,
     border: "none",
     height: "32px",
@@ -1694,7 +1694,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                     className="w-full rounded-xl py-2 pl-9 pr-3 text-[16px] outline-none md:text-xs"
                     style={{
                       border: `1px solid ${PALETTE.border}`,
-                      background: "#f8fafc",
+                      background: "var(--surface-subtle)",
                       color: PALETTE.beige,
                       height: "36px",
                     }}
@@ -1717,7 +1717,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                 <tr>
                   <th
                     className="sticky left-0 z-[2] w-[128px] max-w-[128px] px-3 py-3 text-left sm:w-[220px] sm:max-w-[220px] sm:px-4"
-                    style={{ background: "#ffffff", borderBottom: `1px solid ${PALETTE.gold}` }}
+                    style={{ background: "var(--color-surface)", borderBottom: `1px solid ${PALETTE.gold}` }}
                   >
                     <div className="flex items-center gap-2">
                       <span>Name</span>
@@ -1726,21 +1726,21 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
 
                   <th
                     className="px-4 py-3 text-left"
-                    style={{ background: "#ffffff", borderBottom: `1px solid ${PALETTE.gold}` }}
+                    style={{ background: "var(--color-surface)", borderBottom: `1px solid ${PALETTE.gold}` }}
                   >
                     Position
                   </th>
 
                   <th
                     className="px-4 py-3 text-left"
-                    style={{ background: "#ffffff", borderBottom: `1px solid ${PALETTE.gold}` }}
+                    style={{ background: "var(--color-surface)", borderBottom: `1px solid ${PALETTE.gold}` }}
                   >
                     Team
                   </th>
 
                   <th
                     className="px-4 py-3 text-right"
-                    style={{ background: "#ffffff", borderBottom: `1px solid ${PALETTE.gold}` }}
+                    style={{ background: "var(--color-surface)", borderBottom: `1px solid ${PALETTE.gold}` }}
                   >
                     Value
                   </th>
@@ -1753,7 +1753,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                         onClick={() => handleSortByGW(gw)}
                         className="cursor-pointer px-4 py-3 text-right"
                         style={{
-                          background: "#ffffff",
+                          background: "var(--color-surface)",
                           borderBottom: `1px solid ${PALETTE.gold}`,
                           color: isSorted ? PALETTE.gold : PALETTE.beige,
                         }}
@@ -1774,7 +1774,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                     onClick={handleSortByTotal}
                     className="cursor-pointer px-4 py-3 text-right"
                     style={{
-                      background: "#ffffff",
+                      background: "var(--color-surface)",
                       borderBottom: `1px solid ${PALETTE.gold}`,
                       color: sortConfig.type === "total" ? PALETTE.gold : PALETTE.beige,
                     }}
@@ -1809,7 +1809,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                     <td
                       colSpan={6 + displayedGWs.length}
                       className="px-4 py-8 text-center"
-                      style={{ color: "#64748b" }}
+                      style={{ color: "var(--color-muted)" }}
                     >
                       No players match the current filters.
                     </td>
@@ -1881,10 +1881,10 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                     </h2>
                     <div
                       className="mt-1 flex items-center gap-2 text-sm"
-                      style={{ color: "#64748b" }}
+                      style={{ color: "var(--color-muted)" }}
                     >
                       <span>{activePlayerFirstRow.position}</span>
-                      <span style={{ color: "#6b7280" }}>{"\u2022"}</span>
+                      <span style={{ color: "var(--dim-text, #6b7280)" }}>{"\u2022"}</span>
                       <TeamColorDot
                         teamName={teamNamesByCode.get(String(activePlayerFirstRow.Team)) || ""}
                       />
@@ -1900,7 +1900,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                   className="rounded-full p-2"
                   style={{
                     border: `1px solid ${PALETTE.border}`,
-                    background: "rgba(248,250,252,0.95)",
+                    background: "rgba(var(--subtle-rgb),0.95)",
                     color: PALETTE.beige,
                   }}
                 >
@@ -1912,7 +1912,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                 className="mb-5 rounded-2xl p-4"
                 style={{
                   border: `1px solid ${PALETTE.border}`,
-                  background: "rgba(255,255,255,0.96)",
+                  background: "rgba(var(--surface-rgb),0.96)",
                 }}
               >
                 <div className="mb-2 flex items-center justify-between gap-3">
@@ -1938,7 +1938,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                       className="rounded-full px-3 py-1 text-xs font-semibold"
                       style={{
                         border: `1px solid ${PALETTE.border}`,
-                        background: "#f8fafc",
+                        background: "var(--surface-subtle)",
                         color: PALETTE.beige,
                       }}
                     >
@@ -1965,7 +1965,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                     className="w-full rounded-xl py-2 pl-9 pr-3 text-[16px] outline-none md:text-sm"
                     style={{
                       border: `1px solid ${PALETTE.border}`,
-                      background: "#f8fafc",
+                      background: "var(--surface-subtle)",
                       color: PALETTE.beige,
                       fontSize: "16px",
                     }}
@@ -1976,7 +1976,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                       className="absolute left-0 right-0 top-[calc(100%+6px)] z-20 max-h-56 overflow-y-auto rounded-xl"
                       style={{
                         border: `1px solid ${PALETTE.border}`,
-                        background: "#ffffff",
+                        background: "var(--color-surface)",
                         boxShadow: "0 12px 24px rgba(15,23,42,0.12)",
                       }}
                     >
@@ -1997,7 +1997,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                             style={{
                               borderBottom: `1px solid ${PALETTE.border}`,
                               color: PALETTE.beige,
-                              background: "#ffffff",
+                              background: "var(--color-surface)",
                             }}
                           >
                             <span className="truncate">{option.displayName}</span>
@@ -2021,7 +2021,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                     style={{
                       border: `1px solid ${PALETTE.border}`,
                       background: "rgba(148,163,184,0.12)",
-                      color: "#475569",
+                      color: "var(--text-secondary)",
                     }}
                   >
                     <TeamColorDot teamName={comparisonSummary.teamName || ""} />
@@ -2051,14 +2051,14 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                             0,
                             Math.min(100, (Number(comparisonFirstRow.Goal_share) || 0) * 100)
                           )}% - 8px)`,
-                          background: "#cbd5e1",
-                          borderColor: "#64748b",
+                          background: "var(--line-strong)",
+                          borderColor: "var(--color-muted)",
                         }}
                         title="Comparison player"
                       />
                     ) : null}
                   </div>
-                  <div className="mt-2 flex items-center justify-between text-sm" style={{ color: "#64748b" }}>
+                  <div className="mt-2 flex items-center justify-between text-sm" style={{ color: "var(--color-muted)" }}>
                     <span>{Math.round((pendingGoalShare ?? 0) * 100)}%</span>
                     {comparisonFirstRow ? (
                       <span style={{ color: "#94a3b8" }}>
@@ -2088,14 +2088,14 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                             0,
                             Math.min(100, (Number(comparisonFirstRow.Assist_share) || 0) * 100)
                           )}% - 8px)`,
-                          background: "#cbd5e1",
-                          borderColor: "#64748b",
+                          background: "var(--line-strong)",
+                          borderColor: "var(--color-muted)",
                         }}
                         title="Comparison player"
                       />
                     ) : null}
                   </div>
-                  <div className="mt-2 flex items-center justify-between text-sm" style={{ color: "#64748b" }}>
+                  <div className="mt-2 flex items-center justify-between text-sm" style={{ color: "var(--color-muted)" }}>
                     <span>{Math.round((pendingAssistShare ?? 0) * 100)}%</span>
                     {comparisonFirstRow ? (
                       <span style={{ color: "#94a3b8" }}>
@@ -2125,14 +2125,14 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                             0,
                             Math.min(100, clamp01(comparisonDefconAdjust01) * 100)
                           )}% - 8px)`,
-                          background: "#cbd5e1",
-                          borderColor: "#64748b",
+                          background: "var(--line-strong)",
+                          borderColor: "var(--color-muted)",
                         }}
                         title="Comparison player"
                       />
                     ) : null}
                   </div>
-                  <div className="mt-2 flex items-center justify-between text-sm" style={{ color: "#64748b" }}>
+                  <div className="mt-2 flex items-center justify-between text-sm" style={{ color: "var(--color-muted)" }}>
                     <span>{Math.round(clamp01(defconAdjust01) * 100)}%</span>
                     {comparisonDefconAdjust01 != null ? (
                       <span style={{ color: "#94a3b8" }}>
@@ -2153,7 +2153,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                     border: `1px solid ${PALETTE.gold}`,
                     background: hasPlayerChanges
                       ? `linear-gradient(135deg, ${PALETTE.gold}, #8FBCA9)`
-                      : "#e2e8f0",
+                      : "var(--surface-layer)",
                     color: hasPlayerChanges ? "#1e293b" : PALETTE.muted,
                     cursor: hasPlayerChanges ? "pointer" : "not-allowed",
                   }}
@@ -2175,7 +2175,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                     <>
                       <div
                         className="mb-3 rounded-2xl px-4 py-3"
-                        style={{ border: `1px solid ${PALETTE.border}`, background: "#f8fafc" }}
+                        style={{ border: `1px solid ${PALETTE.border}`, background: "var(--surface-subtle)" }}
                       >
                         <div className="mb-2 flex items-center justify-between gap-3">
                           <label
@@ -2187,7 +2187,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                           </label>
                           <span
                             className="rounded-full px-2.5 py-1 text-xs font-bold tabular-nums"
-                            style={{ background: `${PALETTE.gold}22`, color: PALETTE.gold }}
+                            style={{ background: "rgba(118,175,160,0.133)", color: PALETTE.gold }}
                           >
                             {allMinutesControl.isMixed
                               ? `Mixed · avg ${allMinutesControl.value}`
@@ -2219,7 +2219,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                         className="rounded-2xl"
                         style={{
                           border: `1px solid ${PALETTE.gold}`,
-                          background: "#ffffff",
+                          background: "var(--color-surface)",
                           touchAction: "none",
                         }}
                       >
@@ -2285,7 +2285,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                                   y={height - 5}
                                   fontSize="9"
                                   textAnchor="middle"
-                                  fill="#64748b"
+                                  fill="var(--color-muted)"
                                 >
                                   {p.gw}
                                 </text>
@@ -2300,7 +2300,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                                         (height - 2 * padding)
                                     }
                                     r={7}
-                                    fill="#cbd5e1"
+                                    fill="var(--line-strong)"
                                     stroke="#94a3b8"
                                     strokeWidth="1.5"
                                   />
@@ -2351,7 +2351,7 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                       className="rounded-2xl"
                       style={{
                         border: `1px solid ${PALETTE.gold}`,
-                        background: "#ffffff",
+                        background: "var(--color-surface)",
                       }}
                     >
                       <div className="h-[280px] w-full">
@@ -2360,12 +2360,12 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                             <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.24)" />
                             <XAxis
                               dataKey="label"
-                              tick={{ fill: "#64748b", fontSize: 12 }}
+                              tick={{ fill: "var(--color-muted)", fontSize: 12 }}
                               axisLine={false}
                               tickLine={false}
                             />
                             <YAxis
-                              tick={{ fill: "#64748b", fontSize: 12 }}
+                              tick={{ fill: "var(--color-muted)", fontSize: 12 }}
                               axisLine={false}
                               tickLine={false}
                             />
@@ -2416,8 +2416,8 @@ const computeMeasures = useCallback(calculatePlayerProjection, []);
                               name={BREAKDOWN_TOTAL_SERIES.key}
                               stroke={BREAKDOWN_TOTAL_SERIES.color}
                               strokeWidth={3}
-                              dot={{ r: 4, fill: BREAKDOWN_TOTAL_SERIES.color, stroke: "#ffffff", strokeWidth: 1.5 }}
-                              activeDot={{ r: 6, fill: BREAKDOWN_TOTAL_SERIES.color, stroke: "#ffffff", strokeWidth: 1.5 }}
+                              dot={{ r: 4, fill: BREAKDOWN_TOTAL_SERIES.color, stroke: "var(--color-surface)", strokeWidth: 1.5 }}
+                              activeDot={{ r: 6, fill: BREAKDOWN_TOTAL_SERIES.color, stroke: "var(--color-surface)", strokeWidth: 1.5 }}
                             />
                             <Line
                               type="linear"

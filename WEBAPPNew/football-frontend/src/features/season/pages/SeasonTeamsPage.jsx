@@ -204,7 +204,7 @@ function BarChartNameTick({ x, y, payload, teamMetaMap, compact = false }) {
         y={0}
         dy={4}
         textAnchor="start"
-        fill="#334155"
+        fill="var(--text-body)"
         fontSize={12}
         fontWeight={600}
       >
@@ -237,7 +237,7 @@ function TeamLogoScatterPoint({ cx, cy, payload }) {
 
   return (
     <g>
-      <circle cx={cx} cy={cy} r={18} fill="#ffffff" stroke="#cbd5e1" strokeWidth={1.5} />
+      <circle cx={cx} cy={cy} r={18} fill="#ffffff" stroke="var(--line-strong)" strokeWidth={1.5} />
       <image
         href={logo}
         x={x}
@@ -763,7 +763,7 @@ const SeasonAnalyticsTeams = () => {
               value={topX}
               onChange={(event) => setTopX(event.target.value)}
               fullWidth
-              sx={{ input: { color: "#334155" } }}
+              sx={{ input: { color: "var(--text-body)" } }}
             />
             {bottomEligible ? (
               <div className="mt-2 flex overflow-hidden rounded-md border border-slate-200">
@@ -966,7 +966,7 @@ const SeasonAnalyticsTeams = () => {
                     layout="vertical"
                     margin={{ top: 10, right: isCompact ? 16 : 30, left: 0, bottom: 0 }}
                   >
-                    <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
+                    <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
                     <YAxis
                       dataKey="name"
                       type="category"
@@ -979,14 +979,14 @@ const SeasonAnalyticsTeams = () => {
                         />
                       )}
                     />
-                    <XAxis type="number" tick={{ fontSize: 12, fill: "#475569" }} />
+                    <XAxis type="number" tick={{ fontSize: 12, fill: "var(--text-secondary)" }} />
                     <Tooltip
                       formatter={(value) => Number(value).toFixed(3)}
                       labelFormatter={(label) => label}
                       contentStyle={{
-                        backgroundColor: "#ffffff",
-                        border: "1px solid #cbd5e1",
-                        color: "#1e293b",
+                        backgroundColor: "var(--color-surface)",
+                        border: "1px solid var(--line-strong)",
+                        color: "var(--text-heading)",
                       }}
                     />
                     <Bar dataKey="Value" fill="#76AFA0">
@@ -994,7 +994,7 @@ const SeasonAnalyticsTeams = () => {
                         dataKey="Value"
                         position="right"
                         formatter={(value) => Number(value).toFixed(1)}
-                        fill="#334155"
+                        fill="var(--text-body)"
                       />
                     </Bar>
                   </BarChart>
@@ -1020,7 +1020,7 @@ const SeasonAnalyticsTeams = () => {
                 <div style={{ width: isCompact ? 560 : "100%", height: isCompact ? 430 : 520 }}>
                   <ResponsiveContainer width="100%" height="100%">
                   <ScatterChart margin={{ top: 10, right: 20, left: 10, bottom: 20 }}>
-                    <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
+                    <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
 
                     <XAxis
                       dataKey="x"
@@ -1028,13 +1028,13 @@ const SeasonAnalyticsTeams = () => {
                       name={labelOf(selectedMeasure)}
                       domain={xDomain}
                       allowDataOverflow
-                      tick={{ fill: "#475569" }}
+                      tick={{ fill: "var(--text-secondary)" }}
                       tickFormatter={(value) => Number(value).toFixed(1)}
                       label={{
                         value: labelOf(selectedMeasure),
                         position: "insideBottom",
                         offset: -10,
-                        fill: "#64748b",
+                        fill: "var(--color-muted)",
                       }}
                     />
 
@@ -1044,13 +1044,13 @@ const SeasonAnalyticsTeams = () => {
                       name={labelOf(selectedMeasure2)}
                       domain={yDomain}
                       allowDataOverflow
-                      tick={{ fill: "#475569" }}
+                      tick={{ fill: "var(--text-secondary)" }}
                       tickFormatter={(value) => Number(value).toFixed(1)}
                       label={{
                         value: labelOf(selectedMeasure2),
                         angle: -90,
                         position: "insideLeft",
-                        fill: "#64748b",
+                        fill: "var(--color-muted)",
                       }}
                     />
 
@@ -1069,9 +1069,9 @@ const SeasonAnalyticsTeams = () => {
 
                     <Tooltip
                       cursor={{ strokeDasharray: "3 3" }}
-                      contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #cbd5e1" }}
-                      labelStyle={{ color: "#1e293b" }}
-                      itemStyle={{ color: "#1e293b" }}
+                      contentStyle={{ backgroundColor: "var(--color-surface)", border: "1px solid var(--line-strong)" }}
+                      labelStyle={{ color: "var(--text-heading)" }}
+                      itemStyle={{ color: "var(--text-heading)" }}
                       formatter={(value, name) => [Number(value).toFixed(3), name]}
                       labelFormatter={(_, payload) => payload?.[0]?.payload?.name ?? ""}
                     />

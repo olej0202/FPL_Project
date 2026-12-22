@@ -12,10 +12,10 @@ import teamLogos from "../../../utils/team_logos.js";
 import { useAdjustmentData, fixtureIdFromRow } from "../../../Contexts/AdjustmentsContext.jsx";
 
 const PALETTE = {
-  red: "#f8fafc",
-  gold: "#76AFA0",
-  black: "#e2e8f0",
-  beige: "#1e293b",
+  red: "var(--surface-subtle)",
+  gold: "var(--color-accent)",
+  black: "var(--surface-layer)",
+  beige: "var(--text-heading)",
 };
 
 // Quick rollback switch for GW-specific adjustment mode.
@@ -417,7 +417,7 @@ function TeamAdjustmentsPage() {
       style={{
         padding: "1.5rem",
         minHeight: "100vh",
-        background: `radial-gradient(circle at top, ${PALETTE.red} 0, ${PALETTE.black} 45%, #e2e8f0 100%)`,
+        background: `radial-gradient(circle at top, ${PALETTE.red} 0, ${PALETTE.black} 45%, var(--surface-layer) 100%)`,
         color: PALETTE.beige,
         fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
       }}
@@ -445,7 +445,7 @@ function TeamAdjustmentsPage() {
               style={{
                 marginTop: "0.25rem",
                 fontSize: "0.85rem",
-                color: "#64748b",
+                color: "var(--color-muted)",
                 maxWidth: "640px",
               }}
             >
@@ -460,7 +460,7 @@ function TeamAdjustmentsPage() {
               padding: "0.45rem 0.9rem",
               borderRadius: "999px",
               border: `1px solid ${PALETTE.gold}`,
-              background: "linear-gradient(135deg, rgba(236,253,245,0.95), rgba(248,250,252,0.95))",
+              background: "linear-gradient(135deg, rgba(var(--tint-rgb),0.95), rgba(var(--subtle-rgb),0.95))",
               color: PALETTE.beige,
               cursor: "pointer",
               fontSize: "0.85rem",
@@ -482,8 +482,8 @@ function TeamAdjustmentsPage() {
           style={{
             marginBottom: "1rem",
             borderRadius: 14,
-            border: "1px solid #d5dee9",
-            background: "#ffffff",
+            border: "1px solid var(--outline-soft, #d5dee9)",
+            background: "var(--color-surface)",
             padding: "10px 14px",
             boxShadow: "0 10px 22px rgba(15,23,42,0.06)",
             display: "flex",
@@ -492,8 +492,8 @@ function TeamAdjustmentsPage() {
             gap: 10,
           }}
         >
-          <span style={{ fontSize: 12, color: "#64748b", fontWeight: 600 }}>Adjustment Scope</span>
-          <div style={{ display: "inline-flex", border: "1px solid #cbd5e1", borderRadius: 999, overflow: "hidden" }}>
+          <span style={{ fontSize: 12, color: "var(--color-muted)", fontWeight: 600 }}>Adjustment Scope</span>
+          <div style={{ display: "inline-flex", border: "1px solid var(--line-strong)", borderRadius: 999, overflow: "hidden" }}>
             <button
               type="button"
               onClick={() => setAdjustScope("all")}
@@ -501,8 +501,8 @@ function TeamAdjustmentsPage() {
                 padding: "5px 10px",
                 fontSize: 12,
                 border: "none",
-                background: adjustScope === "all" ? "rgba(61,120,108,0.16)" : "#f8fafc",
-                color: adjustScope === "all" ? "#1f5f55" : "#334155",
+                background: adjustScope === "all" ? "rgba(61,120,108,0.16)" : "var(--surface-subtle)",
+                color: adjustScope === "all" ? "var(--positive-text, #1f5f55)" : "var(--text-body)",
                 cursor: "pointer",
                 fontWeight: 600,
               }}
@@ -516,9 +516,9 @@ function TeamAdjustmentsPage() {
                 padding: "5px 10px",
                 fontSize: 12,
                 border: "none",
-                borderLeft: "1px solid #cbd5e1",
-                background: adjustScope === "gw" ? "rgba(61,120,108,0.16)" : "#f8fafc",
-                color: adjustScope === "gw" ? "#1f5f55" : "#334155",
+                borderLeft: "1px solid var(--line-strong)",
+                background: adjustScope === "gw" ? "rgba(61,120,108,0.16)" : "var(--surface-subtle)",
+                color: adjustScope === "gw" ? "var(--positive-text, #1f5f55)" : "var(--text-body)",
                 cursor: "pointer",
                 fontWeight: 600,
               }}
@@ -529,15 +529,15 @@ function TeamAdjustmentsPage() {
 
           {adjustScope === "gw" && (
             <div style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-              <span style={{ fontSize: 12, color: "#64748b", fontWeight: 600 }}>GW</span>
+              <span style={{ fontSize: 12, color: "var(--color-muted)", fontWeight: 600 }}>GW</span>
               <select
                 value={selectedGW ?? ""}
                 onChange={(e) => setSelectedGW(Number(e.target.value))}
                 style={{
-                  border: "1px solid #cbd5e1",
+                  border: "1px solid var(--line-strong)",
                   borderRadius: 8,
-                  background: "#f8fafc",
-                  color: "#1e293b",
+                  background: "var(--surface-subtle)",
+                  color: "var(--text-heading)",
                   fontSize: 12,
                   padding: "4px 8px",
                   outline: "none",
@@ -552,7 +552,7 @@ function TeamAdjustmentsPage() {
             </div>
           )}
 
-          <span style={{ fontSize: 12, color: "#64748b", flex: 1, minWidth: 240 }}>
+          <span style={{ fontSize: 12, color: "var(--color-muted)", flex: 1, minWidth: 240 }}>
             {adjustScope === "all"
               ? "Drag any team to update full-horizon strength (current behavior)."
               : Number.isFinite(Number(selectedGW))
@@ -665,7 +665,7 @@ function TeamScatterPlot({ teamPoints, onTeamDrag }) {
       style={{
         width: "100%",
         height: chartHeight,
-        background: "linear-gradient(145deg, rgba(255,255,255,0.98), rgba(236,253,245,0.85))",
+        background: "linear-gradient(145deg, rgba(var(--surface-rgb),0.98), rgba(var(--tint-rgb),0.85))",
         borderRadius: 12,
         padding: isSmall ? "10px 6px 10px 0" : "8px 4px 8px 0",
         border: `1px solid ${PALETTE.gold}`,
@@ -675,20 +675,20 @@ function TeamScatterPlot({ teamPoints, onTeamDrag }) {
     >
       <ResponsiveContainer width="100%" height="100%">
         <ScatterChart margin={{ top: 10, right: 20, bottom: 30, left: 10 }}>
-          <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" />
+          <CartesianGrid stroke="var(--line)" strokeDasharray="3 3" />
           <XAxis
             type="number"
             dataKey="own_XG_avg"
             name="Offensive"
             domain={[minX, maxX]}
-            tick={{ fill: "#64748b", fontSize: 10 }}
+            tick={{ fill: "var(--color-muted)", fontSize: 10 }}
             axisLine={{ stroke: "#666" }}
             tickLine={{ stroke: "#666" }}
             label={{
               value: "Offensive",
               position: "insideBottom",
               offset: -5,
-              fill: "#64748b",
+              fill: "var(--color-muted)",
               fontSize: 11,
             }}
           />
@@ -697,14 +697,14 @@ function TeamScatterPlot({ teamPoints, onTeamDrag }) {
             dataKey="own_XGC_avg"
             name="Defensive"
             domain={[minY, maxY]}
-            tick={{ fill: "#64748b", fontSize: 10 }}
+            tick={{ fill: "var(--color-muted)", fontSize: 10 }}
             axisLine={{ stroke: "#666" }}
             tickLine={{ stroke: "#666" }}
             label={{
               value: "Defensive",
               angle: -90,
               position: "insideLeft",
-              fill: "#64748b",
+              fill: "var(--color-muted)",
               fontSize: 11,
             }}
           />
@@ -716,7 +716,7 @@ function TeamScatterPlot({ teamPoints, onTeamDrag }) {
               return (
                 <div
                   style={{
-                    background: "#ffffff",
+                    background: "var(--color-surface)",
                     color: PALETTE.beige,
                     padding: "6px 8px",
                     borderRadius: 6,
@@ -919,7 +919,7 @@ function DraggableDot({ cx = 0, cy = 0, payload, xAxis, yAxis, bounds, onTeamDra
           <line x1={0} y1={crosshair.y1 - crosshair.y} x2={0} y2={crosshair.y2 - crosshair.y} stroke="#666" strokeDasharray="4 4" strokeWidth={1} />
           <circle r={3.5} fill={PALETTE.gold} />
           <g transform="translate(14,-14)">
-            <rect x={0} y={-18} rx={6} ry={6} width={150} height={34} fill="#ffffff" stroke={PALETTE.gold} strokeWidth={1} opacity={0.95} />
+            <rect x={0} y={-18} rx={6} ry={6} width={150} height={34} fill="var(--color-surface)" stroke={PALETTE.gold} strokeWidth={1} opacity={0.95} />
             <text x={8} y={-4} fontSize={11} fill={PALETTE.beige}>
               Off: {live.xVal.toFixed(2)} | Def: {live.yVal.toFixed(2)}
             </text>
@@ -1046,9 +1046,9 @@ function FixturesTable({ tableData, selectedGW = null }) {
     <div
       style={{
         borderRadius: 14,
-        border: "1px solid #d5dee9",
+        border: "1px solid var(--outline-soft, #d5dee9)",
         overflowX: "auto",
-        background: "#ffffff",
+        background: "var(--color-surface)",
         boxShadow: "0 12px 24px rgba(15,23,42,0.08)",
       }}
     >
@@ -1059,12 +1059,12 @@ function FixturesTable({ tableData, selectedGW = null }) {
           display: "flex",
           gap: 10,
           alignItems: "center",
-          borderBottom: "1px solid #d5dee9",
+          borderBottom: "1px solid var(--outline-soft, #d5dee9)",
           background:
-            "linear-gradient(145deg, rgba(255,255,255,0.98), rgba(241,245,249,0.9))",
+            "linear-gradient(145deg, rgba(var(--surface-rgb),0.98), rgba(var(--raised-rgb),0.9))",
         }}
       >
-        <span style={{ fontSize: 12, color: "#64748b" }}>Sort teams by:</span>
+        <span style={{ fontSize: 12, color: "var(--color-muted)" }}>Sort teams by:</span>
 
         <button
           onClick={() => setSortConfig({ key: "default", dir: "desc", gw: null })}
@@ -1094,7 +1094,7 @@ function FixturesTable({ tableData, selectedGW = null }) {
             gap: 10,
           }}
         >
-          <span style={{ fontSize: 12, color: "#64748b", whiteSpace: "nowrap" }}>
+          <span style={{ fontSize: 12, color: "var(--color-muted)", whiteSpace: "nowrap" }}>
             GW horizon: <b style={{ color: PALETTE.beige }}>{gwHorizon}</b>
           </span>
 
@@ -1108,7 +1108,7 @@ function FixturesTable({ tableData, selectedGW = null }) {
             style={{ width: 180 }}
           />
 
-          <span style={{ fontSize: 12, color: "#64748b", whiteSpace: "nowrap" }}>
+          <span style={{ fontSize: 12, color: "var(--color-muted)", whiteSpace: "nowrap" }}>
             / {gws.length}
           </span>
         </div>
@@ -1142,9 +1142,9 @@ function FixturesTable({ tableData, selectedGW = null }) {
                 left: 0,
                 zIndex: 10,
                 width: COL_TEAM,
-                background: "#ffffff",
+                background: "var(--color-surface)",
                 backgroundClip: "padding-box",
-                borderBottom: "1px solid #d5dee9",
+                borderBottom: "1px solid var(--outline-soft, #d5dee9)",
                 padding: "8px 10px",
                 textAlign: "left",
                 fontWeight: 700,
@@ -1160,10 +1160,10 @@ function FixturesTable({ tableData, selectedGW = null }) {
                 key={gw}
                 onClick={() => toggleSort("gwXG", gw)}
                 style={{
-                  borderBottom: "1px solid #d5dee9",
+                  borderBottom: "1px solid var(--outline-soft, #d5dee9)",
                   padding: "8px 10px",
                   textAlign: "center",
-                  backgroundColor: isSelectedGW(gw) ? "#eff6ff" : "#ffffff",
+                  backgroundColor: isSelectedGW(gw) ? "var(--info-soft, #eff6ff)" : "var(--color-surface)",
                   fontWeight: 700,
                   fontSize: 12,
                   cursor: "pointer",
@@ -1181,15 +1181,15 @@ function FixturesTable({ tableData, selectedGW = null }) {
             <th
               onClick={() => toggleSort("totalXG", null)}
               style={{
-                borderBottom: "1px solid #d5dee9",
+                borderBottom: "1px solid var(--outline-soft, #d5dee9)",
                 padding: "8px 10px",
                 textAlign: "center",
-                backgroundColor: "#ffffff",
+                backgroundColor: "var(--color-surface)",
                 fontWeight: 700,
                 fontSize: 12,
                 cursor: "pointer",
                 userSelect: "none",
-                color: sortConfig.key === "totalXG" ? "#1f5f55" : PALETTE.beige,
+                color: sortConfig.key === "totalXG" ? "var(--positive-text, #1f5f55)" : PALETTE.beige,
               }}
             >
               Total (horizon) {headerArrow("totalXG", null)}
@@ -1200,7 +1200,7 @@ function FixturesTable({ tableData, selectedGW = null }) {
         <tbody>
           {sortedTeams.map((team, rowIdx) => {
             const totals = totalsByTeamVisible[team] || { totalXG: 0, avgCS: 0 };
-            const rowBg = rowIdx % 2 === 0 ? "#ffffff" : "#fbfdff";
+            const rowBg = rowIdx % 2 === 0 ? "var(--color-surface)" : "var(--alternate-row, #fbfdff)";
             const logoUrl = teamLogos[team];
 
             return (
@@ -1213,7 +1213,7 @@ function FixturesTable({ tableData, selectedGW = null }) {
                     left: 0,
                     zIndex: 9,
                     width: COL_TEAM,
-                    borderBottom: "1px solid #e2e8f0",
+                    borderBottom: "1px solid var(--line)",
                     padding: "6px 10px",
                     background: rowBg, // ✅ opaque
                     backgroundClip: "padding-box",
@@ -1230,8 +1230,8 @@ function FixturesTable({ tableData, selectedGW = null }) {
                           width: 24,
                           borderRadius: "999px",
                           objectFit: "contain",
-                          backgroundColor: "#ffffff",
-                          border: "1px solid #c7d8d2",
+                          backgroundColor: "var(--color-surface)",
+                          border: "1px solid var(--outline-soft, #c7d8d2)",
                           flex: "0 0 auto",
                         }}
                       />
@@ -1242,7 +1242,7 @@ function FixturesTable({ tableData, selectedGW = null }) {
                           width: 24,
                           borderRadius: "999px",
                           background: "#27272a",
-                          border: "1px solid #c7d8d2",
+                          border: "1px solid var(--outline-soft, #c7d8d2)",
                           flex: "0 0 auto",
                         }}
                       />
@@ -1267,10 +1267,10 @@ function FixturesTable({ tableData, selectedGW = null }) {
                       <td
                         key={gw}
                         style={{
-                          borderBottom: "1px solid #e2e8f0",
+                          borderBottom: "1px solid var(--line)",
                           padding: "6px 10px",
                           textAlign: "center",
-                          color: "#6b7280",
+                          color: "var(--dim-text, #6b7280)",
                         }}
                       >
                         –
@@ -1288,16 +1288,16 @@ function FixturesTable({ tableData, selectedGW = null }) {
                     .map((e) => `${e.opp} (${Math.round(e.p * 100)}%) ${e.hav}`)
                     .join(" • ");
 
-                  let bg = "#f8fafc";
-                  let borderColor = "#d9e2ec";
+                  let bg = "var(--surface-subtle)";
+                  let borderColor = "var(--outline-soft, #d9e2ec)";
                   if (xgVal > 1.7) {
-                    bg = "#edfdf4";
+                    bg = "var(--positive-soft, #edfdf4)";
                     borderColor = "#bbf7d0";
                   } else if (xgVal < 1.1) {
-                    bg = "#fff1f2";
+                    bg = "var(--danger-soft, #fff1f2)";
                     borderColor = "#fecdd3";
                   } else {
-                    bg = "#fffbeb";
+                    bg = "var(--warning-soft, #fffbeb)";
                     borderColor = "#fde68a";
                   }
 
@@ -1308,10 +1308,10 @@ function FixturesTable({ tableData, selectedGW = null }) {
                     <td
                       key={gw}
                       style={{
-                        borderBottom: "1px solid #e2e8f0",
+                        borderBottom: "1px solid var(--line)",
                         padding: "6px 10px",
                         textAlign: "center",
-                        backgroundColor: isSelectedGW(gw) ? "#f8fbff" : rowBg,
+                        backgroundColor: isSelectedGW(gw) ? "var(--info-soft, #f8fbff)" : rowBg,
                       }}
                     >
                       <div
@@ -1341,11 +1341,11 @@ function FixturesTable({ tableData, selectedGW = null }) {
                           {oppSummary || "—"}
                         </span>
 
-                        <span style={{ fontSize: 11, color: lowScore ? "#b91c1c" : "#1e293b" }}>
+                        <span style={{ fontSize: 11, color: lowScore ? "var(--danger-text, #b91c1c)" : "var(--text-heading)" }}>
                           Goals: {formatXG(xgVal)}
                         </span>
 
-                        <span style={{ fontSize: 11, color: lowCS ? "#b91c1c" : "#1e293b" }}>
+                        <span style={{ fontSize: 11, color: lowCS ? "var(--danger-text, #b91c1c)" : "var(--text-heading)" }}>
                           CS Odds: {formatCS(csVal)}
                         </span>
                       </div>
@@ -1356,16 +1356,16 @@ function FixturesTable({ tableData, selectedGW = null }) {
                 {/* ✅ totals now based on horizon */}
                 <td
                   style={{
-                    borderBottom: "1px solid #e2e8f0",
+                    borderBottom: "1px solid var(--line)",
                     padding: "6px 10px",
                     textAlign: "center",
                     fontWeight: 600,
-                    color: "#1f5f55",
+                    color: "var(--positive-text, #1f5f55)",
                   }}
                 >
                   <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
                     <span>Total Goals: {totals.totalXG.toFixed(2)}</span>
-                    <span style={{ fontSize: 11, color: "#64748b" }}>
+                    <span style={{ fontSize: 11, color: "var(--color-muted)" }}>
                       Avg Clean Sheets: {(totals.avgCS * 100).toFixed(1)}%
                     </span>
                   </div>
@@ -1383,12 +1383,12 @@ function sortButtonStyle(active) {
   return {
     padding: "4px 10px",
     borderRadius: 999,
-    border: active ? "1px solid #9fc7bf" : "1px solid #cbd5e1",
-    background: active ? "rgba(61,120,108,0.12)" : "#f8fafc",
+    border: active ? "1px solid #9fc7bf" : "1px solid var(--line-strong)",
+    background: active ? "rgba(61,120,108,0.12)" : "var(--surface-subtle)",
     cursor: "pointer",
     fontSize: 12,
     fontWeight: active ? 700 : 500,
-    color: active ? "#1f5f55" : "#334155",
+    color: active ? "var(--positive-text, #1f5f55)" : "var(--text-body)",
     display: "inline-flex",
     alignItems: "center",
     gap: 4,

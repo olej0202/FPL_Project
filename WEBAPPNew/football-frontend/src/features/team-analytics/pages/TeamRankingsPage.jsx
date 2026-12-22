@@ -5,10 +5,10 @@ import { useNavigate } from "react-router-dom";
 import teamLogos from "../../../utils/team_logos.js";
 
 const PALETTE = {
-  red: "#f8fafc",
-  gold: "#76AFA0",
-  black: "#e2e8f0",
-  beige: "#1e293b",
+  red: "var(--surface-subtle)",
+  gold: "var(--color-accent)",
+  black: "var(--surface-layer)",
+  beige: "var(--text-heading)",
 };
 
 const METRICS = {
@@ -93,7 +93,7 @@ useEffect(() => {
             height: "1.25rem",
             width: "50%",
             borderRadius: "999px",
-            backgroundColor: "#e2e8f0",
+            backgroundColor: "var(--surface-layer)",
             marginBottom: "0.35rem",
           }}
         />
@@ -102,7 +102,7 @@ useEffect(() => {
             height: "0.9rem",
             width: "30%",
             borderRadius: "999px",
-            backgroundColor: "#e2e8f0",
+            backgroundColor: "var(--surface-layer)",
           }}
         />
       </div>
@@ -114,7 +114,7 @@ useEffect(() => {
       style={{
         minHeight: "100vh",
         padding: "1.5rem 1rem 2.5rem",
-        background: `radial-gradient(circle at top, #f8fafc 0, #eef2ff 55%, #e2e8f0 100%)`,
+        background: `radial-gradient(circle at top, var(--surface-subtle) 0, var(--wash, #eef2ff) 55%, var(--surface-layer) 100%)`,
         color: PALETTE.beige,
         fontFamily:
           "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
@@ -146,7 +146,7 @@ useEffect(() => {
             style={{
               marginTop: "0.4rem",
               fontSize: "0.85rem",
-              color: "#64748b",
+              color: "var(--color-muted)",
               maxWidth: "40rem",
               marginLeft: "auto",
               marginRight: "auto",
@@ -161,8 +161,8 @@ useEffect(() => {
           style={{
             marginBottom: "1.5rem",
             borderRadius: "1rem",
-            border: "1px solid #cbd5e1",
-            background: "#ffffff",
+            border: "1px solid var(--line-strong)",
+            background: "var(--color-surface)",
             boxShadow: "0 12px 28px rgba(15,23,42,0.08)",
             padding: "1rem 1.25rem",
           }}
@@ -180,7 +180,7 @@ useEffect(() => {
                 fontSize: "0.75rem",
                 textTransform: "uppercase",
                 letterSpacing: "0.08em",
-                color: "#64748b",
+                color: "var(--color-muted)",
                 marginBottom: "0.25rem",
               }}
             >
@@ -194,9 +194,9 @@ useEffect(() => {
                 height: "2.4rem",
                 width: "100%",
                 borderRadius: "0.6rem",
-                border: "1px solid #cbd5e1",
-                backgroundColor: "#f8fafc",
-                color: "#1e293b",
+                border: "1px solid var(--line-strong)",
+                backgroundColor: "var(--surface-subtle)",
+                color: "var(--text-heading)",
                 padding: "0 0.75rem",
                 fontSize: "0.9rem",
                 textAlign: "center",
@@ -209,8 +209,8 @@ useEffect(() => {
                   key={key}
                   value={key}
                   style={{
-                    backgroundColor: "#ffffff",
-                    color: "#1e293b",
+                    backgroundColor: "var(--color-surface)",
+                    color: "var(--text-heading)",
                   }}
                 >
                   {label}
@@ -228,8 +228,8 @@ useEffect(() => {
               maxWidth: "44rem",
               margin: "0 auto",
               borderRadius: "1rem",
-              border: "1px solid #cbd5e1",
-              background: "#ffffff",
+              border: "1px solid var(--line-strong)",
+              background: "var(--color-surface)",
               boxShadow: "0 12px 28px rgba(15,23,42,0.08)",
               overflow: "hidden",
             }}
@@ -277,7 +277,7 @@ useEffect(() => {
                         position: "relative",
                         padding: "0.75rem 1rem",
                         cursor: "pointer",
-                        borderBottom: "1px solid #e2e8f0",
+                        borderBottom: "1px solid var(--line)",
                         overflow: "hidden",
                       }}
                     >

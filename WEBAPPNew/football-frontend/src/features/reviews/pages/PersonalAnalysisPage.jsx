@@ -234,11 +234,11 @@ function ExplorerChart({ mode, analysisData, metricData, valueMode }) {
     return (
       <ResponsiveContainer width="100%" height={320}>
         <LineChart data={analysisData.slice(0, 20)} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
           <XAxis dataKey="label" stroke="#94a3b8" tick={{ fontSize: 11 }} interval={0} angle={-20} textAnchor="end" height={60} />
           <YAxis stroke="#94a3b8" />
           <Tooltip
-            contentStyle={{ backgroundColor: "#ffffff", borderColor: "#cbd5e1", color: "#1e293b" }}
+            contentStyle={{ backgroundColor: "var(--color-surface)", borderColor: "#cbd5e1", color: "var(--text-heading)" }}
             formatter={(v) => (typeof v === "number" ? v.toFixed(2) : v)}
           />
           <Legend />
@@ -260,10 +260,10 @@ function ExplorerChart({ mode, analysisData, metricData, valueMode }) {
       <ResponsiveContainer width="100%" height={320}>
         <RadarChart data={metricData.slice(0, 10)}>
           <PolarGrid />
-          <PolarAngleAxis dataKey="label" tick={{ fontSize: 11, fill: "#334155" }} />
+          <PolarAngleAxis dataKey="label" tick={{ fontSize: 11, fill: "var(--text-body)" }} />
           <Tooltip
             formatter={(v) => (typeof v === "number" ? v.toFixed(2) : v)}
-            contentStyle={{ backgroundColor: "#ffffff", borderColor: "#cbd5e1", color: "#1e293b" }}
+            contentStyle={{ backgroundColor: "var(--color-surface)", borderColor: "#cbd5e1", color: "var(--text-heading)" }}
           />
           <RadarShape
             name={`Metric ${valueLabel}`}
@@ -280,11 +280,11 @@ function ExplorerChart({ mode, analysisData, metricData, valueMode }) {
   return (
     <ResponsiveContainer width="100%" height={320}>
       <BarChart data={analysisData.slice(0, 20)} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+        <CartesianGrid strokeDasharray="3 3" stroke="var(--line)" />
         <XAxis dataKey="label" stroke="#94a3b8" tick={{ fontSize: 11 }} interval={0} angle={-20} textAnchor="end" height={60} />
         <YAxis stroke="#94a3b8" />
         <Tooltip
-          contentStyle={{ backgroundColor: "#ffffff", borderColor: "#cbd5e1", color: "#1e293b" }}
+          contentStyle={{ backgroundColor: "var(--color-surface)", borderColor: "#cbd5e1", color: "var(--text-heading)" }}
           formatter={(v) => (typeof v === "number" ? v.toFixed(2) : v)}
         />
         <Legend />

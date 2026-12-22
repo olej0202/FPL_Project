@@ -59,6 +59,7 @@ export default function ScenarioSelect({
       styles={{
         control: (base, state) => ({
           ...base,
+          backgroundColor: "var(--color-surface)",
           minHeight: compact ? 32 : 40,
           height: compact ? 32 : 40,
           borderRadius: compact ? 8 : 12,
@@ -68,20 +69,21 @@ export default function ScenarioSelect({
           fontWeight: 600,
           cursor: "pointer",
         }),
+        singleValue: (base) => ({ ...base, color: "var(--text-heading)" }),
         valueContainer: (base) => ({ ...base, padding: compact ? "0 8px" : "0 12px" }),
         indicatorsContainer: (base) => ({ ...base, height: compact ? 30 : 38 }),
         dropdownIndicator: (base) => ({ ...base, padding: compact ? 5 : 8 }),
         indicatorSeparator: () => ({ display: "none" }),
         menuPortal: (base) => ({ ...base, zIndex: 10000 }),
-        menu: (base) => ({ ...base, zIndex: 10000, overflow: "hidden", borderRadius: 10 }),
+        menu: (base) => ({ ...base, backgroundColor: "var(--color-surface)", zIndex: 10000, overflow: "hidden", borderRadius: 10 }),
         option: (base, state) => ({
           ...base,
           backgroundColor: state.isSelected
             ? "rgba(95,143,123,0.18)"
             : state.isFocused
-              ? "rgba(241,245,249,0.98)"
-              : "white",
-          color: "#0f172a",
+              ? "rgba(var(--raised-rgb),0.98)"
+              : "var(--color-surface)",
+          color: "var(--text-emphasis, #0f172a)",
           cursor: "pointer",
           fontSize: compact ? 12 : 14,
         }),

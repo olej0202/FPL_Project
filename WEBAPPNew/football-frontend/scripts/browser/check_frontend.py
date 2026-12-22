@@ -112,6 +112,34 @@ with tempfile.TemporaryDirectory(prefix='frontend-rebuild-browser-') as profile:
         def screenshot(name):
             (output / name).write_bytes(base64.b64decode(command('Page.captureScreenshot', {'format': 'png'})['data']))
 
+        def switch_theme(dark):
+            js("document.querySelector('.account-menu__trigger').click()")
+            switch = "document.querySelector('.account-menu__panel [role=switch]')"
+            until('!!' + switch, 'theme switch visible')
+            js(switch + '.click()')
+            settle()
+            expected = 'dark' if dark else 'light'
+            assert js(switch + ".getAttribute('aria-checked')") == str(dark).lower()
+            assert js("localStorage.getItem('fpl_theme')") == expected
+            assert js("getComputedStyle(document.documentElement).colorScheme") == expected
+            if dark:
+                screenshot(f"settings-dark-{js('innerWidth')}.png")
+            js("document.querySelector('.account-menu__trigger').click()")
+            settle()
+
+        def check_dark_page(path, width):
+            assert js("getComputedStyle(document.documentElement).colorScheme") == 'dark'
+            assert js("document.documentElement.scrollWidth") <= width + 1, (path, width)
+            assert not report['exceptions'], (path, report['exceptions'])
+            if path in ('/AI_Model/Fixtures', '/TeamPredictionsFuture'):
+                assert js("""Array.from(document.querySelectorAll('tbody tr')).every(row =>
+                    getComputedStyle(row).backgroundColor !== 'rgb(241, 245, 249)')"""), path
+            if path == '/Adjustment_Analysis/Adjustment_Simulator':
+                assert js("""!getComputedStyle(document.querySelector('section.from-white'))
+                    .backgroundImage.includes('rgb(255, 255, 255)')""")
+            if width == 390 or path in ('/My_Team', '/AI_Model/Players', '/Price_Changes'):
+                screenshot(f'dark-{path.strip("/").replace("/", "-")}-{width}.png')
+
         def check_projections(width, embedded=False):
             until("!!document.querySelector('.projection-table tr[role=button]')", 'player projections')
             if embedded:
@@ -364,10 +392,39 @@ with tempfile.TemporaryDirectory(prefix='frontend-rebuild-browser-') as profile:
             until(f'location.hash.startsWith("#{destination}")', source)
         report['interactions'].append('Legacy links still redirect correctly')
 
+        for width in (390, 1440):
+            command('Emulation.setDeviceMetricsOverride', {'width': width, 'height': 950, 'deviceScaleFactor': 1, 'mobile': width < 640})
+            navigate('/My_Team')
+            saved_team = js('window.__frontend.myTeam.teamData?.length')
+            switch_theme(True)
+            assert js('window.__frontend.myTeam.teamData?.length') == saved_team
+            for path in routes:
+                navigate(path)
+                check_dark_page(path, width)
+                if path == '/AI_Model/Players':
+                    assert js("getComputedStyle(document.querySelector('.projection-table tbody tr')).backgroundColor") != 'rgb(255, 255, 255)'
+            if width == 1440:
+                js('location.reload()')
+                time.sleep(.5)
+                until("!!window.__frontend?.user.authReady && !!document.querySelector('.account-menu__trigger')", 'theme after reload')
+                assert js("getComputedStyle(document.documentElement).colorScheme") == 'dark'
+            switch_theme(False)
+        report['interactions'].append('Dark mode works on all routes on mobile and desktop, survives reload and switches back to light')
+
         navigate('/does-not-exist')
         assert js('document.body.textContent.includes("Page not found")')
         assert not report['exceptions'], report['exceptions']
         report['interactions'].append('Unknown URLs show a usable recovery page')
+        js("document.querySelector('.account-menu__trigger').click()")
+        js("document.querySelector('.account-menu__panel .ui-button--danger').click()")
+        until("!!document.querySelector('.bg-app-gradient .theme-switch')", 'login page theme switch')
+        js("document.querySelector('.theme-switch').click()")
+        settle()
+        assert js("document.querySelector('.theme-switch').getAttribute('aria-checked') === 'true'")
+        assert js("getComputedStyle(document.documentElement).colorScheme") == 'dark'
+        assert not report['exceptions'], report['exceptions']
+        screenshot('login-dark.png')
+        report['interactions'].append('Login theme switch works before sign-in')
         print(json.dumps({'route_checks': len(report['routes']), 'interactions': report['interactions']}, indent=2), flush=True)
     finally:
         (output / 'browser-results.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
