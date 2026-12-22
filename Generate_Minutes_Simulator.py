@@ -39,7 +39,7 @@ def compute_goal_prediction_feature(
     )
     return np.exp(eta)
 
-def Make_Dataset():
+def Make_Dataset(*, write_diagnostics=True):
     INPUT_FILE = "Understat_All_shots_data.csv"
     INPUT_FILE_TEAM = "Team_data_transformed2.csv"
     OUTPUT_FILE = "Understat_All_shots_data_with_current_team.csv"
@@ -473,46 +473,47 @@ def Make_Dataset():
     # --------------------------------------------------------------
     # Debug unmatched rows after August 2022
     # --------------------------------------------------------------
-    debug_cutoff = pd.Timestamp("2022-08-31")
+    if write_diagnostics:
+        debug_cutoff = pd.Timestamp("2022-08-31")
 
-    unmatched_after_august_2022 = (
-        df["_join_date"].notna()
-        & (
-            pd.to_datetime(df["_join_date"], errors="coerce")
-            > debug_cutoff
+        unmatched_after_august_2022 = (
+            df["_join_date"].notna()
+            & (
+                pd.to_datetime(df["_join_date"], errors="coerce")
+                > debug_cutoff
+            )
+            & ~df["_both_teams_matched"]
         )
-        & ~df["_both_teams_matched"]
-    )
 
-    debug_columns = [
-        column
-        for column in [
-            "id",
-            "match_id",
-            "date",
-            "_join_date",
-            "h_team",
-            "a_team",
-            "_home_team_matched",
-            "_away_team_matched",
+        debug_columns = [
+            column
+            for column in [
+                "id",
+                "match_id",
+                "date",
+                "_join_date",
+                "h_team",
+                "a_team",
+                "_home_team_matched",
+                "_away_team_matched",
+            ]
+            if column in df.columns
         ]
-        if column in df.columns
-    ]
 
-    debug_df = df.loc[
-        unmatched_after_august_2022,
-        debug_columns,
-    ].copy()
+        debug_df = df.loc[
+            unmatched_after_august_2022,
+            debug_columns,
+        ].copy()
 
-    debug_df.to_csv(
-        "debug_team_match.csv",
-        index=False,
-    )
+        debug_df.to_csv(
+            "debug_team_match.csv",
+            index=False,
+        )
 
-    print(
-        "Unmatched rows after August 2022 written to "
-        f"debug_team_match.csv: {len(debug_df):,}"
-    )
+        print(
+            "Unmatched rows after August 2022 written to "
+            f"debug_team_match.csv: {len(debug_df):,}"
+        )
 
     # --------------------------------------------------------------
     # Remove all rows where either team did not match
@@ -545,16 +546,17 @@ def Make_Dataset():
     df["Home_Team_Def"]=(df["h_team_Defensive_Index"]+df["h_team_XGC_avg"])*0.5*0.6+0.4*df["h_team_XGCH"]
 
     # Save the completed dataset.
-    df.to_csv(OUTPUT_FILE, index=False)
+    if write_diagnostics:
+        df.to_csv(OUTPUT_FILE, index=False)
 
-    print(f"Rows saved: {len(df):,}")
-    print(f"Output saved to: {OUTPUT_FILE}")
+        print(f"Rows saved: {len(df):,}")
+        print(f"Output saved to: {OUTPUT_FILE}")
 
     return df
  
 
     
-def Generate_which_attack_model(df):
+def Generate_which_attack_model(df, *, write_diagnostics=True):
     OUTPUT_FILE = "Understat_All_shots_data_by_minute.csv"
     df["minute"] = pd.to_numeric(
         df["minute"],
@@ -745,10 +747,11 @@ def Generate_which_attack_model(df):
         ],
         errors="ignore",
     )
-    result_df.to_csv(
-        OUTPUT_FILE,
-        index=False,
-    )
+    if write_diagnostics:
+        result_df.to_csv(
+            OUTPUT_FILE,
+            index=False,
+        )
 
     # ==============================================================
     # Train attack-type models
@@ -1171,6 +1174,10 @@ def Generate_which_attack_model(df):
     xgboost_model.attack_feature_columns = feature_columns
     xgboost_model.attack_class_names = class_names
 
+    # Kamp 22117 er en kontroll for separat analyse, ikke et krav til prognosen.
+    if not write_diagnostics:
+        return statistical_model, xgboost_model
+
     # Restore the dataframe's original order.
     result_df = (
         result_df
@@ -1375,7 +1382,7 @@ def Generate_which_attack_model(df):
 
 
 
-def Generate_XG_models(team_df):
+def Generate_XG_models(team_df, *, write_diagnostics=True):
     """
     Train two models that predict shot xG:
 
@@ -1670,12 +1677,13 @@ def Generate_XG_models(team_df):
 
     debug_mask = normalized_match_id.eq(str(DEBUG_MATCH_ID))
 
-    debug_df = df.loc[debug_mask].copy()
+    if write_diagnostics:
+        debug_df = df.loc[debug_mask].copy()
 
-    if debug_df.empty:
-        raise ValueError(
-            f"No rows found for debug match_id {DEBUG_MATCH_ID}."
-        )
+        if debug_df.empty:
+            raise ValueError(
+                f"No rows found for debug match_id {DEBUG_MATCH_ID}."
+            )
 
     # ==============================================================
     # Training data
@@ -1891,6 +1899,24 @@ def Generate_XG_models(team_df):
     print(f"RMSE: {xgboost_rmse:.6f}")
 
     # ==============================================================
+    # Record the expected input schema on both fitted models
+    # ==============================================================
+
+    statistical_model.expected_feature_columns = (
+        feature_columns.copy()
+    )
+
+    xgboost_model.expected_feature_columns = (
+        feature_columns.copy()
+    )
+
+    statistical_model.target_column = target_column
+    xgboost_model.target_column = target_column
+
+    if not write_diagnostics:
+        return statistical_model, xgboost_model
+
+    # ==============================================================
     # XGBoost feature importance
     # ==============================================================
 
@@ -1946,7 +1972,7 @@ def Generate_XG_models(team_df):
     )
 
     # ==============================================================
-    # Predictions for match_id 29155
+    # Predictions for the selected debug match
     # ==============================================================
 
     debug_df = debug_df.sort_values(
@@ -2040,20 +2066,6 @@ def Generate_XG_models(team_df):
     )
     print(f"Saved to: {OUTPUT_FILE}")
 
-    # ==============================================================
-    # Record the expected input schema on both fitted models
-    # ==============================================================
-
-    statistical_model.expected_feature_columns = (
-        feature_columns.copy()
-    )
-
-    xgboost_model.expected_feature_columns = (
-        feature_columns.copy()
-    )
-
-    statistical_model.target_column = target_column
-    xgboost_model.target_column = target_column
 
     print()
     print("Columns expected by both models:")
@@ -2085,6 +2097,7 @@ def Generate_simulator(
     n_simulations=400,
     random_seed=42,
     parallel_workers=1,
+    write_diagnostics=True,
 ):
     """
     Simulate fixtures minute by minute.
@@ -2131,6 +2144,9 @@ def Generate_simulator(
         serial execution. Values above 1 use deterministic
         per-fixture random streams.
 
+    write_diagnostics:
+        Write additional team and per-simulation CSVs for standalone analysis.
+
     Returns
     -------
     fixture_summary_df:
@@ -2152,9 +2168,9 @@ def Generate_simulator(
     TEAM_DATA_FILE = "Team_data_newest3.csv"
     PLAYER_FILE = "Player_Prediction_set.csv"
 
-    SUMMARY_OUTPUT_FILE = "SImulator\MinutesSimulator_team_predictions.csv"
-    DETAILS_OUTPUT_FILE = "SImulator\MinutesSimulator_simulation_details.csv"
-    PLAYER_OUTPUT_FILE = "SImulator\MinutesSimulator_player_predictions.csv"
+    SUMMARY_OUTPUT_FILE = "SImulator/MinutesSimulator_team_predictions.csv"
+    DETAILS_OUTPUT_FILE = "SImulator/MinutesSimulator_simulation_details.csv"
+    PLAYER_OUTPUT_FILE = "SImulator/MinutesSimulator_player_predictions.csv"
 
     # ==========================================================
     # Read current teams
@@ -4278,31 +4294,33 @@ def Generate_simulator(
     # Save output files
     # ==========================================================
 
-    fixture_summary_df.to_csv(
-        SUMMARY_OUTPUT_FILE,
-        index=False,
-    )
+    if write_diagnostics:
+        fixture_summary_df.to_csv(
+            SUMMARY_OUTPUT_FILE,
+            index=False,
+        )
 
-    simulation_details_df.to_csv(
-        DETAILS_OUTPUT_FILE,
-        index=False,
-    )
+        simulation_details_df.to_csv(
+            DETAILS_OUTPUT_FILE,
+            index=False,
+        )
 
     player_prediction_df.to_csv(
         PLAYER_OUTPUT_FILE,
         index=False,
     )
 
-    print()
-    print(
-        f"Fixture summary saved to: "
-        f"{SUMMARY_OUTPUT_FILE}"
-    )
+    if write_diagnostics:
+        print()
+        print(
+            f"Fixture summary saved to: "
+            f"{SUMMARY_OUTPUT_FILE}"
+        )
 
-    print(
-        f"Simulation details saved to: "
-        f"{DETAILS_OUTPUT_FILE}"
-    )
+        print(
+            f"Simulation details saved to: "
+            f"{DETAILS_OUTPUT_FILE}"
+        )
 
     print(
         f"Player predictions saved to: "
@@ -4315,10 +4333,11 @@ def Generate_simulator(
         player_prediction_df,
     )
 
-def Generate_Minutes_Simulator(current_teams,GW_list):
-    team_df=Make_Dataset()
-    statistical_model_which_attack, xgboost_model_which_attack=Generate_which_attack_model(team_df)
-    statistical_model, xgboost_model= Generate_XG_models(team_df)
+def Generate_Minutes_Simulator(current_teams,GW_list, *, write_diagnostics=True):
+    team_df = Make_Dataset(write_diagnostics=write_diagnostics)
+    statistical_model_which_attack, xgboost_model_which_attack = Generate_which_attack_model(
+        team_df, write_diagnostics=write_diagnostics)
+    statistical_model, xgboost_model = Generate_XG_models(team_df, write_diagnostics=write_diagnostics)
     parallel_workers = min(
         4,
         max(1, os.cpu_count() or 1),
@@ -4331,6 +4350,7 @@ def Generate_Minutes_Simulator(current_teams,GW_list):
         current_teams,
         GW_list,
         parallel_workers=parallel_workers,
+        write_diagnostics=write_diagnostics,
     )
     
 if __name__ == '__main__':

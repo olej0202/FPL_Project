@@ -1,14 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Activity, ArrowUpDown, CalendarRange, ChevronDown, DollarSign, Eye, EyeOff, Filter, Search, Shield, SlidersHorizontal, Sparkles, Target, Users, RotateCcw, X } from "lucide-react";
-import { Bar, CartesianGrid, ComposedChart, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Activity, CalendarRange, ChevronDown, DollarSign, Eye, EyeOff, Filter, Search, Shield, SlidersHorizontal, Sparkles, Target, Users, RotateCcw, X } from "lucide-react";
 import { useStatsData } from "../../../Contexts/StatsContext.jsx";
 import { useOtherData } from "../../../Contexts/OtherContext.jsx";
 import teamLogos from "../../../utils/team_logos.js";
 import {
   PALETTE,
   POSITION_ORDER,
-  STACK_MEASURE_SERIES,
-  STACK_TOTAL_SERIES,
   MEASURE_OPTIONS,
   firstFinite,
   firstText,
@@ -25,8 +22,11 @@ import {
   resolveFixtureDetail,
   getBarRange
 } from '../utils/playerRankings.js';
-import { TeamColorDot, PlayerRow } from '../components/PlayerRankingComponents.jsx';
+import ProjectionTable from '../components/ProjectionTable';
+import { TeamColorDot } from '../components/PlayerRankingComponents.jsx';
 import { GlassCard, FilterCard, PillButton, SearchableMultiSelect } from '../../../components/filters/FilterControls';
+
+const PlayerProjectionChart = React.lazy(() => import('../components/PlayerProjectionChart'));
 
 export default function Player_analytics_rankings({ embedded = false }) {
   const Heading = embedded ? 'h2' : 'h1';
@@ -42,6 +42,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
   const [valueRange, setValueRange] = useState([0, 15.5]);
   const valueRangeInitializedRef = useRef(false);
   const [selectedRange, setSelectedRange] = useState([0, 100]);
+  const [weekOffset, setWeekOffset] = useState(0);
   const [selectedGwStart, setSelectedGwStart] = useState(null);
   const [selectedGwEnd, setSelectedGwEnd] = useState(null);
   const [sortConfig, setSortConfig] = useState({ type: "total", gw: null, direction: "desc" });
@@ -54,8 +55,11 @@ export default function Player_analytics_rankings({ embedded = false }) {
 
   useEffect(() => {
     fetchIfNeeded();
-    fetchOtherIfNeeded();
-  }, [fetchIfNeeded, fetchOtherIfNeeded]);
+  }, [fetchIfNeeded]);
+
+  useEffect(() => {
+    if (activePlayerKey) fetchOtherIfNeeded();
+  }, [activePlayerKey, fetchOtherIfNeeded]);
 
   const playerRows = useMemo(
     () => (Array.isArray(PlayersData?.current) ? PlayersData.current : []),
@@ -295,8 +299,8 @@ export default function Player_analytics_rankings({ embedded = false }) {
 
     const min = allGWs[0];
     const max = allGWs[allGWs.length - 1];
-    const start = Number.isFinite(Number(selectedGwStart)) ? Number(selectedGwStart) : min;
-    const end = Number.isFinite(Number(selectedGwEnd)) ? Number(selectedGwEnd) : max;
+    const start = Number.isFinite(selectedGwStart) ? selectedGwStart : min;
+    const end = Number.isFinite(selectedGwEnd) ? selectedGwEnd : max;
 
     return {
       start: Math.max(min, Math.min(max, Math.min(start, end))),
@@ -576,6 +580,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
     setPlayerNameFilter("");
     setValueRange([globalMinValue, globalMaxValue]);
     setSelectedRange([globalMinSelected, globalMaxSelected]);
+    setWeekOffset(0);
     setSelectedGwStart(allGWs[0] ?? null);
     setSelectedGwEnd(allGWs[allGWs.length - 1] ?? null);
     setSortConfig({ type: "total", gw: null, direction: "desc" });
@@ -626,11 +631,11 @@ export default function Player_analytics_rankings({ embedded = false }) {
         fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
       }}
     >
-      <div className={embedded ? 'ai-predictions-embedded' : 'mx-auto max-w-7xl px-4 py-6 sm:px-5 sm:py-8 lg:px-6 lg:py-10'}>
-        <header className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className={embedded ? 'ai-predictions-embedded' : 'mx-auto min-w-0 max-w-7xl py-3 sm:px-5 sm:py-8 lg:px-6 lg:py-10'}>
+        <header className="mb-3 flex items-center justify-between gap-2 sm:mb-6 sm:gap-4">
           <div>
             <div
-              className="mb-3 inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.18em]"
+              className="mb-3 hidden items-center sm:inline-flex gap-2 rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.18em]"
               style={{
                 color: PALETTE.gold,
                 border: "1px solid rgba(95,143,123,0.35)",
@@ -640,10 +645,10 @@ export default function Player_analytics_rankings({ embedded = false }) {
               <Sparkles size={14} />
               AI Model
             </div>
-            <Heading className="text-3xl font-bold tracking-tight sm:text-4xl">
+            <Heading className="text-xl font-bold tracking-tight sm:text-4xl">
               {embedded ? 'AI player predictions' : 'AI Model'}
             </Heading>
-            <p className="mt-2 max-w-2xl text-sm" style={{ color: "#64748b" }}>
+            <p className="mt-2 hidden max-w-2xl text-sm sm:block" style={{ color: "#64748b" }}>
               Compare player projections from the AI model.
             </p>
           </div>
@@ -651,7 +656,8 @@ export default function Player_analytics_rankings({ embedded = false }) {
           <button
             type="button"
             onClick={handleResetFilters}
-            className="w-full rounded-2xl px-4 py-3 text-left transition sm:w-[240px]"
+            aria-label="Reset filters and sorting"
+            className="shrink-0 rounded-2xl px-3 py-3 text-left sm:w-[240px] sm:px-4"
             style={{
               border: `1px solid ${PALETTE.gold}`,
               background: "linear-gradient(145deg, rgba(236,253,245,0.95), rgba(248,250,252,0.95))",
@@ -665,11 +671,11 @@ export default function Player_analytics_rankings({ embedded = false }) {
               <RotateCcw size={14} />
               Reset
             </div>
-            <div className="mt-1 text-sm font-semibold">Reset filters and sorting</div>
+            <div className="mt-1 hidden text-sm font-semibold sm:block">Reset filters and sorting</div>
           </button>
         </header>
 
-        <div className="mb-6">
+        <div className="mb-3 sm:mb-6">
           <details
             open={showFilters}
             onToggle={(e) => setShowFilters(e.currentTarget.open)}
@@ -680,7 +686,6 @@ export default function Player_analytics_rankings({ embedded = false }) {
               border: `1px solid ${PALETTE.border}`,
               background: "#ffffff",
               boxShadow: "0 14px 30px rgba(15,23,42,0.08)",
-              backdropFilter: "blur(12px)",
             }}
           >
             <summary
@@ -695,7 +700,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                   <Filter size={16} />
                   Filters and controls
                 </div>
-                <div className="text-xs" style={{ color: PALETTE.muted }}>
+                <div className="hidden text-xs sm:block" style={{ color: PALETTE.muted }}>
                   Filter players by name, team, position, price, selected percentage, and gameweek horizon.
                 </div>
               </div>
@@ -709,7 +714,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                 }}
               >
                 {showFilters ? <EyeOff size={16} /> : <Eye size={16} />}
-                {showFilters ? "Hide filters" : "Show filters"}
+                <span className="hidden sm:inline">{showFilters ? "Hide filters" : "Show filters"}</span>
                 <ChevronDown
                   size={16}
                   style={{
@@ -897,7 +902,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                           max={normalizedGwRange.max}
                           step={1}
                           value={normalizedGwRange.start}
-                          onChange={(e) => setSelectedGwStart(Number(e.target.value))}
+                          onChange={(e) => { setWeekOffset(0); setSelectedGwStart(Number(e.target.value)); }}
                           className="w-full"
                           style={{ accentColor: PALETTE.gold }}
                         />
@@ -913,7 +918,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                           max={normalizedGwRange.max}
                           step={1}
                           value={normalizedGwRange.end}
-                          onChange={(e) => setSelectedGwEnd(Number(e.target.value))}
+                          onChange={(e) => { setWeekOffset(0); setSelectedGwEnd(Number(e.target.value)); }}
                           className="w-full"
                           style={{ accentColor: PALETTE.gold }}
                         />
@@ -941,23 +946,23 @@ export default function Player_analytics_rankings({ embedded = false }) {
           </details>
         </div>
 
-        <GlassCard className="overflow-visible" style={{ position: "relative", zIndex: 10 }}>
+        <GlassCard className="min-w-0 max-w-full" style={{ backdropFilter: "none" }}>
           <div className="border-b px-4 py-4 sm:px-5" style={{ borderColor: PALETTE.border }}>
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div
-                  className="inline-flex items-center gap-2 text-sm font-semibold"
+                  className="hidden items-center gap-2 text-sm font-semibold sm:inline-flex"
                   style={{ color: PALETTE.gold }}
                 >
                   <Target size={16} />
                   Player projection table
                 </div>
                 <div className="mt-1 text-xs" style={{ color: PALETTE.muted }}>
-                  Measure columns are shown per gameweek and sorted by visible total by default.
+                  Total covers all selected gameweeks.
                 </div>
               </div>
 
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center lg:justify-end">
+              <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto">
                 <div
                   className="flex w-full max-w-full items-center gap-2 overflow-x-auto rounded-xl px-2 sm:w-auto"
                   style={{
@@ -972,9 +977,10 @@ export default function Player_analytics_rankings({ embedded = false }) {
                     style={{ color: PALETTE.gold }}
                   />
                   <select
+                    aria-label="Projection measure"
                     value={selectedMeasure}
                     onChange={(e) => setSelectedMeasure(e.target.value)}
-                    className="min-w-[140px] shrink-0 rounded-xl text-xs font-semibold outline-none"
+                    className="min-w-0 flex-1 rounded-xl text-xs font-semibold outline-none sm:min-w-[140px]"
                     style={{
                       background: "#ffffff",
                       color: PALETTE.gold,
@@ -990,7 +996,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                   </select>
                 </div>
 
-                <div className="relative min-w-[220px]">
+                <div className="relative min-w-0 flex-1 sm:w-[220px] sm:flex-none">
                   <Search
                     size={14}
                     className="absolute left-3 top-1/2 -translate-y-1/2"
@@ -1012,132 +1018,25 @@ export default function Player_analytics_rankings({ embedded = false }) {
                 </div>
 
                 <div className="text-xs whitespace-nowrap" style={{ color: PALETTE.muted }}>
-                  {filteredPlayerRows.length} visible rows
+                  {filteredPlayerRows.length} {filteredPlayerRows.length === 1 ? "player" : "players"}
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[860px] border-collapse text-sm sm:min-w-[1040px]">
-              <thead>
-                <tr>
-                  <th
-                    className="sticky left-0 z-[2] w-[140px] max-w-[140px] px-3 py-3 text-left sm:w-[220px] sm:max-w-[220px] sm:px-4"
-                    style={{ background: "#ffffff", borderBottom: `1px solid ${PALETTE.gold}` }}
-                  >
-                    Name
-                  </th>
-
-                  <th
-                    className="px-4 py-3 text-left"
-                    style={{ background: "#ffffff", borderBottom: `1px solid ${PALETTE.gold}` }}
-                  >
-                    Position
-                  </th>
-
-                  <th
-                    className="px-4 py-3 text-left"
-                    style={{ background: "#ffffff", borderBottom: `1px solid ${PALETTE.gold}` }}
-                  >
-                    Team
-                  </th>
-
-                  <th
-                    className="px-4 py-3 text-right"
-                    style={{ background: "#ffffff", borderBottom: `1px solid ${PALETTE.gold}` }}
-                  >
-                    £
-                  </th>
-
-                  <th
-                    className="px-4 py-3 text-right"
-                    style={{ background: "#ffffff", borderBottom: `1px solid ${PALETTE.gold}` }}
-                  >
-                    Selected %
-                  </th>
-
-                  <th
-                    className="px-4 py-3 text-right"
-                    style={{ background: "#ffffff", borderBottom: `1px solid ${PALETTE.gold}` }}
-                  >
-                    Price Change %
-                  </th>
-
-                  {displayedGWs.map((gw) => {
-                    const isSorted = sortConfig.type === "gw" && sortConfig.gw === gw;
-                    return (
-                      <th
-                        key={gw}
-                        onClick={() => handleSortByGW(gw)}
-                        className="cursor-pointer px-4 py-3 text-right"
-                        style={{
-                          background: "#ffffff",
-                          borderBottom: `1px solid ${PALETTE.gold}`,
-                          color: isSorted ? PALETTE.gold : PALETTE.beige,
-                        }}
-                      >
-                        <span className="inline-flex items-center gap-1">
-                          GW {gw}
-                          {isSorted ? (
-                            sortConfig.direction === "asc" ? "\u25B2" : "\u25BC"
-                          ) : (
-                            <ArrowUpDown size={12} />
-                          )}
-                        </span>
-                      </th>
-                    );
-                  })}
-
-                  <th
-                    onClick={handleSortByTotal}
-                    className="cursor-pointer px-4 py-3 text-right"
-                    style={{
-                      background: "#ffffff",
-                      borderBottom: `1px solid ${PALETTE.gold}`,
-                      color: sortConfig.type === "total" ? PALETTE.gold : PALETTE.beige,
-                    }}
-                  >
-                    <span className="inline-flex items-center gap-1">
-                      Total
-                      {sortConfig.type === "total" ? (
-                        sortConfig.direction === "asc" ? "\u25B2" : "\u25BC"
-                      ) : (
-                        <ArrowUpDown size={12} />
-                      )}
-                    </span>
-                  </th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {filteredPlayerRows.map((row, idx) => (
-                  <PlayerRow
-                    key={row.nameKey}
-                    row={row}
-                    idx={idx}
-                    displayedGWs={displayedGWs}
-                    selectedMeasure={selectedMeasure}
-                    formatter={currentMeasureMeta.format}
-                    onOpen={handleOpenPlayerCard}
-                    pointBarRanges={pointBarRanges}
-                  />
-                ))}
-
-                {filteredPlayerRows.length === 0 && (
-                  <tr>
-                    <td
-                      colSpan={7 + displayedGWs.length}
-                      className="px-4 py-8 text-center"
-                      style={{ color: "#64748b" }}
-                    >
-                      No players match the current filters.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
+          <ProjectionTable
+            rows={filteredPlayerRows}
+            weeks={displayedGWs}
+            offset={weekOffset}
+            onOffsetChange={setWeekOffset}
+            sort={sortConfig}
+            onSortWeek={handleSortByGW}
+            onSortTotal={handleSortByTotal}
+            selectedMeasure={selectedMeasure}
+            formatter={currentMeasureMeta.format}
+            onOpen={handleOpenPlayerCard}
+            pointBarRanges={pointBarRanges}
+          />
 
           <div
             className="border-t px-4 py-3 text-xs leading-snug sm:px-5"
@@ -1169,11 +1068,11 @@ export default function Player_analytics_rankings({ embedded = false }) {
                       <Target size={16} />
                       Player detail card
                     </div>
-                    <h2 className="mt-2 text-2xl font-bold">
+                    <h2 className="mt-2 break-words text-2xl font-bold">
                       {activePlayerSummary.displayName}
                     </h2>
                     <div className="mt-2 flex flex-wrap items-center gap-3 text-sm" style={{ color: "#475569" }}>
-                      <span>{activePlayerSummary.name}</span>
+                      <span className="break-all">{activePlayerSummary.name}</span>
                       <span>{activePlayerSummary.position || "-"}</span>
                       <span className="inline-flex items-center gap-2">
                         <TeamColorDot teamName={activePlayerSummary.teamName} />
@@ -1386,7 +1285,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                     </FilterCard>
                   </div>
 
-                  <div className="rounded-[24px] border p-4" style={{ borderColor: PALETTE.border, background: "rgba(255,255,255,0.7)" }}>
+                  <div className="min-w-0 rounded-[24px] border p-4" style={{ borderColor: PALETTE.border, background: "rgba(255,255,255,0.7)" }}>
                     <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <div>
                         <div className="text-sm font-semibold" style={{ color: PALETTE.gold }}>
@@ -1446,7 +1345,7 @@ export default function Player_analytics_rankings({ embedded = false }) {
                             <select
                               value={activeChartMeasure}
                               onChange={(e) => setActiveChartMeasure(e.target.value)}
-                              className="min-w-[140px] shrink-0 rounded-xl text-xs font-semibold outline-none"
+                              className="min-w-0 flex-1 rounded-xl text-xs font-semibold outline-none sm:min-w-[140px]"
                               style={{
                                 background: "#ffffff",
                                 color: PALETTE.gold,
@@ -1470,108 +1369,16 @@ export default function Player_analytics_rankings({ embedded = false }) {
                     </div>
 
                     <div className="h-[320px] w-full">
-                      <ResponsiveContainer width="100%" height="100%">
-                        {activeChartView === "line" ? (
-                        <LineChart data={activeChartData} margin={{ top: 12, right: 12, left: 0, bottom: 4 }}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.24)" />
-                          <XAxis dataKey="label" tick={{ fill: "#64748b", fontSize: 12 }} axisLine={false} tickLine={false} />
-                          <YAxis tick={{ fill: "#64748b", fontSize: 12 }} axisLine={false} tickLine={false} />
-                          <Tooltip
-                            formatter={(value, name) => [
-                              getMeasureMeta(activeChartMeasure).format(Number(value) || 0),
-                              name,
-                            ]}
-                            labelFormatter={(label, payload) => {
-                              const point = payload?.[0]?.payload;
-                              if (!point) return label;
-                              if (!point.opponent && !point.venue) return label;
-                              const venueText = point.venue ? ` (${point.venue})` : "";
-                              return `${label} · vs ${point.opponent || ""}${venueText}`;
-                            }}
-                            contentStyle={{
-                              borderRadius: "16px",
-                              border: `1px solid ${PALETTE.border}`,
-                              boxShadow: "0 14px 30px rgba(15,23,42,0.12)",
-                            }}
-                          />
-                          <Line
-                            type="monotone"
-                            dataKey="value"
-                            name={activePlayerSummary.displayName}
-                            stroke={PALETTE.gold}
-                            strokeWidth={3}
-                            dot={{ r: 4, fill: PALETTE.gold }}
-                            activeDot={{ r: 6 }}
-                          />
-                          {comparisonSummary ? (
-                            <Line
-                              type="monotone"
-                              dataKey="compareValue"
-                              name={comparisonSummary.displayName}
-                              stroke="#94a3b8"
-                              strokeWidth={2.5}
-                              strokeDasharray="6 4"
-                              dot={{ r: 3, fill: "#94a3b8" }}
-                              activeDot={{ r: 5 }}
-                              connectNulls={false}
-                            />
-                          ) : null}
-                        </LineChart>
-                        ) : (
-                          <ComposedChart data={activeStackedChartData} margin={{ top: 12, right: 12, left: 0, bottom: 4 }}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.24)" />
-                            <XAxis dataKey="label" tick={{ fill: "#64748b", fontSize: 12 }} axisLine={false} tickLine={false} />
-                            <YAxis tick={{ fill: "#64748b", fontSize: 12 }} axisLine={false} tickLine={false} />
-                            <Tooltip
-                              formatter={(value, name) => {
-                                const label =
-                                  STACK_MEASURE_SERIES.find((series) => series.key === name)?.label ||
-                                  (name === STACK_TOTAL_SERIES.key ? STACK_TOTAL_SERIES.label : name);
-                                return [`${(Number(value) || 0).toFixed(2)} pts`, label];
-                              }}
-                              labelFormatter={(label, payload) => {
-                                const point = payload?.[0]?.payload;
-                                if (!point) return label;
-                                const venueText = point.venue ? ` (${point.venue})` : "";
-                                return `${label} · vs ${point.opponent || ""}${venueText}`;
-                              }}
-                              contentStyle={{
-                                borderRadius: "16px",
-                                border: `1px solid ${PALETTE.border}`,
-                                boxShadow: "0 14px 30px rgba(15,23,42,0.12)",
-                              }}
-                            />
-                            <Legend
-                              verticalAlign="bottom"
-                              formatter={(value) =>
-                                STACK_MEASURE_SERIES.find((series) => series.key === value)?.label ||
-                                (value === STACK_TOTAL_SERIES.key ? STACK_TOTAL_SERIES.label : value)
-                              }
-                            />
-                            <ReferenceLine y={0} stroke="rgba(15,23,42,0.35)" />
-                            {STACK_MEASURE_SERIES.map((series) => (
-                              <Bar
-                                key={series.key}
-                                dataKey={series.key}
-                                name={series.key}
-                                stackId="points"
-                                fill={series.color}
-                                stroke="rgba(15,23,42,0.18)"
-                                strokeWidth={1}
-                              />
-                            ))}
-                            <Line
-                              type="monotone"
-                              dataKey={STACK_TOTAL_SERIES.key}
-                              name={STACK_TOTAL_SERIES.key}
-                              stroke={STACK_TOTAL_SERIES.color}
-                              strokeWidth={3}
-                              dot={{ r: 4, fill: STACK_TOTAL_SERIES.color, stroke: "#ffffff", strokeWidth: 1.5 }}
-                              activeDot={{ r: 6, fill: STACK_TOTAL_SERIES.color, stroke: "#ffffff", strokeWidth: 1.5 }}
-                            />
-                          </ComposedChart>
-                        )}
-                      </ResponsiveContainer>
+                      <React.Suspense fallback={<p role="status" className="text-sm">Loading chart…</p>}>
+                        <PlayerProjectionChart
+                          activeChartView={activeChartView}
+                          activeChartData={activeChartData}
+                          activeChartMeasure={activeChartMeasure}
+                          activePlayerSummary={activePlayerSummary}
+                          comparisonSummary={comparisonSummary}
+                          activeStackedChartData={activeStackedChartData}
+                        />
+                      </React.Suspense>
                     </div>
                   </div>
                 </div>

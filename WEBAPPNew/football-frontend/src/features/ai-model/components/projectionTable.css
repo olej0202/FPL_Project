@@ -1,0 +1,89 @@
+.projection-table {
+  --projection-top: var(--header-height);
+  --pager-height: 48px;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.projection-table:not(.is-compact) { overflow-x: auto; }
+.projection-table:not(.is-compact) table { min-width: 1040px; }
+.projection-table:not(.is-compact) :is(th, td) { padding-inline: .5rem; }
+.projection-table th {
+  padding: .75rem 1rem;
+  background: white;
+  border-bottom: 1px solid #76afa0;
+}
+.projection-table th:not(.text-left) { text-align: right; }
+.projection-table:not(.is-compact) th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  width: 220px;
+  max-width: 220px;
+}
+.projection-table th button {
+  display: inline-flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .25rem;
+  width: 100%;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.projection-table th[aria-sort] { color: #21624f; }
+.projection-table.is-compact table { table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.projection-table.is-compact thead,
+.projection-weeks {
+  position: sticky;
+  top: var(--projection-top);
+  z-index: 2;
+}
+.projection-weeks + table thead { top: calc(var(--projection-top) + var(--pager-height)); }
+.ai-predictions-embedded .projection-table { --projection-top: calc(var(--header-height) + 4.125rem); }
+@media (min-width: 1024px) {
+  .ai-predictions-embedded .projection-table { --projection-top: -.75rem; }
+}
+.projection-table.is-compact th {
+  padding: 0;
+  background: #f3f8f6;
+  font-size: .75rem;
+}
+.projection-table.is-compact th:first-child { padding-left: .625rem; }
+.projection-table.is-compact th button {
+  min-height: 44px;
+  justify-content: center;
+  gap: .125rem;
+  font-size: clamp(11px, 3vw, 12px);
+}
+.projection-table.is-compact td {
+  padding: 0;
+  height: var(--projection-row-height);
+  font-size: 13px;
+  white-space: nowrap;
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0;
+}
+.projection-table.is-compact .projection-player {
+  padding: 0 .625rem;
+  text-align: left;
+  overflow: hidden;
+}
+.projection-weeks {
+  height: var(--pager-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .125rem .5rem;
+  color: #21624f;
+  background: white;
+  font-size: .8125rem;
+  font-weight: 700;
+}
+.projection-weeks button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: .75rem;
+}
+.projection-weeks button:enabled { background: #eef7f1; }
+.projection-weeks button:disabled { color: #94a3b8; }

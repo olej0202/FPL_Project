@@ -159,7 +159,7 @@ def Generate_Player_Historical():
 import pandas as pd
 
 def Generate_Player_Rankings(current_teams):
-    df = pd.read_csv("Player_prediction_set.csv")
+    df = pd.read_csv("Player_Prediction_set.csv")
     teams = pd.read_csv(current_teams)[["code", "name"]].rename(columns={"name": "opponent_name"})
 
     # Add opponent_name to df (fixture-side)

@@ -177,7 +177,7 @@ def load_inputs(input_dir: Path):
                         on="team_code", how="left", validate="many_to_one")
     finite_column(teams, "Penalty", "penalties", minimum=0, maximum=1)
 
-    path = input_dir / "Player_prediction_set.csv"
+    path = input_dir / "Player_Prediction_set.csv"
     header = pd.read_csv(path, nrows=0)
     team_column = "team_code" if "team_code" in header else "Team"
     columns = ["fix_id", "GW", "name", "position", team_column, *PLAYER_FEATURES]
@@ -330,7 +330,10 @@ def player_frame(g, values, fix_id, gw, n_sims):
     return frame, summary.merge(std, on=keys, validate="one_to_one")
 
 
-def run(input_dir: Path, output_dir: Path, n_sims: int = 600, seed: int = 20261106):
+def run(input_dir: Path, output_dir: Path, n_sims: int = 600, seed: int = 20261106, *,
+        write_details: bool = True):
+    """The points pipeline needs only team draws and per-player averages."""
+    outputs = OUTPUTS if write_details else (OUTPUTS[0], OUTPUTS[3])
     if n_sims < 2:
         raise ValueError("n_sims must be >= 2 so sample standard deviation is defined")
     teams, players = load_inputs(input_dir)
@@ -339,7 +342,7 @@ def run(input_dir: Path, output_dir: Path, n_sims: int = 600, seed: int = 202611
     rng = np.random.default_rng(seed)
     fixtures, team_draws = simulate_teams(teams, n_sims, rng)
     output_dir.mkdir(parents=True, exist_ok=True)
-    existing = [output_dir / filename for filename in OUTPUTS if (output_dir / filename).exists()]
+    existing = [output_dir / filename for filename in outputs if (output_dir / filename).exists()]
     if existing:
         backup = output_dir / "diagnostics" / "stat_full_simulator" / datetime.now().strftime("backup-%Y%m%d-%H%M%S-%f")
         backup.mkdir(parents=True)
@@ -347,10 +350,11 @@ def run(input_dir: Path, output_dir: Path, n_sims: int = 600, seed: int = 202611
             shutil.copy2(path, backup / path.name)
         print(f"Previous outputs backed up to {backup}", flush=True)
     team_draws.to_csv(output_dir / OUTPUTS[0], index=False)
-    team_keys = ["fix_id", "GW", "Team_A_code", "Team_A_name", "Team_B_code", "Team_B_name"]
-    team_avg = team_draws.drop(columns="simulering").groupby(team_keys, as_index=False).mean()
-    team_avg["n_simulations"] = n_sims
-    team_avg.to_csv(output_dir / OUTPUTS[1], index=False)
+    if write_details:
+        team_keys = ["fix_id", "GW", "Team_A_code", "Team_A_name", "Team_B_code", "Team_B_name"]
+        team_avg = team_draws.drop(columns="simulering").groupby(team_keys, as_index=False).mean()
+        team_avg["n_simulations"] = n_sims
+        team_avg.to_csv(output_dir / OUTPUTS[1], index=False)
     groups = {key: g.reset_index(drop=True) for key, g in players.groupby(["fix_id", "team_code"])}
     diagnostics = {"uniform_scorer_fallback_team_fixtures": 0, "assists_skipped_zero_weight": 0}
     summaries, player_rows = [], 0
@@ -366,12 +370,13 @@ def run(input_dir: Path, output_dir: Path, n_sims: int = 600, seed: int = 202611
             numeric = frame.select_dtypes(include="number").to_numpy()
             if not np.isfinite(numeric).all():
                 raise AssertionError("Non-finite simulated player values")
-            frame.to_csv(output_dir / OUTPUTS[2], index=False,
-                         mode="w" if player_rows == 0 else "a", header=player_rows == 0)
+            if write_details:
+                frame.to_csv(output_dir / OUTPUTS[2], index=False,
+                             mode="w" if player_rows == 0 else "a", header=player_rows == 0)
             player_rows += len(frame)
             summaries.append(avg)
         if (index + 1) % 10 == 0 or index + 1 == len(fixtures):
-            print(f"Fixtures {index + 1}/{len(fixtures)}; player rows written: {player_rows:,}", flush=True)
+            print(f"Fixtures {index + 1}/{len(fixtures)}; player rows simulated: {player_rows:,}", flush=True)
     player_avg = pd.concat(summaries, ignore_index=True).sort_values(["fix_id", "team_code", "name"])
     player_avg.to_csv(output_dir / OUTPUTS[3], index=False)
     recipe = Path(__file__).with_name("Generate_sim_rules.md")
@@ -383,9 +388,9 @@ def run(input_dir: Path, output_dir: Path, n_sims: int = 600, seed: int = 202611
         "interpretations": __doc__,
         "inputs": {name: str((input_dir / name).resolve()) for name in [
             "Team_prediction.csv", "Defcon_preds.csv", "Saves_preds.csv",
-            "Team_Penalties.csv", "Player_prediction_set.csv"]},
+            "Team_Penalties.csv", "Player_Prediction_set.csv"]},
         "outputs": {name: {"path": str((output_dir / name).resolve()),
-                           "bytes": (output_dir / name).stat().st_size} for name in OUTPUTS},
+                           "bytes": (output_dir / name).stat().st_size} for name in outputs},
         "validation": "All player goals and penalty goals reconcile with team draws; all numeric results finite.",
     }
     report_path = output_dir / "diagnostics" / "stat_full_simulator" / "run_report.json"

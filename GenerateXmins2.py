@@ -1,4 +1,4 @@
-"""Two-stage NN/XGBoost minutes forecasts for current players x future GWs.
+"""Two-stage minutes forecasts for current players x future GWs.
 
 Run with the project's environment::
 
@@ -10,11 +10,10 @@ All settings below can be overridden in JSON or with Config(...). Relative paths
 are resolved from data_dir (the script directory by default). GetXmins accepts
 the existing current_players, n_future, scenarios calling convention.
 
-Each head blends 50% NN and 50% XGBoost by default. Expected minutes are the
-blended P(minutes > 0) times minutes conditional on playing. For established
-goalkeepers the conditional estimate comes from comparable historical starts.
-NNs are trained here; XGBoost loads the winners from the supplied experiment.
-Histories retain real zeroes; only the conditional model's TARGETS exclude zero.
+Expected minutes are P(minutes > 0) times minutes conditional on playing.
+NN and saved XGBoost inputs retain real zeroes. An additional conditional
+model uses rolling histories of appearances only. Established goalkeepers
+use comparable historical starts.
 Like the supplied model, each player's last two matches are validation/test;
 this is a per-player holdout, not a global chronological backtest. Future GWs
 share the latest observed baseline (predictions are not fed back as observations).
@@ -77,7 +76,9 @@ class Config:
     lr_patience: int = 15
     min_learning_rate: float = 0.00001
     training_verbose: int = 0
-    neural_weight: float = 0.5  # Applied separately to probability and conditional minutes.
+    neural_weight: float = 0.5  # NN share of the original NN/XGBoost blend.
+    appearance_weight: float = 0.5  # Set to zero to restore the original conditional model.
+    appearance_max_change: float = 8.0  # Before the full-match rule.
     xgb_play_model_path: str = "best_xgb_play_model.json"
     xgb_minutes_model_path: str = "best_xgb_minutes_model.json"
     xgb_history_length: int = 8
@@ -143,11 +144,13 @@ class Config:
         for key in ("play_dropout", "minutes_dropout"):
             if not 0 <= getattr(self, key) < 1:
                 raise ValueError(f"{key} must be in [0, 1)")
-        for key in ("no_history_prob_play", "adjustment_minutes_share", "neural_weight"):
+        for key in ("no_history_prob_play", "adjustment_minutes_share", "neural_weight", "appearance_weight"):
             if not 0 <= getattr(self, key) <= 1:
                 raise ValueError(f"{key} must be in [0, 1]")
         if not 0 <= self.no_history_minutes <= self.max_minutes:
             raise ValueError("no_history_minutes must be within the minutes bounds")
+        if not np.isfinite(self.appearance_max_change) or self.appearance_max_change < 0:
+            raise ValueError("appearance_max_change must be finite and nonnegative")
         if not 0 <= self.default_chance <= 100 or self.recovery_per_gw < 0:
             raise ValueError("Invalid default_chance or recovery_per_gw")
         if self.suspension_gws < 0 or self.adjustment_cap < 0:
@@ -194,7 +197,7 @@ def load_data(cfg):
         raise ValueError("current_players must have unique codes and names")
     columns = pd.read_csv(cfg.path(cfg.history_path), nrows=0).columns
     wanted = [c for c in ("name", "kickoff_time", "minutes", "team_code", "code_x", "code",
-                         "element_type", "position") if c in columns]
+                         "element_type", "position", "starts") if c in columns]
     history = pd.read_csv(cfg.path(cfg.history_path), usecols=wanted)
     require_columns(history, ["name", "kickoff_time", "minutes", "team_code"], "history")
     code_col = next((c for c in ("code_x", "code") if c in history), None)
@@ -452,13 +455,112 @@ def predict_combined(models, xgb_models, histories, xgb_histories, cfg):
     return weight * nn_p + (1 - weight) * xgb_p, weight * nn_m + (1 - weight) * xgb_m, components
 
 
+def appearance_history(history, cfg):
+    """One snapshot after each appearance. A missed fixture never evicts a game."""
+    played = history.loc[history["minutes"] > 0].sort_values(["_player", "kickoff_time"])
+    groups = played.groupby("_player", sort=False)
+    lags = pd.concat([groups["minutes"].shift(i) for i in range(10)], axis=1)
+    recent = lags.iloc[:, :5]
+    snapshots = played[["_player", "kickoff_time"]].rename(columns={"kickoff_time": "last_appearance"})
+    team = code_keys(played["team_code"])
+    teams = team.groupby(played["_player"], sort=False)
+    same_club = pd.concat([teams.shift(i).eq(team).fillna(False) for i in range(5)], axis=1)
+    snapshots["last_team"] = team.where(same_club.sum(axis=1).eq(recent.count(axis=1)))
+    snapshots["appearances"] = groups.cumcount() + 1
+    snapshots["last_played_minutes"] = played["minutes"]
+    for window in (3, 5, 10):
+        snapshots[f"last{window}_avg_played"] = lags.iloc[:, :window].mean(axis=1)
+    snapshots["last5_median_played"] = recent.median(axis=1)
+    snapshots["last5_min_played"] = recent.min(axis=1)
+    snapshots["last5_full_share"] = recent.eq(cfg.max_minutes).sum(axis=1) / recent.count(axis=1)
+    snapshots["last10_long_share"] = lags.ge(cfg.max_minutes * 2 / 3).sum(axis=1) / lags.count(axis=1)
+    if "starts" in played:
+        # Some older matches have zero starts even for players who completed the game.
+        starts = pd.to_numeric(played["starts"], errors="coerce").mask(played["minutes"].eq(cfg.max_minutes), 1)
+        starts_by_player = starts.groupby(played["_player"], sort=False)
+        starts_lags = pd.concat([starts_by_player.shift(i) for i in range(10)], axis=1)
+        snapshots["last_started"] = starts
+        snapshots["last5_start_share"] = starts_lags.iloc[:, :5].mean(axis=1)
+        snapshots["last10_avg_as_starter"] = lags.where(starts_lags.eq(1).to_numpy()).mean(axis=1)
+        snapshots["last10_avg_as_sub"] = lags.where(starts_lags.eq(0).to_numpy()).mean(axis=1)
+    return snapshots.sort_values("last_appearance")
+
+
+def appearance_inputs(snapshots, targets, reference_date=None):
+    """Look up only earlier appearances and restore the exact prediction order."""
+    rows = targets[["_player"]].reset_index(drop=True)
+    rows["_player"] = rows["_player"].astype(snapshots["_player"].dtype)
+    rows["reference"] = targets["kickoff_time"].array if reference_date is None else reference_date
+    rows["reference"] = rows["reference"].astype(snapshots["last_appearance"].dtype)
+    rows["_order"] = np.arange(len(rows))
+    matched = pd.merge_asof(
+        rows.sort_values("reference"), snapshots, by="_player",
+        left_on="reference", right_on="last_appearance", direction="backward",
+        allow_exact_matches=reference_date is not None,  # load_data includes the as_of instant
+    ).sort_values("_order").reset_index(drop=True)
+    matched["days_since_appearance"] = (matched.pop("reference") - matched.pop("last_appearance")).dt.total_seconds() / 86400
+    team = code_keys(targets["team_code"]).reset_index(drop=True)
+    matched["same_team"] = matched.pop("last_team").eq(team).fillna(False).astype(int)
+    position = targets.get("position", pd.Series(index=targets.index, dtype=str)).astype("string")
+    roles = position.str.upper().map({"GK": 1, "GKP": 1, "DEF": 2, "MID": 3, "FWD": 4})
+    if "element_type" in targets:
+        roles = pd.to_numeric(targets["element_type"], errors="coerce").fillna(roles)
+    matched["role"] = roles.to_numpy()
+    return matched.drop(columns=["_order", "_player"])
+
+
+def fit_appearance_model(datasets, snapshots, cfg):
+    from sklearn.ensemble import HistGradientBoostingRegressor
+
+    _, minutes, meta = datasets["train"]
+    played = minutes > 0
+    inputs = appearance_inputs(snapshots, meta.loc[played])
+    usable = inputs["appearances"].notna().to_numpy()
+    # A tree needs at least two leaves of training examples.
+    min_leaf = 60
+    if usable.sum() < 2 * min_leaf:
+        return None
+    # A lower quantile offsets the tendency of the median to overrate rotation players.
+    model = HistGradientBoostingRegressor(
+        loss="quantile", quantile=0.4, max_iter=100, learning_rate=0.07, max_leaf_nodes=15,
+        min_samples_leaf=min_leaf, early_stopping=False, random_state=cfg.seed)
+    return model.fit(inputs.loc[usable], minutes[played][usable])
+
+
+def refine_minutes(baseline, inputs, model, cfg):
+    """Blend typical minutes when playing, leaving P(play) untouched."""
+    if inputs is None or not cfg.appearance_weight:
+        return baseline.copy(), {}
+    active = (inputs["appearances"].notna() & inputs["role"].ne(1)).to_numpy()
+    prediction = np.full(len(inputs), np.nan)
+    minutes = np.array(baseline, dtype=float, copy=True)
+    if model is not None and active.any():
+        prediction[active] = np.clip(model.predict(inputs.loc[active]), 0, cfg.max_minutes)
+        if not np.isfinite(prediction[active]).all():
+            raise ValueError("Appearance model produced non-finite predictions")
+        change = cfg.appearance_weight * (prediction[active] - minutes[active])
+        minutes[active] += np.clip(change, -cfg.appearance_max_change, cfg.appearance_max_change)
+
+    # Repeated complete appearances are strong evidence for a full-match role.
+    # Require recent evidence at the same club and taper the floor for short runs.
+    regular = active & (inputs["appearances"].ge(3) & inputs["last5_min_played"].eq(cfg.max_minutes)
+                        & inputs["same_team"].eq(1) & inputs["days_since_appearance"].le(21)).to_numpy()
+    floor = cfg.max_minutes - np.maximum(0, 5 - inputs["appearances"].to_numpy())
+    minutes[regular] = np.maximum(minutes[regular], floor[regular])
+    diagnostics = {key: inputs[key].to_numpy() for key in
+                   ("last3_avg_played", "last5_avg_played", "last10_avg_played", "last5_full_share")}
+    diagnostics.update(appearance_minutes_if_playing=prediction, full_match_regular=regular)
+    return minutes, diagnostics
+
+
 def fit_keeper_minutes(datasets):
     _, actual, meta = datasets["train"]
     played = actual[meta["_regular_keeper"].to_numpy() & (actual > 0)]
     return float(played.mean(dtype=np.float64)) if len(played) else None
 
 
-def evaluate(models, datasets, cfg, xgb_models=None, xgb_histories=None, *, keeper_minutes=None):
+def evaluate(models, datasets, cfg, xgb_models=None, xgb_histories=None, *, keeper_minutes=None,
+             snapshots=None, appearance_model=None):
     from sklearn.metrics import log_loss, roc_auc_score
 
     x, y, meta = datasets["test"]
@@ -466,11 +568,16 @@ def evaluate(models, datasets, cfg, xgb_models=None, xgb_histories=None, *, keep
         warnings.warn("No eligible test rows")
         return
     p, m, components = predict_combined(models, xgb_models, x, xgb_histories, cfg)
+    baseline = m.copy()
+    inputs = appearance_inputs(snapshots, meta) if snapshots is not None else None
+    m, audit = refine_minutes(m, inputs, appearance_model, cfg)
+    components.update(audit)
     keeper_metrics = {}
     if keeper_minutes is not None and meta["_regular_keeper"].any():
         keepers = meta["_regular_keeper"].to_numpy()
         keeper_metrics["regular_keeper_baseline_mae"] = float(np.mean(np.abs(y[keepers] - p[keepers] * m[keepers])))
         m = np.where(keepers, keeper_minutes, m)
+        baseline[keepers] = keeper_minutes
         keeper_metrics["regular_keeper_mae"] = float(np.mean(np.abs(y[keepers] - p[keepers] * m[keepers])))
         keeper_metrics["regular_keeper_test_rows"] = int(keepers.sum())
     actual_play = (y > 0).astype(int)
@@ -481,6 +588,11 @@ def evaluate(models, datasets, cfg, xgb_models=None, xgb_histories=None, *, keep
         metrics["play_auc"] = float(roc_auc_score(actual_play, p))
     if (y > 0).any():
         metrics["conditional_minutes_mae"] = float(np.mean(np.abs(y[y > 0] - m[y > 0])))
+        if snapshots is not None:
+            metrics["baseline_conditional_minutes_mae"] = float(np.mean(np.abs(y[y > 0] - baseline[y > 0])))
+            metrics["baseline_expected_minutes_mae"] = float(np.mean(np.abs(y - p * baseline)))
+            metrics["baseline_expected_minutes_rmse"] = float(np.sqrt(np.mean((y - p * baseline) ** 2)))
+            components["baseline_minutes_if_playing"] = baseline
     metrics.update(keeper_metrics)
     print("Holdout metrics:", json.dumps(metrics, indent=2), flush=True)
     if cfg.test_output_path:
@@ -522,15 +634,25 @@ def neural_predictions(current, history, cfg):
         xgb_validation = xgb_histories_for_rows(history, datasets["validation"][2], cfg)
         xgb_test = xgb_histories_for_rows(history, datasets["test"][2], cfg)
     models = train_models(datasets, cfg)
-    evaluate(models, datasets, cfg, xgb_models, xgb_test, keeper_minutes=keeper_minutes)
+    snapshots = appearance_history(history, cfg) if cfg.appearance_weight else None
+    appearance_model = fit_appearance_model(datasets, snapshots, cfg) if snapshots is not None else None
+    evaluate(models, datasets, cfg, xgb_models, xgb_test, keeper_minutes=keeper_minutes,
+             snapshots=snapshots, appearance_model=appearance_model)
     p, m, components = predict_combined(models, xgb_models, x, xgb_current, cfg)
-    m = m.copy()  # Keep the raw model component intact when the NN is used on its own.
+    inputs = appearance_inputs(snapshots, current, reference_date) if snapshots is not None else None
+    m, audit = refine_minutes(m, inputs, appearance_model, cfg)
+    components.update(audit)
     vx, vy, validation = datasets["validation"]
     validation_played = vy > 0
     actual_minutes = vy[validation_played]
     _, vm, _ = predict_combined(models, xgb_models, vx[validation_played],
         xgb_validation[validation_played] if xgb_validation is not None else None, cfg)
     base["prediction_source"] = "neural_models" if cfg.neural_weight == 1 else "nn_xgboost_ensemble"
+    if snapshots is not None:
+        validation_inputs = appearance_inputs(snapshots, validation.loc[validation_played])
+        vm, _ = refine_minutes(vm, validation_inputs, appearance_model, cfg)
+        base.loc[np.isfinite(audit["appearance_minutes_if_playing"]), "prediction_source"] = "appearance_ensemble"
+        base.loc[audit["full_match_regular"], "prediction_source"] = "full_match_regular"
     residual_variance = float(np.mean((actual_minutes - vm) ** 2))
     if keeper_minutes is not None:
         regular_keepers = base["_regular_keeper"].to_numpy()
@@ -752,7 +874,9 @@ def GetXmins(current_players=None, n_future=None, scenarios=None, *,
     if cfg.nn_features_per_match == 2:
         columns += [f"days_t-{lag}" for lag in range(cfg.history_length, 0, -1)]
     columns += [column for column in ("nn_prob_play_over_0", "nn_minutes_if_playing",
-        "xgb_prob_play_over_0", "xgb_minutes_if_playing", "neural_weight", "xgboost_weight") if column in out]
+        "xgb_prob_play_over_0", "xgb_minutes_if_playing", "neural_weight", "xgboost_weight",
+        "last3_avg_played", "last5_avg_played", "last10_avg_played", "last5_full_share",
+        "appearance_minutes_if_playing", "full_match_regular") if column in out]
     out = out[columns]
     if len(out) != len(current) * len(gws) or out.duplicated(["code", "GW"]).any():
         raise ValueError("Expected exactly one output row per current player/gameweek")

@@ -7,17 +7,6 @@ from xgboost import XGBClassifier
 from datetime import datetime, timedelta
 from sklearn.preprocessing import LabelEncoder
 import pytz
-import torch.nn as nn
-import torch
-from sklearn.preprocessing import MinMaxScaler
-from tensorflow.keras.models import load_model
-from tensorflow.keras.models import load_model
-from tensorflow.keras.losses import MeanSquaredError
-import tensorflow as tf
-import torch
-import torch.nn as nn
-from torch.utils.data import TensorDataset, DataLoader
-import joblib
 from GenerateConfig import date_filter as config_date_filter
 from GenerateConfig import MAX_PENALTY_TAKER_SHARE, MAX_TEAM_PENALTY_RATE, POSITION_EVENT_BONUS,POINTS_RULES
 from pathlib import Path
@@ -25,7 +14,7 @@ from Generate_StatFullSimulator import run as run_stat_full_simulation
 from scipy.stats import poisson
 from sklearn.impute import SimpleImputer
 
-criterion = nn.L1Loss()
+# criterion = nn.L1Loss()
 from sklearn.pipeline import Pipeline
 
 
@@ -125,7 +114,7 @@ class DefconEnsemble:
 
 
 def train_defcon_ensemble_model(
-    path="TestML4.csv",
+    path="testML4.csv",
     svr_weight=0.3,
     xgb_weight=0.4,
     elastic_net_weight=0.3,
@@ -1478,34 +1467,28 @@ def Stat_preds(is_pred, pred_variable,column_list,horizon):
     horizon=horizon
     data=pd.read_csv("Player_Prediction_set.csv").iloc[:,1:]
     team_data=pd.read_csv("Team_prediction.csv").iloc[:,1:]
-    opp_xg = data.apply(lambda row: row[22] if row[18] else row[20], axis=1)
-    opp_xgc = data.apply(lambda row: row[23] if row[18] else row[21], axis=1)
+    # opp_xg = data.apply(lambda row: row[22] if row[18] else row[20], axis=1)
+    # opp_xgc = data.apply(lambda row: row[23] if row[18] else row[21], axis=1)
     data["opposition_xg"]=data["played_XG"].values
     data["opposition_xgc"]=data["played_XGC"].values
     data['rolling_Threat'] = data['rolling_Threat'].fillna(10)
     data['rolling_key_passes'] = data['rolling_key_passes'].fillna(0.5)
     data['rolling_ICT'] = data['rolling_ICT'].fillna(5)
     data['Rolling_creativity'] = data['Rolling_creativity'].fillna(10)
-    goals_output=train_share_model(
-        data_path="ML_training2.csv",
-        model_type="Goals",
-        train_start="2022-11-01",
-        train_end=None,
-        test_start=None,
-        test_end=None
-    )
-    assist_output = train_share_model(
-        data_path="ML_training2.csv",
-        model_type="Assist",
-        train_start="2022-11-01",
-        train_end=None,
-        test_start=None,
-        test_end=None
-    )
+    # Tren hver andelsmodell bare for måltallet som faktisk bruker den.
+    if pred_variable in ("GOALS", "Assist"):
+        share_model = train_share_model(
+            data_path="ML_training2.csv",
+            model_type="Goals" if pred_variable == "GOALS" else "Assist",
+            train_start="2022-11-01",
+            train_end=None,
+            test_start=None,
+            test_end=None,
+        )
     if pred_variable=="CBI":
         defcon_model, sigma, results, historical_predictions = (
             train_defcon_ensemble_model(
-            path="TestML4.csv",
+            path="testML4.csv",
             svr_weight=0.4,
             xgb_weight=0.3,
             elastic_net_weight=0.3,
@@ -1525,9 +1508,10 @@ def Stat_preds(is_pred, pred_variable,column_list,horizon):
     
     players=data["name"].unique()
     all_preds=[]
-    all_preds_model=[]
-    all_preds2=[]
-    cbi_debug_rows=[]
+    # Ingen videre steg leser STAT2, STAT_Pois eller CBI_debug.
+    # all_preds_model=[]
+    # all_preds2=[]
+    # cbi_debug_rows=[]
     MSE=[]
     for i in range(len(players)):
         preds=[]
@@ -1540,20 +1524,20 @@ def Stat_preds(is_pred, pred_variable,column_list,horizon):
 
         for h in range(len(df)):
             player_preds=[]
-            player_model=[]
-            player_preds2=[]
+            # player_model=[]
+            # player_preds2=[]
             player_preds.append(players[i])
-            player_preds2.append(players[i])
+            # player_preds2.append(players[i])
             GW=df["GW"].values[h]
             fix_id=df["fix_id"].values[h]
             fix_precent=df["fix_percentage"].values[h]
             player_preds.append(GW)
             player_preds.append(fix_id)
-            player_preds2.append(GW)
-            player_preds2.append(fix_id)
-            player_model.append(players[i])
-            player_model.append(GW)
-            player_model.append(fix_id)
+            # player_preds2.append(GW)
+            # player_preds2.append(fix_id)
+            # player_model.append(players[i])
+            # player_model.append(GW)
+            # player_model.append(fix_id)
             team_stats=team_data[(team_data["team_code"]==team) & (team_data["fixture_code"]==fix_id)].copy()
 
             if(len(team_stats)<1):
@@ -1561,6 +1545,7 @@ def Stat_preds(is_pred, pred_variable,column_list,horizon):
                 team_CS=0
                 other_metric=0
                 
+            # Tomt treff ovenfor gir likevel indeksfeil her. Kamp og lag må finnes i Team_prediction.csv.
             team_xg=team_stats["XG"].values[0]*1
             team_xgc=team_stats["XGC"].values[0]
             team_CS=team_stats["CS"].values[0]*1
@@ -1574,27 +1559,27 @@ def Stat_preds(is_pred, pred_variable,column_list,horizon):
             if(pred_variable=="GOALS"):
                 
 
-               base = df.loc[h, ['Rolling_adjusted_XG_share','rolling_Threat_share','rolling_XG_share','Rolling_adjusted_XG','Rolling_adjusted_XG_per90','Rolling_adjusted_Threat_per90']].to_numpy(dtype=float)      # 1D array length 4
-               row = np.hstack([base, team_xg]).reshape(1, -1) 
+               # base = df.loc[h, ['Rolling_adjusted_XG_share','rolling_Threat_share','rolling_XG_share','Rolling_adjusted_XG','Rolling_adjusted_XG_per90','Rolling_adjusted_Threat_per90']].to_numpy(dtype=float)      # 1D array length 4
+               # row = np.hstack([base, team_xg]).reshape(1, -1)
 
                pred=predict_single_player(
-                    goals_output,
+                    share_model,
                     df['average_minutes'].values[h],
                     df['Share_of_XG'].values[h],
                     df['Share_of_XG_Short'].values[h],
                     df['Goal_Statistics'].values[h],
                     df['Rolling_adjusted_XG'].values[h]
                 )
-               subset = data[(data["fix_id"] == fix_id) & (data["Team"] == team)]
+               # subset = data[(data["fix_id"] == fix_id) & (data["Team"] == team)]
 
-               goal_sum = (
-                subset["Goal_Index"]
-                * np.minimum(1, subset["average_minutes"] / 80)
-                ).sum()
+               # goal_sum = (
+                # subset["Goal_Index"]
+                # * np.minimum(1, subset["average_minutes"] / 80)
+                # ).sum()
                
                stat_pred=np.minimum(0.35,(df['Goal_Weight_Share'].values[h]))
                stat_pred_share=df['Goal_Index_Share'].values[h]
-               player_model.append(pred)
+               # player_model.append(pred)
                pred=(pred*0.5+0.3*stat_pred+0.2*stat_pred_share)*0.8+0.2*df['Opp_Goal_Threat_Pos'].values[h]
                
 
@@ -1610,39 +1595,39 @@ def Stat_preds(is_pred, pred_variable,column_list,horizon):
                    + penalty_rate * penalty_taker_share * 0.8
                )
                
-               xgind=df["Rolling_adjusted_XG_per90"].values[h]*0.5+(df["Rolling_adjusted_Threat_per90"].values[h]/100)*0.25+df["rolling_Goal_min"].values[h]*0.25
-               eta=-5.2+0.58*team_xg+5.53*xgind+0.018*90
-               player_preds2.append(pred)
+               # xgind=df["Rolling_adjusted_XG_per90"].values[h]*0.5+(df["Rolling_adjusted_Threat_per90"].values[h]/100)*0.25+df["rolling_Goal_min"].values[h]*0.25
+               # eta=-5.2+0.58*team_xg+5.53*xgind+0.018*90
+               # player_preds2.append(pred)
                
                real_variable="expected_goals" 
                
                
             if(pred_variable=="Assist"):
-               base = df.loc[h, ['Rolling_adjusted_XA_share','Rolling_creativity_share','rolling_XA_share','Rolling_adjusted_XA','Rolling_adjusted_XA_per90','Rolling_adjusted_creativity_per90']].to_numpy(dtype=float)      # 1D array length 4
-               row = np.hstack([base, team_xg]).reshape(1, -1)  
+               # base = df.loc[h, ['Rolling_adjusted_XA_share','Rolling_creativity_share','rolling_XA_share','Rolling_adjusted_XA','Rolling_adjusted_XA_per90','Rolling_adjusted_creativity_per90']].to_numpy(dtype=float)      # 1D array length 4
+               # row = np.hstack([base, team_xg]).reshape(1, -1)
                pred=predict_single_player(
-                    assist_output,
+                    share_model,
                     df['average_minutes'].values[h],
                     df['Share_of_XA'].values[h],
                     df['Share_of_XA_Short'].values[h],
                     df['Assist_Statistics'].values[h],
                     df['Rolling_adjusted_XA'].values[h]
                 )
-               subset = data[(data["fix_id"] == fix_id) & (data["Team"] == team)]
+               # subset = data[(data["fix_id"] == fix_id) & (data["Team"] == team)]
 
-               assist_sum = (
-                subset["Assist_Index"]
-                * np.minimum(1, subset["average_minutes"] / 80)
-                ).sum()
+               # assist_sum = (
+                # subset["Assist_Index"]
+                # * np.minimum(1, subset["average_minutes"] / 80)
+                # ).sum()
                
                stat_pred=np.minimum(0.35,(df['Assist_Weight_Share'].values[h]))
                stat_pred_share=df['Assist_Index_Share'].values[h]
-               player_model.append(pred)
+               # player_model.append(pred)
                pred=(pred*0.5+0.3*stat_pred+0.2*stat_pred_share)*0.8+0.2*df['Opp_Assist_Threat_Pos'].values[h]
                player_preds.append(pred*team_xg*0.95)
                
-               eta=-5.23+0.425*team_xg+4.92*(df["Rolling_adjusted_XA_per90"].values[h]*0.33+(df["Rolling_adjusted_creativity_per90"].values[h]/100)*0.33+df["rolling_Assist_min"].values[h]*0.33)+0.019*90
-               player_preds2.append(stat_pred)
+               # eta=-5.23+0.425*team_xg+4.92*(df["Rolling_adjusted_XA_per90"].values[h]*0.33+(df["Rolling_adjusted_creativity_per90"].values[h]/100)*0.33+df["rolling_Assist_min"].values[h]*0.33)+0.019*90
+               # player_preds2.append(stat_pred)
                       
                
                 
@@ -1708,14 +1693,14 @@ def Stat_preds(is_pred, pred_variable,column_list,horizon):
                 component_preds = defcon_model.predict_components(row)
                 pred = component_preds["ensemble_pred"][0]
 
-                cbi_debug_rows.append({
-                    "name": players[i],
-                    "GW": GW,
-                    "svr_pred": float(component_preds["svr_pred"][0]),
-                    "xgb_pred": float(component_preds["xgb_pred"][0]),
-                    "elastic_net_pred": float(component_preds["elastic_net_pred"][0]),
-                    "ensemble_pred": float(component_preds["ensemble_pred"][0]),
-                })
+                # cbi_debug_rows.append({
+                    # "name": players[i],
+                    # "GW": GW,
+                    # "svr_pred": float(component_preds["svr_pred"][0]),
+                    # "xgb_pred": float(component_preds["xgb_pred"][0]),
+                    # "elastic_net_pred": float(component_preds["elastic_net_pred"][0]),
+                    # "ensemble_pred": float(component_preds["ensemble_pred"][0]),
+                # })
                 
                 defcon_team_preds_val=defcon_team_preds[(defcon_team_preds["team_code"]==team) & (defcon_team_preds["fix_id"]==fix_id)].copy()["defcon_prediction"].values[0]
 
@@ -1776,27 +1761,27 @@ def Stat_preds(is_pred, pred_variable,column_list,horizon):
                real_variable="total_points"
                player_preds.append(df['Rolling_adjusted_Fantasy'].values[h]*0.04)
             player_preds.append(df["position"].values[0])
-            player_preds2.append(df["position"].values[0])
-            player_model.append(df["position"].values[0])
+            # player_preds2.append(df["position"].values[0])
+            # player_model.append(df["position"].values[0])
             player_preds.append(xggc)
-            player_preds2.append(xggc)
-            player_model.append(xggc)
+            # player_preds2.append(xggc)
+            # player_model.append(xggc)
             all_preds.append(player_preds)
-            all_preds2.append(player_preds2)
-            all_preds_model.append(player_model)
+            # all_preds2.append(player_preds2)
+            # all_preds_model.append(player_model)
             
         
     columns=["Name", "GW", "fix_id", "pred", "position", "opp_stat"]
     data_f=pd.DataFrame(all_preds, columns=columns)
-    if(pred_variable in ["GOALS","Assist"]):
-        data_f_model=pd.DataFrame(all_preds_model, columns=columns)
-        data_f_model.to_csv(f"STAT2_{pred_variable}.csv", index=False)
+    # if(pred_variable in ["GOALS","Assist"]):
+        # data_f_model=pd.DataFrame(all_preds_model, columns=columns)
+        # data_f_model.to_csv(f"STAT2_{pred_variable}.csv", index=False)
         
-    if(pred_variable in ['Assist','GOALS']):
-        data_f_model=pd.DataFrame(all_preds2, columns=columns)
-        data_f_model.to_csv(f"STAT_Pois_{pred_variable}.csv", index=False)
-    if pred_variable == "CBI":
-        pd.DataFrame(cbi_debug_rows).to_csv("CBI_debug.csv", index=False)
+    # if(pred_variable in ['Assist','GOALS']):
+        # data_f_model=pd.DataFrame(all_preds2, columns=columns)
+        # data_f_model.to_csv(f"STAT_Pois_{pred_variable}.csv", index=False)
+    # if pred_variable == "CBI":
+        # pd.DataFrame(cbi_debug_rows).to_csv("CBI_debug.csv", index=False)
     data_f.to_csv(f"STAT_{pred_variable}.csv", index=False)
     
 def XGB_Make_dataset(position,position2):
@@ -2118,6 +2103,9 @@ def XGB(position,position2,column_list,predlength):
     pred=XGB_Make_Pred(data,target_value,position2,column_list,predlength,position,test_columns)
     return pred
 def Generate_LSTM_preds(pred,column_list,predlength):
+    import tensorflow as tf
+    import torch
+
     if(pred in ["GC","Fantasy","bps","CBI","cards","Saves"]):
         return 0
     column_list = ["Name", "pred", "position", "GW","fix_id","opp_stat" ]
@@ -2494,91 +2482,96 @@ def load_stat_simulation_predictions(players, simulation_dir=None):
 
 
 def Generate_point_predictions(GW_list):
-    players=pd.read_csv("Player_prediction_set.csv").iloc[:,1:]
+    players=pd.read_csv("Player_Prediction_set.csv").iloc[:,1:]
     unique_players=players["name"].unique()
-    xgb_goals = Get_rows("XGB", "GOALS")
+    # Gamle XGB-filer hadde vekt 0 eller ingen lesere etter sammenslåing.
+    # xgb_goals = Get_rows("XGB", "GOALS")
     stat_goals = Get_rows("STAT", "GOALS")
 
-    xgb_assist = Get_rows("XGB", "Assist")
+    # xgb_assist = Get_rows("XGB", "Assist")
     stat_assist = Get_rows("STAT", "Assist")
 
-    xgb_bps = Get_rows("XGB", "bps")
+    # xgb_bps = Get_rows("XGB", "bps")
     stat_bps = Get_rows("STAT", "bps")
 
 
     stat_GC = Get_rows("STAT", "GC")
 
-    xgb_fantasy= Get_rows("XGB", "Fantasy")
+    # xgb_fantasy= Get_rows("XGB", "Fantasy")
     
     stat_cbi= Get_rows("STAT", "CBI")
     
     stat_card= Get_rows("STAT", "cards")
     
-    stat_saves=Get_rows("STAT", "Saves")
+    # Redningspoengene kommer fra den statistiske simulatoren via Saves_preds.csv.
+    # stat_saves=Get_rows("STAT", "Saves")
     
     
-    simulation=pd.read_csv("SImulator/simtest_player_outcomes_upcoming.csv").sort_values(by=["event", "fixture_code"])
-    simulation2=pd.read_csv("SImulator/Full_simulator_player.csv").sort_values(by=["gameweek", "fixture_code"])
+    # sim og sim2 ble aldri brukt i poengformlene. sim3 brukes fortsatt.
+    # simulation=pd.read_csv("SImulator/simtest_player_outcomes_upcoming.csv").sort_values(by=["event", "fixture_code"])
+    # simulation2=pd.read_csv("SImulator/Full_simulator_player.csv").sort_values(by=["gameweek", "fixture_code"])
     minutes_simulation=pd.read_csv("SImulator/MinutesSimulator_player_predictions.csv").sort_values(by=["event", "fix_id"])
     
     stat_simulation = load_stat_simulation_predictions(players)
 
-    stat_simulation.to_csv(
-        "Stat_simulator_Players_Agg.csv",
-        index=False
-    )
-    from sklearn.linear_model import LogisticRegression
-    from sklearn.utils.class_weight import compute_class_weight
-    import numpy as np
+    # stat_simulation.to_csv(
+    #     "Stat_simulator_Players_Agg.csv",
+    #     index=False
+    # )
 
-    bpsdf = pd.read_csv("testML4.csv")[["bonus", "bps"]].dropna()
-    X = bpsdf[["bps"]]
-    y = bpsdf["bonus"].astype(int)
-    classes = np.sort(y.unique())
+    # Bonus beregnes fra simulatorene og STAT_bps. expected_bonus ble aldri kalt.
+    # from sklearn.linear_model import LogisticRegression
+    # from sklearn.utils.class_weight import compute_class_weight
+    # import numpy as np
 
-    balanced_weights = compute_class_weight(
-        class_weight="balanced",
-        classes=classes,
-        y=y
-    )
-    
+    # bpsdf = pd.read_csv("testML4.csv")[["bonus", "bps"]].dropna()
+    # X = bpsdf[["bps"]]
+    # y = bpsdf["bonus"].astype(int)
+    # classes = np.sort(y.unique())
+
+    # balanced_weights = compute_class_weight(
+    #     class_weight="balanced",
+    #     classes=classes,
+    #     y=y
+    # )
+
     # 0.0 = ingen balansering
     # 1.0 = full "balanced"
-    balance_strength = 0.4
-    
-    class_weights = {
-        cls: 1 + balance_strength * (w - 1)
-        for cls, w in zip(classes, balanced_weights)
-    }
-    model = LogisticRegression(
-        solver="lbfgs",
-        max_iter=2000,
-        class_weight=class_weights
-    )
-    model.fit(X, y)
-    
-    def expected_bonus(bps):
-        bps_series = pd.Series(bps, dtype="float64")
-        valid_mask = (
-            bps_series.notna()
-            & np.isfinite(bps_series)
-        )
-        result = pd.Series(
-            np.nan,
-            index=bps_series.index,
-            dtype="float64"
-        )
-        if valid_mask.any():
-            prediction_df = pd.DataFrame({
-                "bps": bps_series.loc[valid_mask].to_numpy()
-            })
-            probabilities = model.predict_proba(prediction_df)
-            result.loc[valid_mask] = (
-                probabilities @ model.classes_.astype(float)
-            )
-        if np.isscalar(bps):
-            return float(result.iloc[0])
-        return result.to_numpy()
+    # balance_strength = 0.4
+
+    # class_weights = {
+    #     cls: 1 + balance_strength * (w - 1)
+    #     for cls, w in zip(classes, balanced_weights)
+    # }
+    # model = LogisticRegression(
+    #     solver="lbfgs",
+    #     max_iter=2000,
+    #     class_weight=class_weights
+    # )
+    # model.fit(X, y)
+
+    # def expected_bonus(bps):
+    #     bps_series = pd.Series(bps, dtype="float64")
+    #     valid_mask = (
+    #         bps_series.notna()
+    #         & np.isfinite(bps_series)
+    #     )
+    #     result = pd.Series(
+    #         np.nan,
+    #         index=bps_series.index,
+    #         dtype="float64"
+    #     )
+    #     if valid_mask.any():
+    #         prediction_df = pd.DataFrame({
+    #             "bps": bps_series.loc[valid_mask].to_numpy()
+    #         })
+    #         probabilities = model.predict_proba(prediction_df)
+    #         result.loc[valid_mask] = (
+    #             probabilities @ model.classes_.astype(float)
+    #         )
+    #     if np.isscalar(bps):
+    #         return float(result.iloc[0])
+    #     return result.to_numpy()
 
     
 
@@ -2588,8 +2581,8 @@ def Generate_point_predictions(GW_list):
         player=unique_players[j]
         player_data=players[players["name"]==player].sort_values(by=["GW", "fix_id", "played_XGC"]).copy()
         position=player_data["position"].values[0]
-        model_list=["STAT", "DNN", "XGB"]
-        positions=["GOALS", "Assist","GC","bps","Fantasy"]
+        # model_list=["STAT", "DNN", "XGB"]
+        # positions=["GOALS", "Assist","GC","bps","Fantasy"]
 
         merge_keys = ["Name", "GW", "fix_id"]
         player_base = player_data.rename(columns={"name": "Name"})[["Name", "GW", "fix_id"]].copy()
@@ -2622,48 +2615,48 @@ def Generate_point_predictions(GW_list):
             return src
 
         player_preds = player_base.copy()
-        player_preds = player_preds.merge(_prepare_source(xgb_goals[xgb_goals["Name"]==player], "pred").rename(columns={"pred": "xgb_goals_pred"}), on=merge_keys, how="left")
-        player_preds = player_preds.merge(_prepare_source(xgb_goals[xgb_goals["Name"]==player], "25").rename(columns={"25": "xgb_goals_25"}), on=merge_keys, how="left")
-        player_preds = player_preds.merge(_prepare_source(xgb_goals[xgb_goals["Name"]==player], "75").rename(columns={"75": "xgb_goals_75"}), on=merge_keys, how="left")
+        # player_preds = player_preds.merge(_prepare_source(xgb_goals[xgb_goals["Name"]==player], "pred").rename(columns={"pred": "xgb_goals_pred"}), on=merge_keys, how="left")
+        # player_preds = player_preds.merge(_prepare_source(xgb_goals[xgb_goals["Name"]==player], "25").rename(columns={"25": "xgb_goals_25"}), on=merge_keys, how="left")
+        # player_preds = player_preds.merge(_prepare_source(xgb_goals[xgb_goals["Name"]==player], "75").rename(columns={"75": "xgb_goals_75"}), on=merge_keys, how="left")
         player_preds = player_preds.merge(_prepare_source(stat_goals[stat_goals["Name"]==player], "pred").rename(columns={"pred": "stat_goals_pred"}), on=merge_keys, how="left")
 
-        player_preds = player_preds.merge(_prepare_source(xgb_assist[xgb_assist["Name"]==player], "25").rename(columns={"25": "xgb_assist_25"}), on=merge_keys, how="left")
-        player_preds = player_preds.merge(_prepare_source(xgb_assist[xgb_assist["Name"]==player], "75").rename(columns={"75": "xgb_assist_75"}), on=merge_keys, how="left")
+        # player_preds = player_preds.merge(_prepare_source(xgb_assist[xgb_assist["Name"]==player], "25").rename(columns={"25": "xgb_assist_25"}), on=merge_keys, how="left")
+        # player_preds = player_preds.merge(_prepare_source(xgb_assist[xgb_assist["Name"]==player], "75").rename(columns={"75": "xgb_assist_75"}), on=merge_keys, how="left")
         player_preds = player_preds.merge(_prepare_source(stat_assist[stat_assist["Name"]==player], "pred").rename(columns={"pred": "stat_assist_pred"}), on=merge_keys, how="left")
 
         player_preds = player_preds.merge(_prepare_source(stat_GC[stat_GC["Name"]==player], "pred").rename(columns={"pred": "stat_gc_pred"}), on=merge_keys, how="left")
-        player_preds = player_preds.merge(_prepare_source(xgb_fantasy[xgb_fantasy["Name"]==player], "pred").rename(columns={"pred": "xgb_fantasy_pred"}), on=merge_keys, how="left")
+        # player_preds = player_preds.merge(_prepare_source(xgb_fantasy[xgb_fantasy["Name"]==player], "pred").rename(columns={"pred": "xgb_fantasy_pred"}), on=merge_keys, how="left")
         player_preds = player_preds.merge(_prepare_source(stat_cbi[stat_cbi["Name"]==player], "pred").rename(columns={"pred": "stat_cbi_pred"}), on=merge_keys, how="left")
         player_preds = player_preds.merge(_prepare_source(stat_card[stat_card["Name"]==player], "pred").rename(columns={"pred": "stat_card_pred"}), on=merge_keys, how="left")
-        player_preds = player_preds.merge(_prepare_source(stat_saves[stat_saves["Name"]==player], "pred").rename(columns={"pred": "stat_saves_pred"}), on=merge_keys, how="left")
+        # player_preds = player_preds.merge(_prepare_source(stat_saves[stat_saves["Name"]==player], "pred").rename(columns={"pred": "stat_saves_pred"}), on=merge_keys, how="left")
         player_preds = player_preds.merge(_prepare_source(stat_bps[stat_bps["Name"]==player], "pred").rename(columns={"pred": "stat_bps"}), on=merge_keys, how="left")
 
 
-        player_preds = player_preds.merge(
-            _prepare_source(simulation[simulation["player_name"]==player], "expected_goals").rename(columns={"expected_goals": "sim_goals_pred"}),
-            on=merge_keys,
-            how="left",
-        )
-        player_preds = player_preds.merge(
-            _prepare_source(simulation[simulation["player_name"]==player], "expected_assists").rename(columns={"expected_assists": "sim_assists_pred"}),
-            on=merge_keys,
-            how="left",
-        )
-        player_preds = player_preds.merge(
-            _prepare_source(simulation2[simulation2["player_name"]==player], "pred_goals").rename(columns={"pred_goals": "sim2_goals_pred"}),
-            on=merge_keys,
-            how="left",
-        )
-        player_preds = player_preds.merge(
-            _prepare_source(simulation2[simulation2["player_name"]==player], "pred_assists").rename(columns={"pred_assists": "sim2_assists_pred"}),
-            on=merge_keys,
-            how="left",
-        )
-        player_preds = player_preds.merge(
-            _prepare_source(simulation2[simulation2["player_name"]==player], "pred_bonus_points").rename(columns={"pred_bonus_points": "sim2_bonus_pred"}),
-            on=merge_keys,
-            how="left",
-        )
+        # player_preds = player_preds.merge(
+        #     _prepare_source(simulation[simulation["player_name"]==player], "expected_goals").rename(columns={"expected_goals": "sim_goals_pred"}),
+        #     on=merge_keys,
+        #     how="left",
+        # )
+        # player_preds = player_preds.merge(
+        #     _prepare_source(simulation[simulation["player_name"]==player], "expected_assists").rename(columns={"expected_assists": "sim_assists_pred"}),
+        #     on=merge_keys,
+        #     how="left",
+        # )
+        # player_preds = player_preds.merge(
+        #     _prepare_source(simulation2[simulation2["player_name"]==player], "pred_goals").rename(columns={"pred_goals": "sim2_goals_pred"}),
+        #     on=merge_keys,
+        #     how="left",
+        # )
+        # player_preds = player_preds.merge(
+        #     _prepare_source(simulation2[simulation2["player_name"]==player], "pred_assists").rename(columns={"pred_assists": "sim2_assists_pred"}),
+        #     on=merge_keys,
+        #     how="left",
+        # )
+        # player_preds = player_preds.merge(
+        #     _prepare_source(simulation2[simulation2["player_name"]==player], "pred_bonus_points").rename(columns={"pred_bonus_points": "sim2_bonus_pred"}),
+        #     on=merge_keys,
+        #     how="left",
+        # )
         
         
         player_preds = player_preds.merge(
@@ -2692,11 +2685,11 @@ def Generate_point_predictions(GW_list):
             on=merge_keys,
             how="left",
         )
-        player_preds = player_preds.merge(
-            _prepare_source(stat_simulation[stat_simulation["name"]==player], "defcon_prob").rename(columns={"defcon_prob": "stat_sim_defcon_prob"}),
-            on=merge_keys,
-            how="left",
-        )
+        # player_preds = player_preds.merge(
+        #     _prepare_source(stat_simulation[stat_simulation["name"]==player], "defcon_prob").rename(columns={"defcon_prob": "stat_sim_defcon_prob"}),
+        #     on=merge_keys,
+        #     how="left",
+        # )
         player_preds = player_preds.merge(
             _prepare_source(stat_simulation[stat_simulation["name"]==player], "defcon_ge_10_rate").rename(columns={"defcon_ge_10_rate": "stat_sim_defcon_ge_10_rate"}),
             on=merge_keys,
@@ -2728,11 +2721,11 @@ def Generate_point_predictions(GW_list):
             on=merge_keys,
             how="left",
         )
-        player_preds = player_preds.merge(
-            _prepare_source(stat_simulation[stat_simulation["name"]==player], "Over_2").rename(columns={"Over_2": "stat_sim_Over_2"}),
-            on=merge_keys,
-            how="left",
-        )              
+        # player_preds = player_preds.merge(
+        #     _prepare_source(stat_simulation[stat_simulation["name"]==player], "Over_2").rename(columns={"Over_2": "stat_sim_Over_2"}),
+        #     on=merge_keys,
+        #     how="left",
+        # )
         player_preds = player_preds.merge(
             _prepare_source(stat_simulation[stat_simulation["name"]==player], "STD_MINMAX").rename(columns={"STD_MINMAX": "stat_sim_STD_MINMAX"}),
             on=merge_keys,
@@ -2754,20 +2747,20 @@ def Generate_point_predictions(GW_list):
         overscore=max(0.9,player_data["Average_Overscore"].values[0])
         overscore=min(1.1,overscore)
 
-        overassist=max(0.9,player_data["Average_OverAssist"].values[0])
-        overassist=min(1.1,overassist)
+        # overassist=max(0.9,player_data["Average_OverAssist"].values[0])
+        # overassist=min(1.1,overassist)
         
-        historic_xg=player_data["rolling_XG_historic"].values[0]
-        historic_Assist=player_data["rolling_Assist_historic"].values[-1]
+        # historic_xg=player_data["rolling_XG_historic"].values[0]
+        # historic_Assist=player_data["rolling_Assist_historic"].values[-1]
         
-        cbi_hit_rate=player_data["defcon_avg_hit_rate"].values[-1]
+        # cbi_hit_rate=player_data["defcon_avg_hit_rate"].values[-1]
 
 
         player_preds = player_preds.fillna(0)
         player_preds["Goal_pred"] = (
             (
-                (player_preds["xgb_goals_75"] * 0.5 + 0.5 * player_preds["xgb_goals_25"]) * 0.0
-                + player_preds["sim3_goals_pred"] * 0.2
+                # (player_preds["xgb_goals_75"] * 0.5 + 0.5 * player_preds["xgb_goals_25"]) * 0.0
+                player_preds["sim3_goals_pred"] * 0.2
                 + player_preds["stat_sim_goals"] * 0.3
                 + player_preds["stat_goals_pred"] * 0.5
             ) * overscore
@@ -2775,11 +2768,11 @@ def Generate_point_predictions(GW_list):
 
         player_preds["Assist_pred"] = (
             (
-                (player_preds["xgb_assist_75"] * 0.5 + 0.5 * player_preds["xgb_assist_25"]) * 0.0
-                + player_preds["sim3_assists_pred"] * 0.2
+                # (player_preds["xgb_assist_75"] * 0.5 + 0.5 * player_preds["xgb_assist_25"]) * 0.0
+                player_preds["sim3_assists_pred"] * 0.2
                 + player_preds["stat_sim_assist"] * 0.3
                 + player_preds["stat_assist_pred"] * 0.5
-                + historic_Assist * 0
+                # + historic_Assist * 0
             ) 
         )
         player_preds["Bonus_pred2"] = player_preds["stat_sim_calculated_BPS"]*0.8+player_preds["sim3_bonus_pred"]*0.2
@@ -2838,15 +2831,16 @@ def Generate_point_predictions(GW_list):
         summary_dataset["Average_Overscore"]=player_data["Average_Overscore"].values[0]
         summary_dataset["Point_STD"]=player_data["TP_std_20"].values[0]
         summary_dataset = summary_dataset.fillna(0)
-        if(New_dataset["name"].values[0]=='Matheus_Santos Carneiro da Cunha'):
-            summary_dataset.to_csv("debug2.csv")
-            New_dataset.to_csv("debug1.csv")
-        import numpy as np
+        # Gammel feilsøking for én spiller.
+        # if(New_dataset["name"].values[0]=='Matheus_Santos Carneiro da Cunha'):
+            # summary_dataset.to_csv("debug2.csv")
+            # New_dataset.to_csv("debug1.csv")
         prediction_mins = summary_dataset["average_minutes"].astype(float)
 
         z60 = -3.045855 + 0.056203 * prediction_mins
         likelihood_of_60 = 1 / (1 + np.exp(-z60))
 
+        # Begge sigmoidene gir positive poeng ved 0 minutter. Dette går videre til Model_Optimizer.csv.
         z0 = -1.855427 + 0.056741 * prediction_mins
         likelihood_of_0 = 1 / (1 + np.exp(-z0))
             
@@ -2904,7 +2898,7 @@ def Generate_point_predictions(GW_list):
                 
                 )
             
-            POINTS_RULES[position]["goal"]
+            # POINTS_RULES[position]["goal"]
             
 
     
@@ -2962,14 +2956,16 @@ def Make_Predictions ():
     for k in range(predlength):
         column_list.append(f"p{k+1}")
     column_list.append("position")
-    positions=["GOALS", "Assist","GC","bps","Fantasy","CBI","cards","Saves"]
-    for y in range(len(positions)):
-        XGB_pred=pd.DataFrame()
-        position_filter=positions[y]
-        Stat_preds(is_pred, position_filter,column_list,predlength)
+    # STAT_Fantasy og STAT_Saves bidrar ikke. Simulatoren trenger fortsatt Saves_preds.
+    # Stat_preds(is_pred, "Fantasy", column_list, predlength)
+    # Stat_preds(is_pred, "Saves", column_list, predlength)
+    for position_filter in ("GOALS", "Assist", "GC", "bps", "CBI", "cards"):
+        Stat_preds(is_pred, position_filter, column_list, predlength)
+    Generate_Saves_Models()
     simulation_dir = Path(__file__).resolve().parent
+    # Poengberegningen leser bare lagutfall og spillersnitt. Separat kjøring gir også detaljfilene.
     run_stat_full_simulation(input_dir=simulation_dir, output_dir=simulation_dir,
-                             n_sims=600, seed=20261106)
+                             n_sims=600, seed=20261106, write_details=False)
 
         #pred2=XGB(position_filter,"FWD",column_list,predlength)        
         #Generate_LSTM_preds(position_filter,column_list,predlength)

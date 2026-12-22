@@ -957,16 +957,17 @@ def Generate_Shots_data(Understat_data,shots_path,player_path,team_path):
     shots_df2 = attach_codes_via_match_table(shots_df, match_best)
 
     shots_df2.to_csv("Bronze/Understat_shots.csv", index=False)
-    match_best.to_csv("Bronze/Understat_Player_match_table_best.csv", index=False)
+    # match_best.to_csv("Bronze/Understat_Player_match_table_best.csv", index=False)
     Player_shots (Understat_data)
     Player_assists(Understat_data)
     
-    merged_df, filtered, centers_df, kmeans, scaler = GenerateTeamShots(
-        csv_path="Bronze/Understat_shots.csv",
-        n_clusters=5,
-        rolling_window=20
-    )
-    merged_df.to_csv("Bronze/Understat_Teamshots.csv")
+    # Lagklyngene brukes ikke av modellen. Spillerskudd og målgivende over brukes fortsatt.
+    # merged_df, filtered, centers_df, kmeans, scaler = GenerateTeamShots(
+    #     csv_path="Bronze/Understat_shots.csv",
+    #     n_clusters=5,
+    #     rolling_window=20
+    # )
+    # merged_df.to_csv("Bronze/Understat_Teamshots.csv")
 
 
 

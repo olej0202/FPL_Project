@@ -12,7 +12,8 @@ from GenerateConfig import fixtures_config
 output = workspace / 'diagnostics' / 'frontend-rebuild'
 output.mkdir(parents=True, exist_ok=True)
 files = {
-    'Player_rankings': ('Model_Predictions_visual2.csv', False, 700),
+    # Exercise the compact table with the full squad list and all gameweeks.
+    'Player_rankings': ('Model_Predictions_visual2.csv', False, None),
     'Team_current': ('Team_data_newest3.csv', True, 300),
     'Team_Threat': ('Team_threat.csv', False, 100),
     'Team_Lineups': ('Team_lineups.csv', True, 180),

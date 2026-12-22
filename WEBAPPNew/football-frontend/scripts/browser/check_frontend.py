@@ -112,6 +112,63 @@ with tempfile.TemporaryDirectory(prefix='frontend-rebuild-browser-') as profile:
         def screenshot(name):
             (output / name).write_bytes(base64.b64decode(command('Page.captureScreenshot', {'format': 'png'})['data']))
 
+        def check_projections(width, embedded=False):
+            until("!!document.querySelector('.projection-table tr[role=button]')", 'player projections')
+            if embedded:
+                # The optimizer keeps its previous search across viewport changes.
+                js("document.querySelector('.ai-predictions-embedded header button').click()")
+            settle()
+            layout = js('''(() => {
+                const box = document.querySelector('.projection-table');
+                const table = box.querySelector('table');
+                return {compact:box.classList.contains('is-compact'), available:box.clientWidth,
+                    width:table.offsetWidth, scroll:box.scrollWidth, players:table.ariaRowCount - 1,
+                    rendered:table.querySelectorAll('tr[role=button]').length};
+            })()''')
+            report.setdefault('projections', []).append({'viewport': width, 'embedded': embedded, **layout})
+            assert layout['available'] > 0 and layout['players'] > 100, layout
+            if width <= 768:
+                assert layout['compact'], layout
+            if not layout['compact']:
+                assert layout['rendered'] == layout['players'], layout
+                return
+            assert max(layout['scroll'], layout['width']) <= layout['available'] + 1, layout
+            assert 0 < layout['rendered'] < layout['players'], layout
+            if width <= 390 and js("!!document.querySelector('.projection-weeks')"):
+                week = "document.querySelector('.projection-table th:nth-child(2)')"
+                first_week = js(week + '.textContent')
+                total = "document.querySelector('.projection-table tbody td:last-child').textContent"
+                first_total = js(total)
+                js("document.querySelector('.projection-weeks button:last-child').click()")
+                until(week + '.textContent !== ' + json.dumps(first_week), 'next gameweeks')
+                assert js(total) == first_total
+                js("document.querySelector('.projection-weeks button:first-child').click()")
+                until(week + '.textContent === ' + json.dumps(first_week), 'previous gameweeks')
+                js(week + ".querySelector('button').click()")
+                until(week + ".getAttribute('aria-sort') === 'descending'", 'gameweek sorting')
+                js("document.querySelector('.projection-table th:last-child button').click()")
+                until(total + ' === ' + json.dumps(first_total), 'total sorting')
+                for measure in ('average_minutes', 'Points_prediction'):
+                    js("""(() => {
+                        const el = document.querySelector('select[aria-label="Projection measure"]');
+                        el.value = '%s';
+                        el.dispatchEvent(new Event('change', {bubbles:true}));
+                    })()""" % measure)
+                    settle()
+                    assert (js(total) == first_total) == (measure == 'Points_prediction')
+            if not embedded:
+                js("document.querySelector('.projection-table tbody:last-child').scrollIntoView({block:'center'})")
+                until("!!document.querySelector('.projection-table tbody:last-child tr[role=button]')", 'last player')
+                assert js("document.querySelector('.projection-table thead').getBoundingClientRect().top >= 0")
+                assert js("document.querySelectorAll('.projection-table tr[role=button]').length") < layout['players']
+                js("window.scrollTo(0,0)")
+                settle()
+                if width == 390:
+                    js("document.querySelector('.projection-table tr[role=button]').click()")
+                    until("!!document.querySelector('.fixed .recharts-surface')", 'player chart loaded')
+                    js("Array.from(document.querySelectorAll('.fixed button')).find(el=>el.textContent.trim()==='Close').click()")
+                    settle()
+
         def check_split_layout(width):
             layout = js('''(() => {
                 const team = document.querySelector('.optimizer-test-workspace__team').getBoundingClientRect();
@@ -185,6 +242,8 @@ with tempfile.TemporaryDirectory(prefix='frontend-rebuild-browser-') as profile:
                 assert not report['exceptions'], {'route': path, 'errors': report['exceptions']}
                 if path == '/My_Team':
                     check_split_layout(width)
+                if path == '/AI_Model/Players':
+                    check_projections(width)
                 if path in ('/My_Team', '/AI_Model/Players', '/Price_Changes') and width in (390, 1440):
                     screenshot(f'{path.strip("/").replace("/", "-")}-{width}.png')
             print(f'All {len(routes)} pages rendered at {width}px without overflow or JS exceptions.', flush=True)
@@ -195,7 +254,7 @@ with tempfile.TemporaryDirectory(prefix='frontend-rebuild-browser-') as profile:
             check_split_layout(width)
         report['interactions'].append('Main optimizer fills wide screens and shows one view at a time on small screens')
 
-        for width in (390, 1440):
+        for width in (320, 390, 1440):
             command('Emulation.setDeviceMetricsOverride', {'width': width, 'height': 1000, 'deviceScaleFactor': 1, 'mobile': width < 640})
             navigate('/My_Team')
             js("window.__splitTeamElement = document.querySelector('.optimizer-test-workspace__team'); true")
@@ -207,10 +266,12 @@ with tempfile.TemporaryDirectory(prefix='frontend-rebuild-browser-') as profile:
             tree_name = js("document.querySelector('input[aria-label=\"Tree name\"]').value")
             js("document.querySelectorAll('[role=tablist][aria-label=\"Workspace panel\"] [role=tab]')[1].click()")
             until('!!document.querySelector(".ai-predictions-embedded input[placeholder=\\\"Type player name...\\\"]")', 'embedded predictions loaded')
-            player_name = js("document.querySelector('.ai-predictions-embedded tbody tr[role=button] td:first-child').textContent.trim()")
+            check_projections(width, embedded=True)
+            player_name = js("document.querySelector('.ai-predictions-embedded tbody tr[role=button] td:first-child [title]').title")
             js("(()=>{const el=document.querySelector('.ai-predictions-embedded input[placeholder=\"Type player name...\"]');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el," + json.dumps(player_name) + ");el.dispatchEvent(new Event('input',{bubbles:true}));})()")
             settle()
             assert js('document.querySelector(".ai-predictions-embedded tbody").textContent.includes(' + json.dumps(player_name) + ')')
+            assert js("Number(document.querySelector('.projection-table table').ariaRowCount)") < 101
             assert js('document.querySelector(".optimizer-test-workspace__team") === window.__splitTeamElement')
             screenshot(f'optimizer-test-predictions-{width}.png')
             select_optimizer_view('Pitch')

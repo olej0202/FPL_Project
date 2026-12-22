@@ -50,9 +50,9 @@ def GenerateOptimizeSet(Current_data_path):
     
 
     
-    cols_to_offset=["Goal_pred","Assist_pred","Points_prediction"]
-    for col in cols_to_offset:
-        visual_df[col] = visual_df[col]
+    # cols_to_offset=["Goal_pred","Assist_pred","Points_prediction"]
+    # for col in cols_to_offset:
+        # visual_df[col] = visual_df[col]
     
 
     
@@ -75,20 +75,21 @@ def GenerateOptimizeSet(Current_data_path):
         )
         names.extend(top_players_by_pos["name"].tolist())
         
+    # Prisene er allerede delt på 10 (3,8 til 15,8). 38 til 59 gir ingen treff.
     # Define float values from 4.1 to 6.0 (step 0.1)
-    value_range = np.arange(38, 60, 1).round(1)
-    
-    for u in range(len(value_range)):
-        value=[value_range[u]]
+    # value_range = np.arange(38, 60, 1).round(1)
 
-        top_players_by_value = (
-            player_points[player_points['value'].isin(value)]
-            .sort_values(['value', 'Points_prediction'], ascending=[True, False])
-            .groupby('value')
-            .head(2)
-            .reset_index(drop=True)
-        )
-        names.extend(top_players_by_value["name"].tolist())
+    # for u in range(len(value_range)):
+    #     value=[value_range[u]]
+
+    #     top_players_by_value = (
+    #         player_points[player_points['value'].isin(value)]
+    #         .sort_values(['value', 'Points_prediction'], ascending=[True, False])
+    #         .groupby('value')
+    #         .head(2)
+    #         .reset_index(drop=True)
+    #     )
+    #     names.extend(top_players_by_value["name"].tolist())
     # View result
 
 
@@ -107,10 +108,11 @@ def GenerateOptimizeSet(Current_data_path):
 
     optimized_player_set["selected"] = optimized_player_set["selected"]/100
     optimized_player_set["value"] = optimized_player_set["value"]/10
-    optimized_player_set["minutes_multiplier"] = np.minimum(1, optimized_player_set['average_minutes'] / 75)
+    # Multiplikatoren ble aldri brukt i pivoten. Points_prediction kan dermed være positiv ved 0 minutter.
+    # optimized_player_set["minutes_multiplier"] = np.minimum(1, optimized_player_set['average_minutes'] / 75)
     optimized_player_set["0"] = 0
     
-    optimized_player_set["Points_prediction"] = optimized_player_set["Points_prediction"]
+    # optimized_player_set["Points_prediction"] = optimized_player_set["Points_prediction"]
     optimized_player_set["Risk_share"] = pd.to_numeric(optimized_player_set["Risk_share"], errors="coerce"
     )
     risk_avg = (
@@ -145,4 +147,4 @@ def GenerateOptimizeSet(Current_data_path):
 
 
 if __name__ == "__main__":
-    GenerateOptimizeSet("Raw_Data_25\Fantasy_season_2025_data.csv")
+    GenerateOptimizeSet("Raw_Data_25/Fantasy_season_2025_data.csv")

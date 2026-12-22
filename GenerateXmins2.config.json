@@ -45,6 +45,8 @@
   "min_learning_rate": 1e-05,
   "training_verbose": 0,
   "neural_weight": 0.5,
+  "appearance_weight": 0.5,
+  "appearance_max_change": 8.0,
   "xgb_play_model_path": "best_xgb_play_model.json",
   "xgb_minutes_model_path": "best_xgb_minutes_model.json",
   "xgb_history_length": 8,

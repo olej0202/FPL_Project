@@ -1049,7 +1049,7 @@ def Generate_Understat_dataset(current_players, run_player_pos):
         exclude_pos={"SUB", "GK", "GKP"},
     )
 
-    agg_df.to_csv("Team_AggTest.csv", index=False)
+    # agg_df.to_csv("Team_AggTest.csv", index=False)
 
     # =========================
     # Enrich with team dataset
