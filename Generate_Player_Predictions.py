@@ -545,7 +545,7 @@ def Generate_Saves_Models(
 ):
 
     # ==========================================
-    # 1. FIXED POISSON FORMULA
+    # 1. ORIGINAL POISSON MODEL
     # ==========================================
 
     INTERCEPT = -0.549094
@@ -793,25 +793,25 @@ def Generate_Saves_Models(
 
     pred["saves_prediction"] = np.nan
 
-    linear_score = (
-        INTERCEPT
-        + B_OWN_SAVES
-        * pred.loc[valid, "own_Rolling_Saves"]
+    own = pred.loc[valid, "own_Rolling_Saves"]
+    against = pred.loc[valid, "opponent_Rolling_Saves_Against"]
+    opp_xg = pred.loc[valid, "opponent_XG_avg"]
+    home = pred.loc[valid, "home_away"].eq("H").astype(float)
 
-        + B_OPP_SAVES_AGAINST
-        * pred.loc[
-            valid,
-            "opponent_Rolling_Saves_Against"
-        ]
-
-        + B_OPP_XG
-        * pred.loc[valid, "opponent_XG_avg"]
+    original_mean = np.exp(
+        INTERCEPT + B_OWN_SAVES * own + B_OPP_SAVES_AGAINST * against + B_OPP_XG * opp_xg
     )
-
-    pred.loc[
-        valid,
-        "saves_prediction"
-    ] = np.exp(linear_score)
+    # Poisson fit on 3,147 full-match keeper observations through 2026-12-21.
+    # The home flag refers to the keeper's team.
+    venue_mean = np.exp(
+        -0.04584723719731801
+        + 0.18740751551654597 * own
+        + 0.13895170152623373 * against
+        + 0.16785668156112885 * opp_xg
+        - 0.18598941206369576 * home
+    )
+    # Both the probabilities below and the simulator use this same Poisson mean.
+    pred.loc[valid, "saves_prediction"] = 0.5 * original_mean + 0.5 * venue_mean
 
     # ==========================================
     # 9. POISSON PROBABILITIES
@@ -2884,7 +2884,8 @@ def Generate_point_predictions(GW_list):
                                                   +summary_dataset["Save_pred"]
                                                   -summary_dataset["GC_Penalty"]
                                                   +summary_dataset["GC_pred"]*POINTS_RULES[position]["cs"]*likelihood_of_60
-                                                  +summary_dataset["Bonus_pred"] )
+                                                  +summary_dataset["Bonus_pred"]
+                                                  -summary_dataset["Card_pred"] )
 
             summary_dataset["Risk_share"]=(summary_dataset["STD_Index"])
 

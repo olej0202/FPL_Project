@@ -10,7 +10,8 @@ from scipy.stats import mode
 import xgboost as xgb
 from sklearn.svm import SVR
 import joblib
-from GenerateConfig import normalize_player_name
+from pathlib import Path
+from GenerateConfig import POSITION_EVENT_BONUS, normalize_player_name
 from GenerateConfig import Understat_Team_MAP
 from GenerateTeamRatings import team_transformed3
 
@@ -285,6 +286,7 @@ def process_player_data(player_df, team, team_id2,kmeans):
     df["Opponent_defcon"]=opp_defcon
     df["Rolling_Defcon_For"]=rolling_team_defcon
     df["Team_defcon"]=team_defcon
+    df["_penalty_goals"] = player_df["_penalty_goals"].values
     df["yellow_cards"]=player_df['yellow_cards'].values
     df["red_cards"]=player_df['red_cards'].values
     for stint_col in ["Rolling_Team_Rows", "Rolling_Team_Minutes"]:
@@ -2406,6 +2408,52 @@ def Understat_teams():
     New_merged.to_csv("Team_data_newest2.csv")
 
 
+def historical_penalties(history, root=Path(".")):
+    """Match scored penalties by season, player and match date, never by row order."""
+    result = pd.Series(0.0, index=history.index)
+    for season, rows in history.loc[history.goals_scored.gt(0)].groupby("season"):
+        year = int(season) - 1
+        directory = Path(root) / f"Raw_Data_{year}"
+        path = directory / "Understat_data_with_element.csv"
+        if not path.is_file():
+            continue
+        stats = pd.read_csv(path, usecols=["season", "element", "date", "goals", "npg"])
+        stats = stats.loc[stats.season.eq(2000 + year)].copy()
+        # Recent Understat exports use the stable FPL code instead of the season ID.
+        if year >= 25:
+            players = pd.read_csv(directory / "current_players.csv", usecols=["code", "id"])
+            stats["element"] = stats.element.map(players.set_index("code").id)
+        stats["day"] = stats.date.str[:10]
+        stats["penalties"] = (stats.goals - stats.npg).clip(lower=0)
+        # Repeated exports of the same match must not multiply the count.
+        counts = stats.groupby(["element", "day"]).penalties.max()
+        keys = pd.MultiIndex.from_arrays([rows.element, rows.kickoff_time.astype(str).str[:10]])
+        matched = counts.reindex(keys).fillna(0).to_numpy()
+        result.loc[rows.index] = np.minimum(matched, rows.goals_scored.to_numpy())
+    return result
+
+
+def calculate_ground_bps(player, penalties):
+    """Remove the BPS of events that the statistical simulator adds back."""
+    position = player["position"].replace({"GK": "GKP"})
+    rates = pd.DataFrame.from_dict(POSITION_EVENT_BONUS, orient="index")
+    minutes = player["minutes"]
+    events = (
+        (player.goals_scored - penalties) * position.map(rates.goal)
+        + 12 * penalties
+        + player.assists * position.map(rates.assist)
+        + player.clean_sheets * position.map(rates.cs)
+        + 2.3 * player.saves * position.eq("GKP")
+        - 4 * player.goals_conceded * position.isin(["GKP", "DEF"])
+        - 3 * (player.yellow_cards + player.red_cards)
+        + 3 * minutes.gt(0) + 3 * minutes.ge(60)
+    )
+    # Keep the existing pre-2026/27 adjustment separate from simulated events.
+    legacy = pd.to_datetime(player.kickoff_time, format="ISO8601", utc=True).lt(pd.Timestamp("2026-07-30", tz="UTC"))
+    adjustment = player.defcon.fillna(0).where(legacy, 0) * 0.17
+    return (player.bps - events - adjustment).clip(lower=-2)
+
+
 def main_Transform():
     kmeans=make_Kmeans()
     Generate_team_data()
@@ -2444,6 +2492,7 @@ def main_Transform():
     unique_players = df_all[["name"]].drop_duplicates()
     
     df_all.to_csv("Fantasy_Merged.csv")
+    df_all["_penalty_goals"] = historical_penalties(df_all)
 
     for index, row in unique_players.iterrows():
         data = []
@@ -2801,65 +2850,9 @@ def main_Transform():
                
             
             
-            player_df["Adjusted_BPS"] = np.where(
-                    player_df["was_home"] == 1,  # Condition: if was_home is 1
-                    player_df["bps"].clip(upper=50) / player_df["XGCA"],  # True: expected_goals / XGCA
-                    player_df["bps"].clip(upper=50) / player_df["XGCH"]  # False: expected_goals / XGCh
-                    )
-            
-            FACTS = {
-                "GKP": (12, 9, 12),
-                "DEF": (12,  9.0, 12),
-                "MID": (18,  9.0, 0.0),
-                "FWD": (24,  9.0, 0.0),
-            }
-            
-
-            DEFAULT = (0.0, 0.0, 0.0)
-
-            # Optional: normalize position labels to match keys
-            # player_df["position"] = player_df["position"].str.upper().str[:3]  # example
-
-            f1_map = {k: v[0] for k, v in FACTS.items()}
-            f2_map = {k: v[1] for k, v in FACTS.items()}
-            f3_map = {k: v[2] for k, v in FACTS.items()}
-
-            f1 = player_df["position"].map(f1_map).fillna(DEFAULT[0]).to_numpy()
-            f2 = player_df["position"].map(f2_map).fillna(DEFAULT[1]).to_numpy()
-            f3 = player_df["position"].map(f3_map).fillna(DEFAULT[2]).to_numpy()
-
-            cs_flag = (
-                (player_df["goals_conceded"] < 1) &
-                (player_df["minutes"] > 60)
-            ).to_numpy().astype(int)
-
-            player_df["Adjusted_BPS"] = (
-                player_df["bps"].to_numpy()
-                - f1 * player_df["goals_scored"].to_numpy()
-                - f2 * player_df["assists"].to_numpy()
-                - f3 * cs_flag
+            player_df["Adjusted_BPS"] = calculate_ground_bps(
+                player_df, player_df.pop("_penalty_goals")
             )
-            mask = (
-                    (pd.to_datetime(player_df["kickoff_time"]) < "2026-07-30") &
-                    (player_df["defcon"].notna())
-            )
-
-            player_df.loc[mask, "Adjusted_BPS"] -= (
-                    player_df.loc[mask, "defcon"] * 0.17
-            )
-            
-            
-            player_df.loc[
-                (player_df["minutes"] > 1),
-                "Adjusted_BPS"
-            ] -= 3
-
-            player_df.loc[
-                player_df["minutes"] > 60,
-                "Adjusted_BPS"
-            ] -= 6
-            
-            player_df["Adjusted_BPS"] = player_df["Adjusted_BPS"].clip(lower=-2)
 
             player_df["Rolling_adjusted_BPS"]=(player_df['Adjusted_BPS'].clip(upper=18).rolling(window=15, min_periods=1).sum()/player_df["minutes"].clip(lower=15).rolling(window=15, min_periods=1).sum()) * 90    
             player_df["rolling_bps_historic"] = player_df['Adjusted_BPS'].clip(upper=18).rolling(window=30, min_periods=1).mean()

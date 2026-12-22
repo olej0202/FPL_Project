@@ -250,6 +250,7 @@ export function computePointBreakdown(row) {
     cs = gcPred * rules.cs * likelihoodOf60;
     card = -cardPred;
   } else if (position === "GKP") {
+    card = -cardPred;
     cs =
       savePred +
       computeGoalsConcededCurve(gcPred) +
