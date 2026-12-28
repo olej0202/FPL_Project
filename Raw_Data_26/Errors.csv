@@ -1,1 +1,692 @@
-""
+,0
+0,David_Raya Martín
+1,Kepa_Arrizabalaga Revuelta
+2,Illan_Meslier
+3,Gabriel_dos Santos Magalhães
+4,Jurriën_Timber
+5,William_Saliba
+6,Myles_Lewis-Skelly
+7,Riccardo_Calafiori
+8,Piero_Hincapié
+9,Benjamin_White
+10,Cristhian_Mosquera
+11,Bukayo_Saka
+12,Declan_Rice
+13,Eberechi_Eze
+14,Martin_Ødegaard
+15,Noni_Madueke
+16,Mikel_Merino Zazón
+17,Gabriel_Martinelli Silva
+18,Martín_Zubimendi Ibáñez
+19,Max_Dowman
+20,Ethan_Nwaneri
+21,Fábio_Ferreira Vieira
+22,Reiss_Nelson
+23,Viktor_Gyökeres
+24,Kai_Havertz
+25,Gabriel_Fernando de Jesus
+26,Ezri_Konsa Ngoyo
+27,Bruno_Guimarães Rodriguez Moura
+28,Christos_Tzolis
+29,Marco_Bizot
+30,Lucas_Digne
+31,Matty_Cash
+32,Tyrone_Mings
+33,Pau_Torres
+34,Lamare_Bogarde
+35,Ian_Maatsen
+36,Victor_Lindelöf
+37,Andrés_García
+38,Kosta_Nedeljkovic
+39,Emiliano_Buendía Stati
+40,Leon_Bailey
+41,John_McGinn
+42,Ross_Barkley
+43,Boubacar_Kamara
+44,Amadou_Onana
+45,Samuel_Iling-Junior
+46,Bradley_Burrowes
+47,George_Hemmings
+48,Alysson Edward Franco_da Rocha dos Santos
+49,Johan_Manzambi
+50,Joao_Gomes
+51,Ollie_Watkins
+52,Tammy_Abraham
+53,Alejandro_Garnacho Ferreyra
+54,Nicolas_Jackson
+55,Brian_Madjo
+56,Matteo_Ruggeri
+57,Zion_Suzuki
+58,Triston_Rowe
+59,Luka_Lynch
+60,Aaron_Wan-Bissaka
+61,Leon_Goretzka
+62,Taylor_Harwood-Bellis
+63,Ibrahim_Mbaye
+64,James_Wright
+65,Modou Kéba_Cissé
+66,Đorđe_Petrović
+67,Fraser_Forster
+68,Will_Dennis
+69,James_Hill
+70,Adrien_Truffert
+71,Bafodé_Diakité
+72,Veljko_Milosavljevic
+73,Adam_Smith
+74,Julián_Araujo Zúñiga
+75,Julio_Soler Barreto
+76,Rayan Vitor_Simplício Rocha
+77,Marcus_Tavernier
+78,Alex_Scott
+79,Justin_Kluivert
+80,Lewis_Cook
+81,Ben_Gannon-Doak
+82,Tyler_Adams
+83,David_Brooks
+84,Ryan_Christie
+85,Alex_Tóth
+86,Amine_Adli
+87,Junior_Kroupi
+88,Francisco Evanilson_de Lima Barbosa
+89,Enes_Ünal
+90,Álvaro_Rodríguez
+91,António João_Pereira de Albuquerque Tavares da Silva
+92,Juanlu_Sánchez
+93,Daniel_Jebbison
+94,Michele_Di Gregorio
+95,Caoimhín_Kelleher
+96,Hákon Rafn_Valdimarsson
+97,Nathan_Collins
+98,Sepp_van den Berg
+99,Keane_Lewis-Potter
+100,Kristoffer_Ajer
+101,Michael_Kayode
+102,Rico_Henry
+103,Aaron_Hickey
+104,Kim_Ji-soo
+105,Jannik_Schuster
+106,Kevin_Schade
+107,Dango_Ouattara
+108,Mikkel_Damsgaard
+109,Mathias_Jensen
+110,Vitaly_Janelt
+111,Antoni_Milambo
+112,Fábio_Freitas Gouveia Carvalho
+113,Yehor_Yarmoliuk
+114,Josh_Dasilva
+115,Jaidon_Anthony
+116,Igor Thiago_Nascimento Rodrigues
+117,Kaye_Furo
+118,Callum_Wilson
+119,Mamadou_Sangaré
+120,El Hadji Malick_Diouf
+121,Gustavo_Nunes Fernandes Gomes
+122,Benjamin_Fredrick
+123,Ellery_Balcombe
+124,Bart_Verbruggen
+125,Jason_Steele
+126,Ferdi_Kadıoğlu
+127,Olivier_Boscagli
+128,Maxim_De Cuyper
+129,Lewis_Dunk
+130,Diego_Coppola
+131,Igor Julio_dos Santos de Paulo
+132,João Pedro_Loureiro da Costa
+133,Michael_Svoboda
+134,Mitoma_Kaoru
+135,Yankuba_Minteh
+136,Jack_Hinshelwood
+137,Pascal_Groß
+138,Georginio_Rutter
+139,Matt_O'Riley
+140,Diego_Gómez Amarilla
+141,Facundo_Buonanotte
+142,Yasin_Ayari
+143,Mats_Wieffer
+144,Harry_Howell
+145,Tom_Watson
+146,Nehemiah_Oriola
+147,Zadok_Yohanna
+148,Stefanos_Tzimas
+149,Charalampos_Kostoulas
+150,Evan_Ferguson
+151,Pascal_Struijk
+152,Luka_Vušković
+153,Promise_David
+154,Ibrahim_Osman
+155,Malick_Yalcouyé
+156,Jaouen_Hadjam
+157,Amario_Cozier-Duberry
+158,José María_Andrés Baixauli
+159,Femi_Azeez
+160,Younes_Ibrahim
+161,Emiliano_Martínez Romero
+162,Morgan_Rogers
+163,Jordan_Henderson
+164,Danny_Welbeck
+165,Robert_Lynch Sánchez
+166,Filip_Jörgensen
+167,Reece_James
+168,Trevoh_Chalobah
+169,Malo_Gusto
+170,Wesley_Fofana
+171,Benoît_Badiashile Mukinayi
+172,Jorrel_Hato
+173,Levi_Samuels Colwill
+174,Mamadou_Sarr
+175,Josh_Acheampong
+176,Marco_Palestra
+177,Cole_Palmer
+178,Pedro_Lomba Neto
+179,Estêvão_Almeida de Oliveira Gonçalves
+180,Jamie_Bynoe-Gittens
+181,Moisés_Caicedo Corozo
+182,Roméo_Lavia
+183,Dário_Luís Essugo
+184,Geovany_Quenda
+185,João Pedro_Junqueira de Jesus
+186,Marc_Guiu Paz
+187,Shumaira_Mheuka
+188,Emmanuel_Emegha
+189,Maxence_Lacroix
+190,Mike_Penders
+191,Aaron_Anselmino
+192,Valentín_Barco
+193,Pep_Chavarría
+194,Mahdi_Nicoll-Jazuli
+195,Teddy_Sharman-Lowe
+196,Olutayo_Subuloye
+197,Reggie_Watson
+198,Ethan_Pinnock
+199,Frank_Onyeka
+200,Carl_Rushworth
+201,Oliver_Dovin
+202,Ben_Wilson
+203,Bobby_Thomas
+204,Liam_Kitching
+205,Milan_van Ewijk
+206,Jay_Dasilva
+207,Kaine_Kesler-Hayden
+208,Jake_Bidwell
+209,Joel_Latibeaudiere
+210,Luke_Woolfenden
+211,Miguel_Brau
+212,Aurèle_Amenda
+213,Jack_Rudoni
+214,Matt_Grimes
+215,Tatsuhiro_Sakamoto
+216,Ephron_Mason-Clark
+217,Josh_Eccles
+218,Victor_Torp
+219,George_Shepherd
+220,Loum_Tchaouna
+221,Raphael_Borges Rodrigues
+222,Kaine_Andrews
+223,Haji_Wright
+224,Brandon_Thomas-Asante
+225,Ellis_Simms
+226,Jahnoah_Markelo
+227,Norman_Bassette
+228,Taiwo_Awoniyi
+229,Caleb_Yirenkyi
+230,Gustavo_Hamer
+231,Sidiki_Cherif
+232,Dan_Bentley
+233,Yann_Gboho
+234,Stephen_Mfuni
+235,Evann_Guessand
+236,Axel_Disasi
+237,Dean_Henderson
+238,Walter_Benítez
+239,Chris_Richards
+240,Jaydee_Canvot
+241,Tyrick_Mitchell
+242,Borna_Sosa
+243,Chadi_Riad Dnanou
+244,Oscar_Mingueza
+245,Ismaïla_Sarr
+246,Adam_Wharton
+247,Yéremy_Pino Santos
+248,Will_Hughes
+249,Jefferson_Lerma Solís
+250,Daichi_Kamada
+251,Justin_Devenny
+252,Romain_Esse
+253,Matheus_França de Oliveira
+254,Cheick_Doucouré
+255,Jesurun_Rak-Sakyi
+256,Rio_Cardines
+257,Joél_Drakes-Thomas
+258,Jørgen_Strand Larsen
+259,Jean-Philippe_Mateta
+260,Eddie_Nketiah
+261,Christantus_Uche
+262,Dwight_McNeil
+263,Remi_Matthews
+264,Takehiro_Tomiyasu
+265,Anan_Khalaili
+266,Zavier_Gozo
+267,Honest_Ahanor
+268,Ben_Chilwell
+269,Quinten_Timber
+270,Darío_Osorio
+271,Lucca_Benetton
+272,Dean_Benamar
+273,Christian_Nørgaard
+274,Brennan_Johnson
+275,Jordan_Pickford
+276,Mark_Travers
+277,Tom_King
+278,James_Tarkowski
+279,Jarrad_Branthwaite
+280,Michael_Keane
+281,Jake_O'Brien
+282,Vitalii_Mykolenko
+283,Nathan_Patterson
+284,Adam_Aznou
+285,Kiernan_Dewsbury-Hall
+286,Jack_Grealish
+287,James_Garner
+288,Tyrique_George
+289,Carlos_Alcaraz Durán
+290,Harrison_Armstrong
+291,Tyler_Dibling
+292,Merlin_Röhl
+293,Hayden_Hackney
+294,Norberto Bercique_Gomes Betuncal
+295,Thierno_Barry
+296,Ainsley_Maitland-Niles
+297,Braiden_Graham
+298,George_Pickford
+299,Bernd_Leno
+300,Benjamin_Lecomte
+301,Alfie_McNally
+302,Joachim_Andersen
+303,Antonee_Robinson
+304,Jorge_Cuenca Barreno
+305,Kenny_Tete
+306,Calvin_Bassey
+307,Timothy_Castagne
+308,Alex_Iwobi
+309,Emile_Smith Rowe
+310,Kevin_Santos Lopes de Macedo
+311,Oscar_Bobb
+312,Sander_Berge
+313,Tom_Cairney
+314,Josh_King
+315,Ryan_Sessegnon
+316,Harrison_Reed
+317,Rodrigo_Muniz Carvalho
+318,Jonah_Kusi-Asare
+319,Gonzalo_García
+320,César_Palacios
+321,Shea_Charles
+322,Luc_De Fougerolles
+323,Macauley_Zepa
+324,Hugo_Larsson
+325,Manuel Ángel_Morán Ibáñez
+326,David_Affengruber
+327,Dino_Kaiser
+328,Dan_Casey
+329,Tim_Iroegbunam
+330,Dillon_Phillips
+331,Jack_Butland
+332,Harvey_Cartwright
+333,Thimothée_Lo-Tutala
+334,John_Egan
+335,Charlie_Hughes
+336,Semi_Ajayi
+337,Lewie_Coyle
+338,Cody_Drameh
+339,Ryan_Giles
+340,Matty_Jacob
+341,Cathal_McCarthy
+342,Paddy_McNair
+343,Mohamed_Belloumi
+344,Liam_Millar
+345,Kieran_Dowell
+346,Matt_Crooks
+347,Regan_Slater
+348,Eliot_Matazo
+349,Abdülkadir_Ömür
+350,Abu_Kamara
+351,Óscar_Zambrano
+352,Oli_McBurnie
+353,David_Akintola
+354,Darko_Gyabi
+355,Enis_Destan
+356,Mason_Burstow
+357,Joe_Gelhardt
+358,Matt_Targett
+359,Hidemasa_Morita
+360,Konstantinos_Tzolakis
+361,Jens_Hjertø-Dahl
+362,Elliot_Stroud
+363,Lucas_Herrington
+364,Nobel_Mendy
+365,Lucas_Gourna-Douath
+366,Mohamed-Ali_Cho
+367,Ilyas_Ansah
+368,Robinio_Vaz
+369,Brooke_Norton-Cuffy
+370,Sorba_Thomas
+371,Christos_Mouzakitis
+372,Issa_Diop
+373,Saša_Lukić
+374,Christian_Walton
+375,Alex_Palmer
+376,David_Button
+377,Cédric_Kipré
+378,Dara_O'Shea
+379,Leif_Davis
+380,Jacob_Greaves
+381,Ben_Johnson
+382,Darnell_Furlong
+383,Marcelino_Núñez
+384,Azor_Matusiwa
+385,Wes_Burns
+386,Jack_Taylor
+387,Jack_Clarke
+388,Chiedozie_Ogbene
+389,Abdul_Fatawu
+390,Emersonn_Correia da Silva
+391,George_Hirst
+392,Jaden_Philogene
+393,Sam_Szmodics
+394,Chuba_Akpom
+395,Sindre_Walle Egeli
+396,Ali_Al-Hamadi
+397,Kasey_McAteer
+398,Anis_Mehmeti
+399,Kayne_van Oevelen
+400,Daizen_Maeda
+401,Kjell_Scherpen
+402,Florentino Ibrain_Morris Luís
+403,Julio_Enciso
+404,Abdoul_Ouattara
+405,Cameron_Humphreys
+406,Exequiel_Palacios
+407,Zian_Flemming
+408,Harry_Wilson
+409,Lucas Estella_Perri
+410,Jaka_Bijol
+411,Joe_Rodon
+412,Jayden_Bogle
+413,Gabriel_Gudmundsson
+414,James_Justin
+415,Sebastiaan_Bornauw
+416,Tarik_Muharemović
+417,Anton_Stach
+418,Noah_Okafor
+419,Brenden_Aaronson
+420,Ethan_Ampadu
+421,Sean_Longstaff
+422,Wilfried_Gnonto
+423,Jack_Harrison
+424,Daniel_James
+425,Ilia_Gruev
+426,Tanaka_Ao
+427,Dominic_Calvert-Lewin
+428,Lukas_Nmecha
+429,Joël_Piroe
+430,Mateo_Joseph Fernández-Regatillo
+431,James_Trafford
+432,Nico_Elvedi
+433,Jayden_Lienou
+434,Alfie_Cresswell
+435,Alex_Cairns
+436,Michael_Zetterer
+437,Melvin_Bard
+438,Jean-Mattéo_Bahoya
+439,Callum_Mills
+440,Alisson_Becker
+441,Giorgi_Mamardashvili
+442,Freddie_Woodman
+443,Armin_Pecsi
+444,Vitezslav_Jaros
+445,Harvey_Davies
+446,Virgil_van Dijk
+447,Jeremie_Frimpong
+448,Milos_Kerkez
+449,Joe_Gomez
+450,Conor_Bradley
+451,Wellity_Lucky
+452,Jeremy_Jacquet
+453,Giovanni_Leoni
+454,Kostas_Tsimikas
+455,Calvin_Ramsay
+456,Florian_Wirtz
+457,Cody_Gakpo
+458,Dominik_Szoboszlai
+459,Rio_Ngumoha
+460,Federico_Chiesa
+461,Ryan_Gravenberch
+462,Alexis_Mac Allister
+463,Curtis_Jones
+464,Endo_Wataru
+465,Trey_Nyoni
+466,Stefan_Bajčetić Maquieira
+467,Victor_Munoz
+468,James_McConnell
+469,Alexander_Isak
+470,Hugo_Ekitiké
+471,Lewis_Koumas
+472,Jayden_Danns
+473,Harvey_Elliott
+474,Ronald_Araujo
+475,Bradley_Barcola
+476,Luke_Chambers
+477,Talla_Ndiaye
+478,Will_Wright
+479,Enzo_Fernández
+480,Iliman_Ndiaye
+481,Gianluigi_Donnarumma
+482,Marcus_Bettinelli
+483,Nico_O'Reilly
+484,Marc_Guéhi
+485,Matheus_Nunes
+486,Rúben_dos Santos Gato Alves Dias
+487,Joško_Gvardiol
+488,Rayan_Aït-Nouri
+489,Abdukodir_Khusanov
+490,Max_Alleyne
+491,Rico_Lewis
+492,Vitor_de Oliveira Nunes dos Reis
+493,Antoine_Semenyo
+494,Phil_Foden
+495,Rayan_Cherki
+496,Jérémy_Doku
+497,Rodrigo 'Rodri'_Hernandez Cascante
+498,Tijjani_Reijnders
+499,Mateo_Kovačić
+500,Claudio_Echeverri
+501,Kalvin_Phillips
+502,Divine_Mukasa
+503,Jeremy_Monga
+504,Erling_Haaland
+505,Elliot_Anderson
+506,Gerónimo_Rulli
+507,Ayyoub_Bouaddi
+508,Ryan_McAidoo
+509,Kaden_Braithwaite
+510,Allan_Andrade Elias
+511,Floyd_Samba
+512,Youri_Tielemans
+513,Carlos_Baleba
+514,Andrey_Nascimento dos Santos
+515,Karl_Darlow
+516,Senne_Lammens
+517,Altay_Bayındır
+518,Tom_Heaton
+519,Patrick_Dorgu
+520,Matthijs_de Ligt
+521,Diogo_Dalot Teixeira
+522,Harry_Maguire
+523,Lisandro_Martínez
+524,Leny_Yoro
+525,Ayden_Heaven
+526,Noussair_Mazraoui
+527,Luke_Shaw
+528,Harry_Amass
+529,Tyler_Fredricson
+530,Bruno_Borges Fernandes
+531,Bryan_Mbeumo
+532,Matheus_Santos Carneiro da Cunha
+533,Marcus_Rashford
+534,Mason_Mount
+535,Amad_Diallo
+536,Kobbie_Mainoo
+537,Manuel_Ugarte Ribeiro
+538,Jack_Fletcher
+539,Shea_Lacey
+540,Toby_Collyer
+541,Bendito_Mantato
+542,Tyler_Fletcher
+543,Benjamin_Sesko
+544,Joshua_Zirkzee
+545,Chido_Obi
+546,Daniel_Armer
+547,Reece_Munro
+548,Nico_González Iglesias
+549,Nick_Pope
+550,Mark_Gillespie
+551,Ewen_Jaouen
+552,Malick_Thiaw
+553,Fabian_Schär
+554,Sven_Botman
+555,Dan_Burn
+556,Lewis_Hall
+557,Tino_Livramento
+558,Alex_Murphy
+559,Harvey_Barnes
+560,Anthony_Elanga
+561,Jacob_Ramsey
+562,Jacob_Murphy
+563,Joelinton Cássio_Apolinário de Lira
+564,Lewis_Miley
+565,Joe_Willock
+566,Bazoumana_Touré
+567,Sean_Steur
+568,Nick_Woltemade
+569,Yoane_Wissa
+570,William_Osula
+571,Sean_Neave
+572,Aladji_Bamba
+573,Lukás_Hornícek
+574,Amar_Dedic
+575,Leo_Shahar
+576,Matias_Fernandez-Pardo
+577,Mason_Miley
+578,Miodrag_Pivas
+579,Vakhtang_Salia
+580,Michael_Mills
+581,Kyran_Thompson
+582,Afner_Bernardinho Cá
+583,Liam_Delap
+584,Daniel_Muñoz Mejía
+585,Matz_Sels
+586,John Victor_Maciel Furtado
+587,Neco_Williams
+588,Felipe_Rodrigues da Silva
+589,Nikola_Milenković
+590,Murillo_Costa dos Santos
+591,Ola_Aina
+592,Jair_Paula da Cunha Filho
+593,Nicolò_Savona
+594,Omar_Richards
+595,Zach_Abbott
+596,Luca_Netz
+597,Tyler_Bindon
+598,Morgan_Gibbs-White
+599,Callum_Hudson-Odoi
+600,Dan_Ndoye
+601,Omari_Hutchinson
+602,Dilane_Bakwa
+603,James_McAtee
+604,Nicolás_Domínguez
+605,Ibrahim_Sangaré
+606,Ryan_Yates
+607,Chris_Wood
+608,Igor Jesus_Maciel da Cruz
+609,Arnaud_Kalimuendo
+610,Xaver_Schlager
+611,Ousmane_Diomande
+612,Steven_Benda
+613,Grady_McDonnell
+614,Jan Paul_van Hecke
+615,Tosin_Adarabioyo
+616,Omar_Marmoush
+617,Sávio_Moreira de Oliveira
+618,Sandro_Tonali
+619,Guglielmo_Vicario
+620,Brandon_Austin
+621,Antonín_Kinský
+622,Martin_Dubravka
+623,Marcos_Senesi Barón
+624,Pedro_Porro Sauceda
+625,Cristian_Romero
+626,Andrew_Robertson
+627,Micky_van de Ven
+628,Djed_Spence
+629,Destiny_Udogie
+630,Ashley_Phillips
+631,Ben_Davies
+632,Jun'ai_Byfield
+633,James_Rowswell
+634,João Victor_de Souza Menezes
+635,Mohammed_Kudus
+636,Xavi_Simons
+637,Mathys_Tel
+638,James_Maddison
+639,Rodrigo_Bentancur
+640,Wilson_Odobert
+641,Pape Matar_Sarr
+642,Conor_Gallagher
+643,Lucas_Bergvall
+644,Dejan_Kulusevski
+645,Archie_Gray
+646,Mikey_Moore
+647,Callum_Olusesi
+648,Mateus_Fernandes
+649,Dominic_Solanke-Mitchell
+650,Richarlison_de Andrade
+651,Dane_Scarlett
+652,Mykhailo_Mudryk
+653,Luca_Williams-Barnett
+654,Luca_Gunter
+655,Jacob_Knightbridge
+656,Kevin_Danso
+657,Robin_Roefs
+658,Anthony_Patterson
+659,Melker_Ellborg
+660,Daniel_Ballard
+661,Nordi_Mukiele
+662,Trai_Hume
+663,Omar_Alderete
+664,Reinildo_Mandava
+665,Jenson_Seelt
+666,Leo Fuhr_Hjelde
+667,Luke_O'Nien
+668,Arthur_Masuaku
+669,Thomas_Meunier
+670,Enzo_Le Fée
+671,Habib_Diarra
+672,Granit_Xhaka
+673,Noah_Sadiki
+674,Simon_Adingra
+675,Romaine_Mundle
+676,Chris_Rigg
+677,Chemsdine_Talbi
+678,Djiamgone Jocelin Ta_Bi
+679,Nilson_Angulo
+680,Brian_Brobbey
+681,Wilson_Isidor
+682,Dayann_Méthalie
+683,Jules_Ahoka
+684,Malick_Fofana
+685,Juan_Angulo
+686,Tymur_Tutierov
+687,Alan_Browne
+688,Tom_Proctor
+689,Jenson_Jones
+690,Jack_Whittaker
