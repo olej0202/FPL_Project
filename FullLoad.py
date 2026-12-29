@@ -1,165 +1,148 @@
-﻿import pandas as pd
-import os
-import requests
-import json
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
 import pandas as pd
-import numpy as np
+import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
 from GenerateConfig import normalize_player_name
 
+
+API = "https://fantasy.premierleague.com/api/"
+MATCH_KEY = ["element", "fixture"]
+
+
+def _get_json(session, endpoint):
+    response = session.get(API + endpoint + "/", timeout=(10, 30))
+    response.raise_for_status()
+    return response.json()
+
+
+def _replace_csv(frame, target):
+    """Publish a complete file on the same volume, even if the download took minutes."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=target.parent, prefix=target.stem, suffix=".tmp",
+                            delete=False) as temp:
+        path = Path(temp.name)
+    try:
+        frame.to_csv(path)
+        path.replace(target)
+    finally:
+        path.unlink(missing_ok=True)
+
+
+def _season_history(session, bootstrap, schedule):
+    players = pd.DataFrame(bootstrap["elements"]).set_index("id", verify_integrity=True)
+    teams = pd.DataFrame(bootstrap["teams"]).set_index("id", verify_integrity=True)
+    positions = {p["id"]: p["singular_name_short"] for p in bootstrap["element_types"]}
+    games = schedule.set_index("id", verify_integrity=True)
+    rows = []
+    for number, player_id in enumerate(players.index, start=1):
+        history = _get_json(session, f"element-summary/{player_id}")["history"]
+        if not isinstance(history, list) or any(row["element"] != player_id for row in history):
+            raise ValueError(f"Invalid history for player {player_id}")
+        if not history and players.at[player_id, "minutes"] > 0:
+            raise ValueError(f"Missing history for player {player_id} with minutes")
+        rows.extend(history)
+        if number % 50 == 0 or number == len(players):
+            print(f"FPL history: {number}/{len(players)} players", flush=True)
+
+    if not rows:
+        raise ValueError("Empty FPL season history, keeping the existing file")
+    data = pd.DataFrame(rows)
+    if data[MATCH_KEY].isna().any().any() or data.duplicated(MATCH_KEY).any():
+        raise ValueError("Duplicate player/fixture in FPL history")
+    missing = games.index[games.finished].difference(data.fixture)
+    if len(missing):
+        raise ValueError(f"Missing completed fixtures: {missing.tolist()}")
+
+    # Keep the CSV schema used by GenerateDataset5. The bootstrap team is the
+    # current club, which may be wrong for matches before a transfer.
+    own = data.fixture.map(games.team_h).where(data.was_home, data.fixture.map(games.team_a))
+    data["id_x"] = data.element
+    data["second_name"] = data.element.map(players.second_name)
+    data["team"] = own.map(teams.name)
+    data["first_name"] = data.element.map(players.first_name)
+    data["code_x"] = data.element.map(players.code)
+    data["news"] = data.element.map(players.news)
+    data["element_type"] = data.element.map(players.element_type)
+    data["team_code"] = own.map(teams.code)
+    data["Full_Name"] = data.first_name + "_" + data.second_name
+    data["opponent_code"] = data.opponent_team.map(teams.code)
+    data["opponent_name"] = data.opponent_team.map(teams.name)
+    data["team_code2"] = data.team_code
+    data["team_name"] = data.team
+    data["position"] = data.element_type.map(positions)
+    data["team_id"] = own
+    required = ["team_code", "opponent_code", "position", "round", "minutes",
+                "influence", "creativity", "threat", "ict_index"]
+    if data[required].isna().any().any():
+        raise ValueError("Incomplete FPL history or unknown fixture, team or position")
+    return data.sort_values(["round", "fixture", "element"], ignore_index=True)
+
+
+def _download_season(season):
+    with requests.Session() as session:
+        retry = Retry(total=3, backoff_factor=1, status_forcelist=(429, 500, 502, 503, 504))
+        session.mount("https://", HTTPAdapter(max_retries=retry))
+        bootstrap = _get_json(session, "bootstrap-static")
+        schedule = pd.DataFrame(_get_json(session, "fixtures"))
+        first = pd.to_datetime(schedule.kickoff_time, utc=True).min()
+        if first.year != int(f"20{season}"):
+            raise ValueError(f"FPL season starts in {first.year}, expected 20{season}")
+        data = _season_history(session, bootstrap, schedule)
+
+    threat = pd.to_numeric(data.threat).groupby(data["round"]).sum()
+    if threat.eq(0).any():
+        print("FPL rounds with zero Threat:", threat.index[threat.eq(0)].tolist())
+    return data, schedule
+
+
+def _merge_history(previous, fresh):
+    """Replace every returned player/fixture and keep rows absent from this response."""
+    # Fixture IDs distinguish double gameweeks and also survive GW rescheduling.
+    old = previous.set_index(MATCH_KEY, verify_integrity=True)
+    new = fresh.set_index(MATCH_KEY, verify_integrity=True)
+    missing = old.loc[~old.index.isin(new.index)]
+    added = (~new.index.isin(old.index)).sum()
+    if not missing.empty:
+        new = pd.concat([new, missing])
+    result = new.reset_index().sort_values(["round", "fixture", "element"], ignore_index=True)
+    print(f"FPL history: {added} added, {len(fresh) - added} refreshed, {len(missing)} retained")
+    return result, missing.reset_index()
+
+
+def _history_path(season):
+    return Path(f"Raw_Data_{season}/Fantasy_season_20{season}_data.csv")
+
+
+def _save_fixtures(season, schedule):
+    schedule["event"] = schedule["event"].fillna(38).astype(int)
+    _replace_csv(schedule, Path(f"Raw_Data_{season}/Fantasy_season_20{season}_Fixtures.csv"))
+
+
 def fixtures(season):
-    url = "https://fantasy.premierleague.com/api/fixtures/"
-    response = requests.get(url)
-    json_data = response.json()
-    df=pd.DataFrame(json_data)
-    df["event"] = df["event"].fillna(38).astype(int)
-    df.to_csv(f"Raw_Data_{season}/Fantasy_season_20{season}_Fixtures.csv")
+    with requests.Session() as session:
+        _save_fixtures(season, pd.DataFrame(_get_json(session, "fixtures")))
+
 
 def Fulload(season):
-    url = 'https://fantasy.premierleague.com/api/bootstrap-static/'
-    response = requests.get(url)
-    json_data = response.json()
-    elements_df = pd.DataFrame(json_data['elements'])
-    print(elements_df.columns)
-    data_points=elements_df[["id", "second_name", "team","first_name","code","news","element_type","team_code","web_name"]]
-    ids=data_points["id"].unique()
-    full_df=pd.DataFrame()
-    for i in range(len(ids)):
-        player_id=ids[i]
-        id_df=data_points[data_points["id"]==player_id]
-        base_url = "https://fantasy.premierleague.com/api/element-summary/"
-        full_url = base_url + str(player_id) + "/"
-        response = requests.get(full_url)
-        data = json.loads(response.text)
-        df=pd.DataFrame(data['history'])
-        replicated_id_df = pd.DataFrame(
-            np.repeat(id_df.to_numpy(), len(df), axis=0),
-            columns=id_df.columns,
-            index=df.index  # align indices to df
-        )
-        df[["id", "second_name", "team","first_name","code","news","element_type","team_code"]]=replicated_id_df[["id", "second_name", "team","first_name","code","news","element_type","team_code"]]
-        df["Full_Name"]=df["first_name"]+"_"+df["second_name"]
-        full_df=pd.concat([full_df, df], axis=0, ignore_index=True)
+    data, schedule = _download_season(season)
+    _replace_csv(data, _history_path(season))
+    _save_fixtures(season, schedule)
 
-    url = 'https://fantasy.premierleague.com/api/bootstrap-static/'
-    response = requests.get(url)
-    json_data = response.json()
-    team_data = pd.DataFrame(json_data['teams'])
-    elements_types_df = pd.DataFrame(json_data['element_types'])
-    full_df = full_df.merge(
-        team_data[['id', 'code', 'name']],  # Select necessary columns from team_data
-        left_on='opponent_team',           # Column in season_data
-        right_on='id',                     # Column in team_data
-        how='left'                         # Use a left join to preserve all rows from season_data
-    )
-    full_df.rename(columns={'code_y': 'opponent_code', 'name': 'opponent_name'}, inplace=True)
-    full_df.drop(columns=['id_y'], inplace=True)
-    full_df = full_df.merge(
-        team_data[['id', 'code', 'name']],  # Select necessary columns from team_data
-        left_on='team',           # Column in season_data
-        right_on='id',                     # Column in team_data
-        how='left'                         # Use a left join to preserve all rows from season_data
-    )
-    full_df.rename(columns={'code': 'team_code2', 'name': 'team_name'}, inplace=True)
-    full_df.drop(columns=['id'], inplace=True)
-    url = 'https://fantasy.premierleague.com/api/bootstrap-static/'
-    response = requests.get(url)
-    json_data = response.json()
-    elements_df = pd.DataFrame(json_data['elements'])
-    elements_types_df = pd.DataFrame(json_data['element_types'])
-    full_df = full_df.merge(
-        elements_types_df[['id', 'singular_name_short']],  # Select necessary columns from team_data
-        left_on='element_type',           # Column in season_data
-        right_on='id',                     # Column in team_data
-        how='left'                         # Use a left join to preserve all rows from season_data
-    )
-    full_df.rename(columns={'singular_name_short': 'position'}, inplace=True)
-    full_df.drop(columns=['id'], inplace=True)
-    full_df["team_id"]=full_df["team"].values
-    full_df["team"]=full_df["team_name"].values
-    full_df.to_csv(f"Raw_Data_{season}/Fantasy_season_20{season}_data.csv")
-    
-    print(full_df)
-    fixtures(season)
-    
-    
-def Incremental(Has_been_error,season):
-    url = 'https://fantasy.premierleague.com/api/bootstrap-static/'
-    response = requests.get(url)
-    json_data = response.json()
-    elements_df = pd.DataFrame(json_data['elements'])
-    print(elements_df.columns)
-    data_points=elements_df[["id", "second_name", "team","first_name","code","news","element_type","team_code","web_name"]]
-    ids=data_points["id"].unique()
-    data_prev=pd.read_csv(f"Raw_Data_{season}/Fantasy_season_20{season}_data.csv").iloc[:,1:]
-    max_gw=max(data_prev["round"].unique())+1-Has_been_error
-    print(max_gw)
-    full_df=pd.DataFrame()
-    errors=[]
-    for i in range(len(ids)):
-        player_id=ids[i]
-        id_df=data_points[data_points["id"]==player_id]
-        print(id_df)
-        base_url = "https://fantasy.premierleague.com/api/element-summary/"
-        full_url = base_url + str(player_id) + "/"
-        response = requests.get(full_url)
-        data = json.loads(response.text)
-        df=pd.DataFrame(data['history'])
-        if(len(df)<1):
-            continue
-        if(max(df["round"].values)<max_gw):
-            ere=data_prev[data_prev["element"]==player_id]
-            errors.append(ere["Full_Name"].unique()[0])
-        else:       
-            replicated_id_df = pd.concat([id_df] * len(df), ignore_index=True)
-            df[["id", "second_name", "team","first_name","code","news","element_type","team_code"]]=replicated_id_df[["id", "second_name", "team","first_name","code","news","element_type","team_code"]]
-            df["Full_Name"]=df["first_name"]+"_"+df["second_name"]
-            df=df[df["round"]==max_gw]
-            print(df)
-            full_df=pd.concat([full_df, df], axis=0, ignore_index=True)
-    errors_df=pd.DataFrame(errors)
-    errors_df.to_csv(f"Raw_Data_{season}/Errors.csv")
 
-    url = 'https://fantasy.premierleague.com/api/bootstrap-static/'
-    response = requests.get(url)
-    json_data = response.json()
-    team_data = pd.DataFrame(json_data['teams'])
-    elements_types_df = pd.DataFrame(json_data['element_types'])
-    full_df = full_df.merge(
-        team_data[['id', 'code', 'name']],  # Select necessary columns from team_data
-        left_on='opponent_team',           # Column in season_data
-        right_on='id',                     # Column in team_data
-        how='left'                         # Use a left join to preserve all rows from season_data
-    )
-    full_df.rename(columns={'code_y': 'opponent_code', 'name': 'opponent_name'}, inplace=True)
-    full_df.drop(columns=['id_y'], inplace=True)
-    full_df = full_df.merge(
-        team_data[['id', 'code', 'name']],  # Select necessary columns from team_data
-        left_on='team',           # Column in season_data
-        right_on='id',                     # Column in team_data
-        how='left'                         # Use a left join to preserve all rows from season_data
-    )
-    full_df.rename(columns={'code': 'team_code2', 'name': 'team_name'}, inplace=True)
-    full_df.drop(columns=['id'], inplace=True)
-    url = 'https://fantasy.premierleague.com/api/bootstrap-static/'
-    response = requests.get(url)
-    json_data = response.json()
-    elements_df = pd.DataFrame(json_data['elements'])
-    elements_types_df = pd.DataFrame(json_data['element_types'])
-    full_df = full_df.merge(
-        elements_types_df[['id', 'singular_name_short']],  # Select necessary columns from team_data
-        left_on='element_type',           # Column in season_data
-        right_on='id',                     # Column in team_data
-        how='left'                         # Use a left join to preserve all rows from season_data
-    )
-    full_df.rename(columns={'singular_name_short': 'position'}, inplace=True)
-    print(full_df)
-    full_df.drop(columns=['id'], inplace=True)
-    full_df["team_id"]=full_df["team"].values
-    full_df["team"]=full_df["team_name"].values
-    old_data=data_prev[data_prev["round"]!=max_gw]
-    inc_data=pd.concat([old_data, full_df], axis=0, ignore_index=True)
-    inc_data.to_csv(f"Raw_Data_{season}/Fantasy_season_20{season}_data.csv")
-    print(full_df)
+def Incremental(Has_been_error, season):
+    """Refresh every player independently. Has_been_error is kept for older callers."""
+    target = _history_path(season)
+    fresh, _ = _download_season(season)
+    previous = pd.read_csv(target, index_col=0) if target.exists() else fresh.iloc[:0]
+    result, missing = _merge_history(previous, fresh)
+    _replace_csv(result, target)
+    errors = missing["Full_Name"].drop_duplicates().reset_index(drop=True).rename(0)
+    _replace_csv(errors, target.with_name("Errors.csv"))
+
 
 def current_players(season):
     # Fetch data from the FPL API
@@ -193,16 +176,13 @@ def current_teams(season):
     df_teams=pd.DataFrame(teams)
     df_teams.to_csv(f"Raw_Data_{season}/current_teams.csv")
 
-def main_Extract(season, is_new_season, Has_been_error):
-    season=season
-    new_season=is_new_season
-    Has_been_error=Has_been_error
-    #innføre refresh tider
-    if new_season==1:
+def main_Extract(season, is_new_season=0, Has_been_error=0):
+    if is_new_season == 1 or not _history_path(season).exists():
         Fulload(season)
     else:
-        Incremental(Has_been_error,season)
+        Incremental(Has_been_error, season)
     current_players(season)
 
+
 if __name__ == "__main__":
-    main_Extract(26,1,0)  
+    main_Extract(26)
