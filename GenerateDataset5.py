@@ -1942,10 +1942,10 @@ def team_transformed2():
     global_avg_xg = float(team_df["XG_avg"].mean())
     global_avg_xgc = float(team_df["XGC_avg"].mean())
 
-    # params
-    k_off_1, k_def_1 = 0.08, 0.08
-    k_off_2, k_def_2 = 0.15, 0.15
-    min_val = 0.8
+    # Slow and fast passes. Defence responds faster than attack.
+    k_off_1, k_def_1 = 0.04, 0.20
+    k_off_2, k_def_2 = 0.10, 0.40
+    min_val = 1.40
     OBS_LO, OBS_HI = 0.5, 3.5
     error_split = 0.5
 
@@ -2003,7 +2003,33 @@ def team_transformed2():
     ).reset_index(drop=True)
     unblended_debug_df.to_csv("Team_rating_indices_unblended_last.csv", index=False)
 
-    overall_weight = 0.7
+    def apply_ratings(frame, team, history_index):
+        # GW17 2026/27 calibration against the reference chart, evaluated
+        # after the 50/50 Ridge blend. Use the same weights for every team.
+        base_weight = 0.48
+        index_weight = 0.10
+        pivot = 1.45
+
+        def blend(home, away, avg, index, threat, home_hist, away_hist,
+                  *, threat_weight, level, spread):
+            home_rating = (base_weight * frame[home]
+                           + (1 - base_weight) * np.asarray(home_hist[team][history_index]))
+            away_rating = (base_weight * frame[away]
+                           + (1 - base_weight) * np.asarray(away_hist[team][history_index]))
+            venue_mean = (home_rating + away_rating) / 2
+            signal = (1 - threat_weight) * venue_mean + threat_weight * frame[threat]
+            strength = (1 - index_weight) * signal + index_weight * frame[index]
+            # Widen the between-team spread without amplifying home advantage.
+            calibrated = (level + spread * (strength - pivot)).clip(OBS_LO, OBS_HI)
+            venue_effect = (home_rating - away_rating) / 2
+            frame[avg] = calibrated
+            frame[home] = (calibrated + venue_effect).clip(OBS_LO, OBS_HI)
+            frame[away] = (calibrated - venue_effect).clip(OBS_LO, OBS_HI)
+
+        blend("XGH", "XGA", "XG_avg", "Offensive_Index", "Rolling_Threat",
+              off_home_hist, off_away_hist, threat_weight=0.30, level=1.53, spread=2.00)
+        blend("XGCH", "XGCA", "XGC_avg", "Defensive_Index", "Rolling_Threat_Against",
+              def_home_hist, def_away_hist, threat_weight=0.12, level=1.67, spread=1.38)
 
     team_transformed_df = pd.DataFrame()
     team_transformed_df_newest = pd.DataFrame()
@@ -2023,29 +2049,7 @@ def team_transformed2():
 
         selected_team_df = new_team_df[new_team_df["code"] == team].copy()
 
-        selected_team_df["XGA"] = ((
-            (1 - overall_weight) * np.array(off_away_hist[team][:-1]) +
-            overall_weight * selected_team_df["XGA"]
-        ) * 1 + 0 * selected_team_df["Rolling_Threat"])*0.99+0*np.array(off_neutral_hist[team][:-1])
-
-        selected_team_df["XGCA"] = ((
-            (1 - overall_weight) * np.array(def_away_hist[team][:-1]) +
-            overall_weight * selected_team_df["XGCA"]
-        ) * 1 + 0 * selected_team_df["Rolling_Threat_Against"])*0.99+0*np.array(def_neutral_hist[team][:-1])
-
-        selected_team_df["XGH"] = ((
-            (1 - overall_weight) * np.array(off_home_hist[team][:-1]) +
-            overall_weight * selected_team_df["XGH"]
-        ) * 1 + 0 * selected_team_df["Rolling_Threat"])*0.99+0*np.array(off_neutral_hist[team][:-1])
-
-        selected_team_df["XGCH"] = ((
-            (1 - overall_weight) * np.array(def_home_hist[team][:-1]) +
-            overall_weight * selected_team_df["XGCH"]
-        ) * 1 + 0 * selected_team_df["Rolling_Threat_Against"])*0.99+0*np.array(def_neutral_hist[team][:-1])
-
-
-        selected_team_df["XG_avg"] = (selected_team_df["XGH"] * 0.5 + selected_team_df["XGA"] * 0.5)*0.5+0.5*selected_team_df["Offensive_Index"] 
-        selected_team_df["XGC_avg"] = (selected_team_df["XGCH"] * 0.5 + selected_team_df["XGCA"] * 0.5)*0.5+0.5*selected_team_df["Defensive_Index"] 
+        apply_ratings(selected_team_df, team, slice(None, -1))
 
         selected_team_df["XG_slope"] = slope_df["XG_slope"].values[:-1]
         selected_team_df["XGC_slope"] = slope_df["XGC_slope"].values[:-1]
@@ -2062,29 +2066,7 @@ def team_transformed2():
 
         newest_selected_team_df = new_team_df_newest[new_team_df_newest["code"] == team].copy()
 
-        newest_selected_team_df["XGA"] = ((
-            off_away_hist[team][-1] * (1 - overall_weight) +
-            overall_weight * newest_selected_team_df["XGA"]
-        ) * 1 + 0 * newest_selected_team_df["Rolling_Threat"])*0.99+0*off_neutral_hist[team][-1] 
-
-        newest_selected_team_df["XGCA"] = ((
-            def_away_hist[team][-1] * (1 - overall_weight) +
-            overall_weight * newest_selected_team_df["XGCA"]
-        ) * 1+0 * newest_selected_team_df["Rolling_Threat_Against"])*0.99+0.0*def_neutral_hist[team][-1] 
-
-        newest_selected_team_df["XGH"] = ((
-            off_home_hist[team][-1] * (1 - overall_weight) +
-            overall_weight * newest_selected_team_df["XGH"]
-        ) * 1+0 * newest_selected_team_df["Rolling_Threat"])*0.99+0.0*off_neutral_hist[team][-1] 
-
-        newest_selected_team_df["XGCH"] = ((
-            def_home_hist[team][-1] * (1 - overall_weight) +
-            overall_weight * newest_selected_team_df["XGCH"]
-        ) * 1+0 * newest_selected_team_df["Rolling_Threat_Against"])*0.99+0*def_neutral_hist[team][-1] 
-
-
-        newest_selected_team_df["XG_avg"] = (newest_selected_team_df["XGH"] * 0.5 + newest_selected_team_df["XGA"] * 0.5)*0.5+0.5*newest_selected_team_df["Offensive_Index"] 
-        newest_selected_team_df["XGC_avg"] = (newest_selected_team_df["XGCH"] * 0.5 + newest_selected_team_df["XGCA"] * 0.5)*0.5+0.5*newest_selected_team_df["Defensive_Index"] 
+        apply_ratings(newest_selected_team_df, team, -1)
 
         newest_selected_team_df["XG_slope"] = slope_df["XG_slope"].values[-1]
         newest_selected_team_df["XGC_slope"] = slope_df["XGC_slope"].values[-1]

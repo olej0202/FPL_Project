@@ -322,7 +322,7 @@ def Main_Orchestration():
     
     print(time_list)
 
-    Data_Extraction(season,is_new_season,has_been_error)
+    #Data_Extraction(season,is_new_season,has_been_error)
     # Transformasjon
     Data_Transformation(n_points_in_future, current_fixture_path,current_player_path,current_team_path,time_list,run_player_pos,Understat_path,Understat_shots_path)
     # Prediksjoner
