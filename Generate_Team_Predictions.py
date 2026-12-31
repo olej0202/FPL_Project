@@ -11,6 +11,15 @@ from xgboost import XGBRegressor
 
 
 ROOT = Path(__file__).resolve().parent
+
+# Alternative B, calibrated against the GW18 reference for 2026/27.
+ATTACK_VENUE_WEIGHT = 0.05
+ATTACK_ERROR_WEIGHT = 0.40
+POISSON_SCALE = 0.63
+POISSON_EXPONENT = 1.067
+XGBOOST_WEIGHT = 0.40
+CLEAN_SHEET_FACTOR = 1.04
+
 FEATURES = ["Own_XG", "Own_XGC", "Opposition_XG", "Opposition_XGC",
             "Own_XG_avg", "Own_XGC_avg", "Opposition_XG_avg", "Opposition_XGC_avg",
             "Own_XG_slope", "Own_XGC_slope", "Opposition_XG_slope", "Opposition_XGC_slope",
@@ -51,11 +60,16 @@ def train_models(history):
     return models
 
 
-def statistical_xg(features, own_error, opponent_error):
-    """The Poisson mean formula used by Generate_Team_Predictions.py."""
-    attack = 0.7 * features.Own_XG + 0.3 * features.Own_XG_avg - 0.5 * own_error
-    defence = 0.7 * features.Opposition_XGC + 0.3 * features.Opposition_XGC_avg - 0.5 * opponent_error
-    return np.exp(-1.807 + 0.848 * attack + 0.91 * defence - 0.128 * attack * defence)
+def statistical_xg(features, own_error, opponent_error=None):
+    """Use venue-specific opposing defence. The legacy opponent_error is ignored."""
+    attack = (
+        ATTACK_VENUE_WEIGHT * features.Own_XG
+        + (1 - ATTACK_VENUE_WEIGHT) * features.Own_XG_avg
+        - ATTACK_ERROR_WEIGHT * own_error
+    )
+    # Keep the fractional power and Skellam rates valid at the lower boundary.
+    product = attack.clip(lower=1e-6) * features.Opposition_XGC.clip(lower=1e-6)
+    return POISSON_SCALE * product ** POISSON_EXPONENT
 
 
 def predict_fixtures(fixtures, teams, newest, models):
@@ -79,13 +93,15 @@ def predict_fixtures(fixtures, teams, newest, models):
         raise ValueError("Missing latest team ratings required for predictions.")
     home_ml_xg, home_ml_xgc = [np.maximum(0, model.predict(home_features)) for model in models]
     away_ml_xg, away_ml_xgc = [np.maximum(0, model.predict(away_features)) for model in models]
-    error = lambda df, col: pd.to_numeric(df[col], errors="coerce").fillna(0)
-    home_stat = statistical_xg(home_features, error(home, "XG_pred_rolling_error"), error(away, "XGC_pred_rolling_error"))
-    away_stat = statistical_xg(away_features, error(away, "XG_pred_rolling_error"), error(home, "XGC_pred_rolling_error"))
 
-    # Both ML models describe the same goals: combine the attack and opposing defence.
-    home_goals = 0.5 * ((home_ml_xg + away_ml_xgc) / 2) + 0.5 * home_stat
-    away_goals = 0.5 * ((away_ml_xg + home_ml_xgc) / 2) + 0.5 * away_stat
+    def blended_goals(features, own, ml_xg, opposing_ml_xgc):
+        error = pd.to_numeric(own["XG_pred_rolling_error"], errors="coerce").fillna(0)
+        stat = statistical_xg(features, error)
+        ml = (ml_xg + opposing_ml_xgc) / 2
+        return (1 - XGBOOST_WEIGHT) * stat + XGBOOST_WEIGHT * ml
+
+    home_goals = blended_goals(home_features, home, home_ml_xg, away_ml_xgc)
+    away_goals = blended_goals(away_features, away, away_ml_xg, home_ml_xgc)
     home_win = skellam.sf(0, home_goals, away_goals) * 100
     draw = skellam.pmf(0, home_goals, away_goals) * 100
     away_win = skellam.cdf(-1, home_goals, away_goals) * 100
@@ -97,7 +113,9 @@ def predict_fixtures(fixtures, teams, newest, models):
         (away, home, away_features, away_goals, home_goals, away_win, home_win, "A")]:
         frame = base.copy()
         frame["team_name"], frame["team_code"] = own.name, own.code
-        frame["XG"], frame["XGC"], frame["CS"] = goals, conceded, np.exp(-conceded)
+        frame["XG"], frame["XGC"] = goals, conceded
+        # Calibrate clean sheets separately from the Skellam match probabilities.
+        frame["CS"] = np.exp(-CLEAN_SHEET_FACTOR * conceded)
         frame["Opposition_XG"] = own_features.Opposition_XG
         frame["Opposition_XGC"] = own_features.Opposition_XGC
         frame["Opponent_team"], frame["Home"] = opp.name, venue
